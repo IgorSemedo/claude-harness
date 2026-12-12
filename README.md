@@ -45,5 +45,13 @@ Clone em uma pasta temporária e mova a `.git` e os arquivos do harness para den
 
 - [x] `CLAUDE.md` global
 - [x] `settings.json`: permissões e hooks (guard-bash, format, notificação)
-- [ ] skill `mapear-projeto`
+- [ ] skill `mapear-projeto`: ajustar para rodar comandos na VM via ssh e focar nos satélites
+  (nexus e monitoria já têm CLAUDE.md do time)
 - [ ] subagente `revisor`
+- [ ] Camada de ambiente: migrar `~/.claude-config/ambientes/selbetti` (CLAUDE.md e MAPA.md),
+  revisada ponto a ponto, e reapontar os links de `~/projetos`
+- [ ] Criar o vault de docs (pasta própria fora do `~/.claude`, git separado, ex.: `~/vault`)
+  e dividir o MAPA.md e o CLAUDE.md de ambiente: regras no harness, descrição no vault
+- [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
+  hooks, skills), sem duplicar as skills que já estão nos repositórios do time
+- [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness

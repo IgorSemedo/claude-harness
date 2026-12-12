@@ -26,6 +26,8 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   O cache da credencial na VM vale 10 h (`credential.helper 'cache --timeout=36000'` no `/root/.gitconfig`).
   Não centralizar credenciais no host nem usar ForwardAgent.
 - Padrão de commit e de branch: seguir as skills do time no repositório (`commit-nexus`, `commit-monitoria`).
+- Na nexus, nunca incluir em commit os arquivos do ambiente local: `nginx.conf`, `favicon.ico`,
+  `logo_login.png` e `uraEdit.css`.
 
 ## Nunca
 - Executar `~/projetos/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
@@ -41,8 +43,13 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   3. conferir que `select count(*) from pg_views where schemaname='public'` é igual ao número de
      `DROP VIEW` do log.
 
-## Tela da nexus no navegador
-- Endereço `https://local.cloudnexcore.com.br/ncall/` (o `/etc/hosts` aponta para a nexus). Pelo IP o
-  navegador recusa.
-- Usuário `__igor.semedo`. No dev o login aceita qualquer senha com mais de 3 caracteres. Em cada sessão,
-  eu confirmo o endereço no chat antes do primeiro login.
+## Teste em tela
+- Conferir o resultado pela imagem (screenshot), não só pelo texto da página.
+- Nexus: endereço `https://local.cloudnexcore.com.br/ncall/` (o `/etc/hosts` aponta para a nexus). Pelo IP
+  o navegador recusa.
+- Nexus: usuário `__igor.semedo`. No dev o login aceita qualquer senha com mais de 3 caracteres. Em cada
+  sessão, eu confirmo o endereço no chat antes do primeiro login.
+- Nexus: o `main.css` redefine `.list-unstyled` com `display: none`. Uma lista que aparece no texto da
+  página pode estar invisível na tela.
+- Monitoria: login pela senha mestra (`php artisan auth:senha-mestra`, vale 60 s e um uso), só com o meu
+  ok, inclusive em usuário de teste. Gerar na hora, não repetir o token no chat e sair da conta no fim.

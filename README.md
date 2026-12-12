@@ -43,7 +43,7 @@ Clone em uma pasta temporária e mova a `.git` e os arquivos do harness para den
 
 ## Próximos passos
 
-- [ ] `CLAUDE.md` global
+- [x] `CLAUDE.md` global
 - [ ] `settings.json`: permissões e hooks (guard-bash, format, notificação)
 - [ ] skill `mapear-projeto`
 - [ ] subagente `revisor`

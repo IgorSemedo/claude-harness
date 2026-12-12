@@ -23,7 +23,8 @@
       "Bash(git push:*)",
       "Bash(git commit:*)",
       "Bash(npm install:*)",
-      "Bash(pip install:*)"
+      "Bash(pip install:*)",
+      "Bash(sudo:*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -32,7 +33,6 @@
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
       "Read(~/.claude/.credentials.json)",
-      "Bash(sudo:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)"
     ]

@@ -1,7 +1,8 @@
 # Como trabalho
 - Responda em português. Código, commits e nomes seguem o idioma e o padrão do repo.
-- Os repositórios do meu time não têm harness. Não crie CLAUDE.md, .claude/,
-  configs ou scripts dentro deles sem eu pedir.
+- Alguns repositórios do time já têm harness próprio (CLAUDE.md e .claude/ versionados).
+  Siga-os; em conflito com este arquivo, pergunte. Não crie nem altere arquivos de
+  harness dentro dos repositórios sem eu pedir.
 
 # Antes de começar
 - Descubra o nome do repo (basename do git root). Se existir

@@ -1,0 +1,47 @@
+# Código nas VMs (ambiente Selbetti)
+
+Carregado pelo hook `~/.claude/hooks/ambiente.sh` em toda sessão iniciada sob `~/projetos`.
+Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
+
+## Onde está cada coisa
+- `~/projetos/<vm>` é a montagem SSHFS de `<vm>:/sistema` (VMs `nexus` e `monitoria`).
+  Exceção: `~/projetos/nexus-nexomni` é `nexus:/usr/src/nexomni`.
+- `~/projetos/claude` (dossiês) e `~/projetos/ferramentas` (scripts) são pastas locais do host.
+- Antes de trabalhar num projeto, ler `~/projetos/MAPA.md` (como testar, armadilhas).
+- Se a montagem não responder, a VM está desligada: avisar e parar, sem tentar religar.
+
+## Como trabalhar
+- Ler, buscar e editar arquivos pela montagem.
+- Arquivo fora das montagens: ler e editar via ssh, com backup antes de alterar.
+- php, composer, node, npm, mysql, psql, phpunit e artisan existem só na VM. Executar sempre:
+  `ssh <vm> 'cd /sistema/<repo> && <comando>'` (caminho do host trocando `~/projetos/<vm>` por `/sistema`).
+- `/sistema/monitoria` dentro da nexus é só cópia para consulta: não roda lá; ao atualizar, só o pull.
+- `/etc/hosts` do host: gravar só com `sudo tee /etc/hosts`, a única escrita liberada sem senha.
+
+## Git
+- Sempre via ssh na VM. Pela montagem é lento e falha com "dubious ownership". Não usar `safe.directory`.
+- Remotos HTTPS no Azure DevOps. O ssh do Claude não tem terminal: se pedir senha ("could not read
+  Password"), pedir que eu rode num terminal separado `ssh -t <vm> 'cd /sistema/<repo> && git fetch origin'`.
+  O cache da credencial na VM vale 10 h (`credential.helper 'cache --timeout=36000'` no `/root/.gitconfig`).
+  Não centralizar credenciais no host nem usar ForwardAgent.
+- Padrão de commit e de branch: seguir as skills do time no repositório (`commit-nexus`, `commit-monitoria`).
+
+## Nunca
+- Executar `~/projetos/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
+- Na monitoria: o banco da VM é backup de produção do Boticário (19/10/2026). Cron e worker estão
+  desligados (`/root/desativados-task164429/`); não religar sem meu ok. Nunca rodar a fila `default`
+  (cerca de 23 mil jobs do backup). Para um relatório da Central:
+  `php artisan queue:work --queue=relatorios --once --stop-when-empty`.
+- Na nexus: rodar o `arquivos/scripts/deploy/diffBD.php` sozinho. Ele descarta as views do schema public
+  e não as recria. Sequência no dev, dentro de `/sistema/nexus`:
+  1. `NCALL_BD_DIRETO=1 php arquivos/scripts/deploy/diffBD.php > /tmp/diffBD-<data>.log`
+     (com `modoDEV=1` só cria, não apaga tabela, coluna nem índice);
+  2. `arquivos/scripts/bin/bdncall.sh < arquivos/sql/views.sql` (usuário sa_ncall, dono das views);
+  3. conferir que `select count(*) from pg_views where schemaname='public'` é igual ao número de
+     `DROP VIEW` do log.
+
+## Tela da nexus no navegador
+- Endereço `https://local.cloudnexcore.com.br/ncall/` (o `/etc/hosts` aponta para a nexus). Pelo IP o
+  navegador recusa.
+- Usuário `__igor.semedo`. No dev o login aceita qualquer senha com mais de 3 caracteres. Em cada sessão,
+  eu confirmo o endereço no chat antes do primeiro login.

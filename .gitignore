@@ -2,6 +2,8 @@
 *
 !.gitignore
 !CLAUDE.md
+!ambientes/
+!ambientes/**
 !README.md
 !settings.json
 !hooks/

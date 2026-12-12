@@ -7,7 +7,8 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 - `~/projetos/<vm>` é a montagem SSHFS de `<vm>:/sistema` (VMs `nexus` e `monitoria`).
   Exceção: `~/projetos/nexus-nexomni` é `nexus:/usr/src/nexomni`.
 - `~/projetos/claude` (dossiês) e `~/projetos/ferramentas` (scripts) são pastas locais do host.
-- Antes de trabalhar num projeto, ler `~/projetos/MAPA.md` (como testar, armadilhas).
+- Como testar cada repositório: o CLAUDE.md do próprio repositório, mantido pelo time.
+- O que é cada projeto e seus satélites: `~/vault/projetos/<projeto>/visao-geral.md`.
 - Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/ambientes/selbetti-desenvolvimento.md`.
 - Se a montagem não responder, a VM está desligada: avisar e parar, sem tentar religar.
 

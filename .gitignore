@@ -1,0 +1,13 @@
+# Versiona só o harness; todo o resto (estado, sessões, cache, credenciais) fica de fora
+*
+!.gitignore
+!CLAUDE.md
+!settings.json
+!hooks/
+!hooks/**
+!skills/
+!skills/**
+!agents/
+!agents/**
+!commands/
+!commands/**

@@ -14,6 +14,7 @@ O `.gitignore` funciona como lista de permissões: ignora tudo e libera só o ha
 | `hooks/` | scripts chamados pelos hooks |
 | `skills/` | playbooks carregados sob demanda |
 | `agents/` | subagentes |
+| `ambientes/` | regras do ambiente de trabalho, carregadas pelo link `~/projetos/CLAUDE.md` |
 | `commands/` | comandos de barra |
 
 Fica **fora** do git: estado da ferramenta (`projects/`, `sessions/`, `cache/`,
@@ -29,38 +30,12 @@ histórico, credenciais) e `notas/`, que guarda detalhes de projetos da empresa.
 
 ## Fluxo de mudança
 
-Uma falha do agente → a menor mudança no lugar certo → um commit.
-
-```bash
-cd ~/.claude && git status
-git add -A && git commit -m "harness: <o que mudou>" && git push
-```
+Uma falha do agente, a menor mudança no lugar certo, um commit com o meu ok. O push é meu.
 
 ## Instalar em outra máquina
 
 Não substitua a pasta `~/.claude` de lá, porque ela tem o estado daquela instalação.
 Clone em uma pasta temporária e mova a `.git` e os arquivos do harness para dentro de `~/.claude`.
-
-## Retomada
-
-Para uma sessão nova continuar daqui: abrir a sessão em `~/.claude` e pedir
-"leia o README e me dê o briefing de retomada". O primeiro turno é só o briefing, sem alterar nada:
-objetivo, onde parou, estado conferido no git (`git status`, `git log -3` aqui e em `~/vault`),
-decisões esperando e o próximo passo. Em divergência, vale o git, não este texto.
-
-### Como trabalhamos neste projeto
-
-- Um passo por turno quando altera arquivo ou configuração. Leitura e diagnóstico podem ir juntos.
-- Conferir no sistema real (arquivo, VM, git) antes de afirmar ou mudar; documento antigo é pista.
-- Documento novo ou migrado: revisar ponto a ponto comigo antes de gravar.
-- Commit só com o meu ok naquele momento, com a mensagem proposta, sem linha de atribuição.
-  O push é meu (HTTPS com PAT).
-- Fechamento do turno: Resultado, Precisa de você (uma decisão), Atenção, Evidência, Próximo passo,
-  Pendências. Seção vazia não aparece.
-- Sem travessão nos textos.
-- Antes de propor, conferir a seção Decisões. Proposta que contraria uma decisão ou cria pasta,
-  raiz ou estrutura nova: dizer isso explicitamente e perguntar antes de detalhar.
-- Decisão nova tomada no chat: registrar na seção Decisões no mesmo turno.
 
 ## Decisões
 
@@ -104,16 +79,14 @@ Formato do `estado.md`, curto e sempre com estas seções:
 # Não fazer       (caminhos já descartados e por quê)
 ```
 
-Hooks que mantêm isso sem depender de alguém lembrar (a criar, um por vez):
+Hooks que mantêm isso sem depender de alguém lembrar:
 
 | Momento | Hook | O que faz |
 |---|---|---|
-| Primeira menção da tarefa | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
-| Início da sessão e depois do compact | `SessionStart` | repositório com branch numerada: carrega o estado da tarefa; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
-| Fim do turno | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
-
-As duas últimas regras de "Como trabalhamos" vão para o `CLAUDE.md` global quando os hooks existirem,
-porque valem também nas tarefas de desenvolvimento.
+| Primeira menção da tarefa (existe) | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
+| Antes do compact (existe) | `PreCompact` | imprime o foco do resumo: fonte da verdade (estado do item ativo), o que preservar e as regras de trabalho; apaga as marcas `carregado-*` |
+| Início da sessão e depois do compact (a criar) | `SessionStart` | repositório com branch numerada: carrega o estado da tarefa; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
+| Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
 
 ## Próximos passos
 
@@ -122,7 +95,7 @@ porque valem também nas tarefas de desenvolvimento.
 - [ ] skill `mapear-projeto`: ajustar para rodar comandos na VM via ssh e focar nos satélites
   (nexus e monitoria já têm CLAUDE.md do time). Até o ajuste, `skills/mapear-projeto/` e a remoção de
   `skills/.gitkeep` ficam fora do git de propósito.
-- [ ] subagente `revisor`
+- [x] subagente `revisor` (ver Continuidade entre sessões, migração dos subagentes)
 - [x] Camada de ambiente: `ambientes/selbetti-desenvolvimento.md`, carregado pelo link `~/projetos/CLAUDE.md`
   quando o Claude lê arquivos sob `~/projetos` (vale também em sessão aberta no `~`). O hook `SessionStart`
   foi removido porque só funcionava com a sessão aberta dentro de `~/projetos`. `MAPA.md` removido.
@@ -174,7 +147,7 @@ porque valem também nas tarefas de desenvolvimento.
     - Descartados: `~/.claude/rules/` no lugar do link `~/projetos/CLAUDE.md` (base dos caminhos no nível de
       usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
   - [x] Substituir o `CLAUDE.md` pelo rascunho (173 linhas; rascunho apagado)
-  - [ ] Enxugar este README: sai o que foi para o global, inclusive Retomada e "Como trabalhamos"
+  - [x] Enxugar este README: saíram Retomada e "Como trabalhamos" (estão no `CLAUDE.md` global) e o bloco de comandos do Fluxo de mudança
   - [ ] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
     (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas)
   - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;

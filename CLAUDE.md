@@ -117,21 +117,14 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   deploy costuma depender de passos que o fluxo completo faz antes ou depois dele.
 - Antes de dizer "pronto": rode os testes, o lint e o typecheck relevantes e mostre o resultado. O que
   não pôde ser verificado, diga exatamente o quê.
-- Roteiro de teste manual: o resultado esperado de cada caso, inclusive dos que devem passar, uma
-  linha por caso com gatilho e resposta observável. Em denylist ou allowlist, diga de que lado a regra
-  está, porque o valor no banco não revela isso.
 
 ## Código
 
 - Estilo e convenções (nomes, formatação, organização) seguem o código vizinho. Desenho segue a boa
   prática de mercado (SOLID, código limpo, segurança): o código existente diz o que o sistema faz, não
   como desenhar.
-- Teste primeiro onde houver estrutura de teste: o teste falha pelo motivo esperado antes do código.
-- Rastreabilidade: os projetos não têm rastreio completo, e não é para criar em massa. Ao desenvolver,
-  avalie se o que estamos mexendo pede mais rastreio e sugira, com o custo: ligação do requisito (card)
-  ao código e ao teste que o prova, nome de teste que diz a regra que protege, log que permita
-  reconstruir o que aconteceu em produção. Dentro do escopo, entra no plano com meu ok; fora, vira
-  pendência.
+- Teste primeiro onde houver estrutura de teste. Roteiro de teste manual e rastreabilidade seguem
+  `~/.claude/skills/sdd/referencias/execucao.md`, mesmo fora da skill.
 - Mudanças pequenas e revisáveis. Refatoração só no que a tarefa já altera, declarada no plano e
   separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.

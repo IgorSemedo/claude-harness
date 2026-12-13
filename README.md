@@ -127,9 +127,11 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       13/12 com o desenho de Decisões (hook `commit-ok.sh` pergunta, `ask` sai). 14 casos ok no scratchpad;
       ao vivo, `git commit --dry-run` no harness gerou o pedido de aprovação. A exceção do vault só é conferida
       no primeiro commit real de estado (`~/vault/tarefas/` ainda não existe)
-    - [ ] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma
+    - [x] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma
       linha apontando para ela. Aprovada em 13/12; a mudança é feita dentro do passo do redesenho da `sdd`, para
-      as regras não ficarem sem lugar enquanto a skill não existe
+      as regras não ficarem sem lugar enquanto a skill não existe. Feito: roteiro e rastreabilidade em
+      `skills/sdd/referencias/execucao.md`; "teste primeiro" ficou em uma linha no `CLAUDE.md` (vale na trilha direto),
+      com o caminho da referência
     - [x] Cortes: cabeçalho do rascunho, "pode editar e git add", "não chute comandos", atribuição citando que o
       `settings.json` já zera `attribution`. Aprovada e feita em 13/12 (rascunho de 180 para 174 linhas)
     - [x] Meta de tamanho: a da documentação oficial, abaixo de 200 linhas (no lugar das ~120 combinadas antes),
@@ -158,7 +160,7 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     Escrito e testado no scratchpad (11 casos: resume, branch com e sem estado, subpasta, worktree, HEAD destacado,
     compact com tarefa, com harness e sem ativo, sem tarefas, entrada inválida). Instalado; ao vivo, sessão nova no `~` recebeu a linha dos atalhos e o `CLAUDE.md` novo.
     Branch com tarefa e compact só são conferidos ao vivo quando existir tarefa com `estado.md`
-  - [ ] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
+  - [x] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)
     e do teste do `revisor` (o objetivo passado a ele vem do `spec.md` ou do `estado.md`, nunca de paráfrase da sessão).
@@ -219,8 +221,13 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       nova ao compact (o hook recarrega o estado; o resumo do compact perde detalhe); na virada para a execução, sessão
       nova mesmo com contexto pequeno (Opus para Sonnet). Motivo da regra antiga: tudo rodava na sessão principal e o
       contexto enchia rápido; com os subagentes, a leitura pesada sai dela. Aprovado em 13/12
-    - Dependência aberta: a antiga usa a skill `padroes-de-codigo`, que está só em `~/.claude-config/skills/` e não foi
-      migrada
+    - Escrita em 13/12, arquivo por arquivo com revisão: `skills/sdd/SKILL.md` (121 linhas), `referencias/` (escopo,
+      enquadramento, entendimento-e-entrega, spec-e-plano, execucao), `modelos/` (pedido, spec, plano, estado) e
+      `agents/escritor-testes.md`. Ainda não usada numa tarefa real
+    - Dependência: a `padroes-de-codigo` será migrada como skill própria, em passo separado logo depois da `sdd`
+  - [ ] Migrar a skill `padroes-de-codigo` do `~/.claude-config` como skill própria, revisada ponto a ponto (o que
+    duplica o `CLAUDE.md` sai). Decidido em 13/12: não fica só dentro da `sdd` porque a trilha direto também escreve
+    código, e o `escritor-testes` e o `revisor` usam partes dela. Até lá, o `execucao.md` da `sdd` aponta para ela
   - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real
@@ -246,4 +253,5 @@ com o motivo, em vez de sair da lista.
 | Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | resolvido em 13/12/2026: três regras no `guard-bash`, 24 casos testados e bloqueio conferido ao vivo |
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |
 | Barra de status mostrando a porcentagem de contexto usada, para o gatilho de sessão nova (ponto 9 da nova `sdd`) deixar de ser impressão | `settings.json` | aberta |
+| Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

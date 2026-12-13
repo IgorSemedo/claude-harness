@@ -153,9 +153,10 @@ porque valem também nas tarefas de desenvolvimento.
       ao vivo, `git commit --dry-run` no harness gerou o pedido de aprovação. A exceção do vault só é conferida
       no primeiro commit real de estado (`~/vault/tarefas/` ainda não existe)
     - [ ] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma
-      linha apontando para ela. Aguardando aprovação
-    - [ ] Cortes: cabeçalho do rascunho, "pode editar e git add", "não chute comandos", atribuição em uma linha
-      (o `settings.json` já zera `attribution`). Aguardando aprovação
+      linha apontando para ela. Aprovada em 13/12; a mudança é feita dentro do passo do redesenho da `sdd`, para
+      as regras não ficarem sem lugar enquanto a skill não existe
+    - [x] Cortes: cabeçalho do rascunho, "pode editar e git add", "não chute comandos", atribuição citando que o
+      `settings.json` já zera `attribution`. Aprovada e feita em 13/12 (rascunho de 180 para 174 linhas)
     - [ ] Meta de tamanho ~150 linhas em vez de ~120, mantendo a Postura. Aguardando aprovação
     - [ ] Hook `PostToolUse` avisando travessão gravado por Write/Edit. Aguardando aprovação
     - [ ] Autonomia: rodar `fewer-permission-prompts` para liberar leituras repetidas; modo "executar plano
@@ -173,7 +174,8 @@ porque valem também nas tarefas de desenvolvimento.
   - [ ] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)
-    e do teste do `revisor` (o objetivo passado a ele vem do `spec.md` ou do `estado.md`, nunca de paráfrase da sessão)
+    e do teste do `revisor` (o objetivo passado a ele vem do `spec.md` ou do `estado.md`, nunca de paráfrase da sessão).
+    Leva junto, do `CLAUDE.md`, Rastreabilidade, roteiro de teste manual e "teste primeiro" (análise final, mudança aprovada em 13/12)
   - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real

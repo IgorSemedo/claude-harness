@@ -161,7 +161,44 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)
     e do teste do `revisor` (o objetivo passado a ele vem do `spec.md` ou do `estado.md`, nunca de paráfrase da sessão).
-    Leva junto, do `CLAUDE.md`, Rastreabilidade, roteiro de teste manual e "teste primeiro" (análise final, mudança aprovada em 13/12)
+    Leva junto, do `CLAUDE.md`, Rastreabilidade, roteiro de teste manual e "teste primeiro" (análise final, mudança aprovada em 13/12).
+    Pesquisa feita em 13/12 (Spec Kit, Kiro, superpowers, boas práticas da Anthropic, crítica de Martin Fowler; fontes de
+    referência: Böckeler no site do Fowler, Thoughtworks Radar (SDD em Assess, nov/2025), blog do GitHub, InfoQ, EARS,
+    Specification by Example, testes de caracterização de Feathers; e a antiga,
+    `SKILL.md` e fases de enquadramento, entrega e execução). Proposta, aprovada ponto a ponto:
+    - [x] Arquivos da tarefa: `pedido.md` (imutável), `spec.md`, `plano.md` (desenho de cada passo, nunca status) e
+      `estado.md` (uma linha por passo com status e commit, nunca desenho), que substitui só o `andamento.md`; o registro
+      datado vira o git do vault e o porquê fica em Decisões. Reabertura: `plano.md` reescrito no lugar, passo volta a
+      `[ ]` ou ganha passo de correção, linha em Decisões, abordagem descartada em Não fazer. Aprovado em 13/12, depois de
+      revisar a primeira versão (plano dentro do `estado.md` deixaria o arquivo injetado pelos hooks longo e caro)
+    - [x] Trilhas mantidas (direto, investigação, correção, mudança); correção usa atual, esperado e a preservar. Em legado,
+      o comportamento atual da área tocada vira teste de caracterização antes da mudança (Feathers). Na dúvida, a mais
+      pesada; sobe com aviso, nunca desce. Aprovado em 13/12
+    - [~] Paradas de 5 para 3 (enquadramento; entendimento e entrega; spec e plano), cada uma com subpassos e um ok curto
+      em cada; depois, uma por passo. Parada 1 aprovada em 13/12: 1a entendimento do pedido (pedido.md, problema em até 3
+      frases, trilha), 1b Pronto quando, 1c limite e perguntas da investigação ligadas aos itens. Formato do item do
+      Pronto quando: nome curto; Dado/Quando/Então com exemplo e dados concretos; resultado observável, nunca solução;
+      prova declarada (teste com nome ou roteiro manual); cobertura de caso principal, borda, erro e permissão quando
+      couber; itens "a preservar" (viram caracterização no legado); versão do pedido na 1b e versão que vale na parada 2.
+      Paradas 2 e 3: aguardando detalhamento
+    - [ ] Regra de negócio escrita como "quando X, o sistema Y", com caso concreto, e o teste nomeado pela regra (rastreio
+      card, regra, teste). Spec mínima, em comportamento, sem stack. Cada passo do Plano cita o item do "Pronto quando"
+      que atende, pelo nome curto. Na parada do passo, o teste vermelho aparece com o motivo da falha (teste escrito pelo
+      agente pode ser tautológico ou pular o vermelho). Aguardando aprovação
+    - [ ] Subagentes por fase: `Explore` responde as perguntas do discovery (uma chamada por pergunta), `testador` na
+      verificação, `revisor` ao fim de cada passo com o objetivo copiado do `spec.md` e "só correção, sem estilo". Execução
+      na sessão principal, sem subagente por tarefa em lote. Aguardando aprovação
+    - [ ] Aprendizado da antiga mantido: teste de escopo, chamadores do ponto alterado, sinais de desvio, como apresentar
+      parada, reabertura, verificação só no diff. Sai: prompt de sessão nova, hook de `/task`, migração de formato antigo,
+      `MAPA.md`, status report do Notion, dependência das skills do superpowers. Aguardando aprovação
+    - [ ] Autonomia na execução: resposta "commitar e seguir" aprova o commit e o início do passo seguinte no mesmo turno.
+      Aguardando aprovação
+    - [ ] Desvio entre spec e código: mudança de comportamento atualiza a `spec.md` antes do código; refatoração estrutural
+      vai primeiro no código e sincroniza a spec no mesmo commit (Fowler, SPDD). Aguardando aprovação
+    - [ ] Sessão nova recomendada ao fim de cada parada aprovada (contexto limpo, estado retomado pelo `estado.md` e pelos
+      hooks). Aguardando aprovação
+    - Dependência aberta: a antiga usa a skill `padroes-de-codigo`, que está só em `~/.claude-config/skills/` e não foi
+      migrada
   - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real
@@ -185,5 +222,5 @@ com o motivo, em vez de sair da lista.
 | Decidir se `notas/` entra no git (hoje fora; com o MAPA dividido, só a skill `mapear-projeto` escreve lá) | `.gitignore` | aberta |
 | Criar o remoto do vault (privado, HTTPS com PAT, SHA-1) | `~/vault` | aberta |
 | Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | resolvido em 13/12/2026: três regras no `guard-bash`, 24 casos testados e bloqueio conferido ao vivo |
-| Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | aberta |
+| Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

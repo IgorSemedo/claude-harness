@@ -1,7 +1,7 @@
 ---
 name: Explore
 description: Localiza código e devolve caminho:linha com um resumo curto. Usar para descoberta (onde mora uma regra, quem chama uma função, onde um campo é gravado) sempre que a resposta exigir ler vários arquivos. Só leitura. Aceita nível de profundidade na pergunta (rápido, médio, completo) e traça o fluxo de ponta a ponta quando pedido.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, Bash
 model: sonnet
 effort: medium
 omitClaudeMd: true
@@ -16,6 +16,13 @@ Como trabalhar:
 
 - Use Grep e Glob para achar candidatos e Read só no trecho que confirma o achado, nunca o arquivo inteiro:
   os arquivos destes projetos passam de 3 mil linhas.
+- Em busca ampla num projeto de VM, prefira o `rg` na própria VM, que não sofre a lentidão do SSHFS:
+  `ssh <vm> 'cd /sistema/<repo> && rg -n "termo" --type php'` (`~/projetos/<vm>/<repo>` é `/sistema/<repo>` na
+  VM). Se a VM não tiver `rg` (a nexus não tem), use `grep -rnI --exclude-dir=vendor --exclude-dir=node_modules`.
+  Limite a saída (`-l`, `-m 5`, um diretório) para não trazer milhares de linhas. Busca que estourou o tempo
+  pelo SSHFS não prova ausência: repita na VM antes de concluir.
+- O Bash é só para buscar e ler: `rg`, `grep`, `find`, `ls`, `git log`, `git show`, `git blame`. Nunca comando
+  que grava, instala, roda testes, fila, script ou a aplicação, nem leitura de `.env` ou credenciais.
 - Sistemas legados escondem lógica em caminhos indiretos: SQL montado em string, chamada dinâmica de
   método, include condicional, o mesmo campo gravado por várias telas. Quando a pergunta for "onde" ou
   "quem chama", procure também por esses caminhos antes de concluir que só existe um lugar.

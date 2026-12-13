@@ -73,6 +73,9 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | `~/projetos/claude/referencias` é avaliada arquivo por arquivo, como foi feito com o `MAPA.md` | cada arquivo tem destino diferente (vault, harness ou descarte) |
 | 13/12/2026 | "tarefa" no lugar de "task" em nomes, pastas e textos novos (`~/vault/tarefas/`, `tarefa@<id>`). `tarefa@<id>` na mensagem é o gatilho que ativa uma tarefa de desenvolvimento na sessão, e `harness@` ativa o harness | é como eu me refiro às tarefas; um gatilho explícito evita falso positivo (número solto, ou a palavra harness falando de outro projeto). Caminhos antigos que ainda existem (`~/projetos/claude/tasks`, `task@` nos dossiês e no histórico do git) só mudam quando forem movidos |
 | 13/12/2026 | Continuidade entre sessões por arquivo de estado e hooks, sem depender de memória da sessão nem de eu lembrar de pedir | uma sessão nova divergiu do plano (propôs `~/trabalho`) porque a decisão existia só no chat |
+| 13/12/2026 | Duas camadas, nenhuma dependente de gatilho ou de pedido. Comportamento (como trabalho e respondo) e regras de continuidade (identificar o trabalho, ler o estado, registrar decisões no mesmo turno, avisar divergência, anotar melhoria do harness sem trocar de foco) ficam no `CLAUDE.md` global. Hooks garantem o estado no contexto no início e depois do compact. `tarefa@<id>` e `harness@` são só atalhos. O `Stop` fica adiado até o registro falhar no uso real | as regras de trabalho estavam neste README e só entravam com `harness@`, então sessões de tarefa ficavam sem elas; um único item ativo misturava foco da sessão com anotação de passagem |
+| 13/12/2026 | Todo trabalho anda passo a passo com rastreio: o `estado.md` ganha a seção Plano, com cada passo e o status (pendente, em andamento, feito) atualizado a cada passo. No harness, o papel é dos Próximos passos deste README | saber a qualquer momento o que falta, o que está em andamento e o que já foi feito, sem depender da conversa |
+| 13/12/2026 | `~/vault/tarefas/` (estado e pendências) recebe commit sem pedir, com mensagem `<tarefa@id>: <o que mudou>`. O resto do vault e o harness continuam com o meu ok | o estado é atualizado a cada passo; pedir ok a cada vez seria atrito, e é um registro local, sem remoto, que se desfaz sem custo |
 
 ## Continuidade entre sessões
 
@@ -88,6 +91,7 @@ Formato do `estado.md`, curto e sempre com estas seções:
 
 ```markdown
 # Objetivo
+# Plano           (um passo por linha: [ ] pendente, [~] em andamento, [x] feito, com o commit)
 # Decisões        (data | decisão | porquê; mudar uma exige o meu ok)
 # Onde parou
 # Próximo passo
@@ -117,8 +121,25 @@ porque valem também nas tarefas de desenvolvimento.
   quando o Claude lê arquivos sob `~/projetos` (vale também em sessão aberta no `~`). O hook `SessionStart`
   foi removido porque só funcionava com a sessão aberta dentro de `~/projetos`. `MAPA.md` removido.
 - [x] Vault de docs criado em `~/vault` (git local, sem remoto): infraestrutura e visão geral dos projetos
-- [ ] Continuidade entre sessões: hooks `UserPromptSubmit`, `SessionStart` e `Stop`, regras no `CLAUDE.md`
-  global e teste com sessão nova numa tarefa real
+- [~] Continuidade entre sessões (Decisões de 13/12):
+  - [x] Registrar decisões e o formato do `estado.md` (`2d5244a`)
+  - [x] Hook `UserPromptSubmit` com `tarefa@<id>` e `harness@` (`13169a8`, `a4f62a7`)
+  - [ ] Commit da correção do `estado-prompt.sh` (ids de exemplo, item ativo)
+  - [~] Novo `CLAUDE.md` global, seção por seção, em `CLAUDE.md.rascunho` (fora do git):
+    1 Postura [x], 2 Comunicação [x], 3 Continuidade [x], 4 Ritmo [x], 5 Postura técnica [x], 6 Código [x],
+    7 Git [x], 8 Agentes [ ] (depois do plano de agentes), 9 Proibições [x]
+  - [ ] Plano de agentes, subagentes e modelos (qual modelo para qual trabalho, o que delegar), pesquisado
+    nas recomendações oficiais e da comunidade; vira a seção 8 do rascunho e os primeiros subagentes
+  - [ ] Levar para `ambientes/selbetti-desenvolvimento.md` a regra de performance (banco da VM não mede volume)
+    e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
+  - [ ] Análise final do rascunho, antes de substituir o `CLAUDE.md`: boas práticas e recomendações da
+    comunidade (documentação oficial e fontes da web), e quais regras deveriam sair do `CLAUDE.md` para
+    outra ferramenta mais adequada (hook, skill, permissão no `settings.json`, subagente, comando)
+  - [ ] Substituir o `CLAUDE.md` pelo rascunho e enxugar este README (sai o que foi para o global)
+  - [ ] Hook `SessionStart`: identificação pela branch ou diretório, lista de tarefas, gatilhos e recarga após o compact
+  - [ ] Mover os dossiês para `~/vault/tarefas/` e criar o `estado.md` das tarefas ativas
+  - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
+  - Adiado: hook `Stop`, só se o registro falhar no uso real
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
@@ -138,3 +159,4 @@ com o motivo, em vez de sair da lista.
 | Decidir se o harness terá o MCP do Playwright para teste em tela | `settings.json` | aberta |
 | Decidir se `notas/` entra no git (hoje fora; com o MAPA dividido, só a skill `mapear-projeto` escreve lá) | `.gitignore` | aberta |
 | Criar o remoto do vault (privado, HTTPS com PAT, SHA-1) | `~/vault` | aberta |
+| Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

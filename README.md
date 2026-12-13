@@ -131,7 +131,7 @@ porque valem também nas tarefas de desenvolvimento.
   - [x] Registrar decisões e o formato do `estado.md` (`2d5244a`)
   - [x] Hook `UserPromptSubmit` com `tarefa@<id>` e `harness@` (`13169a8`, `a4f62a7`)
   - [x] Commit da correção do `estado-prompt.sh` (ids de exemplo, item ativo) (`d7e8efa`)
-  - [~] Novo `CLAUDE.md` global, seção por seção, em `CLAUDE.md.rascunho` (fora do git):
+  - [x] Novo `CLAUDE.md` global, seção por seção, em `CLAUDE.md.rascunho` (fora do git):
     1 Postura [x], 2 Comunicação [x], 3 Continuidade [x], 4 Ritmo [x], 5 Postura técnica [x], 6 Código [x],
     7 Git [x], 8 Agentes [x], 9 Proibições [x]
   - [x] Plano de agentes, subagentes e modelos, pesquisado e aprovado (Decisões de 13/12)
@@ -173,7 +173,8 @@ porque valem também nas tarefas de desenvolvimento.
       dentro do passo do hook `SessionStart`, que ainda não existe
     - Descartados: `~/.claude/rules/` no lugar do link `~/projetos/CLAUDE.md` (base dos caminhos no nível de
       usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
-  - [ ] Substituir o `CLAUDE.md` pelo rascunho e enxugar este README (sai o que foi para o global)
+  - [x] Substituir o `CLAUDE.md` pelo rascunho (173 linhas; rascunho apagado)
+  - [ ] Enxugar este README: sai o que foi para o global, inclusive Retomada e "Como trabalhamos"
   - [ ] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
     (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas)
   - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;

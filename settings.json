@@ -18,11 +18,12 @@
       "Bash(npm test:*)",
       "Bash(pytest:*)",
       "Bash(go test:*)",
-      "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)"
+      "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)",
+      "Bash(git -C ~/vault add tarefas/:*)",
+      "Bash(git -C ~/vault commit:*)"
     ],
     "ask": [
       "Bash(git push:*)",
-      "Bash(git commit:*)",
       "Bash(npm install:*)",
       "Bash(pip install:*)",
       "Bash(sudo:*)"
@@ -49,6 +50,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/guard-bash.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/commit-ok.sh"
           }
         ]
       }

@@ -148,8 +148,8 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
   - [x] Substituir o `CLAUDE.md` pelo rascunho (173 linhas; rascunho apagado)
   - [x] Enxugar este README: saíram Retomada e "Como trabalhamos" (estão no `CLAUDE.md` global) e o bloco de comandos do Fluxo de mudança
-  - [ ] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
-    (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas)
+  - [x] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
+    (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas). 4 casos ok com HOME falso
   - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;
     `startup`/`clear` carregam a tarefa pela branch com id (lida do `.git/HEAD`, sem rodar git) ou listam até 8
     tarefas com `estado.md`; sempre uma linha lembrando os gatilhos (`tarefa@<id>`, `harness@`); `resume` não faz

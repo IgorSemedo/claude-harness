@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # UserPromptSubmit: quando a mensagem cita tarefa@<id> ou harness@, injeta o arquivo de estado
-# desse item uma vez por sessão e o marca como item ativo (lido pelos hooks SessionStart e Stop).
+# desse item uma vez por sessão e o marca como item ativo (lido pelos hooks PreCompact e SessionStart).
+# harness@ não tira o lugar de uma tarefa já ativa.
 # Tarefa sem estado.md só gera aviso; o item ativo não muda até existir um estado para carregar.
 # A saída entra no contexto. Nunca bloqueia: sempre sai com 0.
 entrada=$(cat)
@@ -12,7 +13,10 @@ mkdir -p "$marcas" || exit 0
 carregar() {  # $1 = chave, $2 = arquivo de estado, $3 = título
   [ -e "$marcas/carregado-$1" ] && return
   touch "$marcas/carregado-$1"
-  printf '%s\n' "$2" > "$marcas/ativo"
+  # harness@ no meio de uma tarefa carrega o README, mas a tarefa continua sendo o foco da sessão.
+  if [ "$1" != harness ] || ! grep -q '/vault/tarefas/' "$marcas/ativo" 2>/dev/null; then
+    printf '%s\n' "$2" > "$marcas/ativo"
+  fi
   echo "## Estado de $3 ($2)"
   echo "Fonte da verdade deste item. Proposta que contraria uma decisão daqui: diga isso e pergunte."
   echo "Decisão nova: registre neste arquivo no mesmo turno."

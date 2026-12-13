@@ -163,9 +163,14 @@ porque valem também nas tarefas de desenvolvimento.
     - [x] Hook `PostToolUse` avisando travessão gravado por Write/Edit (`hooks/travessao.sh`, olha só o texto
       que a edição gravou). Aprovada em 13/12; 6 casos ok no scratchpad; ao vivo, um Write com travessão
       devolveu o aviso com arquivo e linha
-    - [ ] Autonomia: rodar `fewer-permission-prompts` para liberar leituras repetidas; modo "executar plano
-      aprovado" avaliado no redesenho da `sdd`. Aguardando aprovação
-    - [ ] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aguardando aprovação
+    - [~] Autonomia: rodar `fewer-permission-prompts` para liberar leituras repetidas; modo "executar plano
+      aprovado" avaliado no redesenho da `sdd`. Aprovada em 13/12. Primeira varredura (12 transcrições, quase
+      só trabalho no harness): nenhum item entrou. Os comandos frequentes já são liberados pelo Claude Code
+      (grep, head, sed, jq, git de leitura) ou não são só leitura (git add/commit, python3, rm, cp), e `ssh`
+      não entra em regra com curinga porque executa qualquer coisa na VM. Repetir depois de umas duas semanas
+      de tarefas reais nas VMs
+    - [ ] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aprovada em 13/12; feita
+      dentro do passo do hook `SessionStart`, que ainda não existe
     - Descartados: `~/.claude/rules/` no lugar do link `~/projetos/CLAUDE.md` (base dos caminhos no nível de
       usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
   - [ ] Substituir o `CLAUDE.md` pelo rascunho e enxugar este README (sai o que foi para o global)
@@ -174,7 +179,7 @@ porque valem também nas tarefas de desenvolvimento.
   - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;
     `startup`/`clear` carregam a tarefa pela branch com id (lida do `.git/HEAD`, sem rodar git) ou listam até 8
     tarefas com `estado.md`; sempre uma linha lembrando os gatilhos (`tarefa@<id>`, `harness@`); `resume` não faz
-    nada. Harness fica fora da lista de início. Testes com HOME falso antes de registrar
+    nada. Ao carregar um estado, imprime também a instrução de briefing (análise final, mudança aprovada em 13/12). Harness fica fora da lista de início. Testes com HOME falso antes de registrar
   - [ ] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)

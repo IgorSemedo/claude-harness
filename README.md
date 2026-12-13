@@ -132,7 +132,7 @@ porque valem também nas tarefas de desenvolvimento.
     7 Git [x], 8 Agentes [x], 9 Proibições [x]
   - [x] Plano de agentes, subagentes e modelos, pesquisado e aprovado (Decisões de 13/12)
   - [x] Seção 8 do rascunho [x] e migração dos subagentes, um por turno: `Explore` [x] (testado na tarefa 165702), `testador` [x] (941 testes na monitoria), `revisor` [x] (commit ae262fd5d8 da 165702, em Opus)
-  - [ ] Levar para `ambientes/selbetti-desenvolvimento.md` a regra de performance (banco da VM não mede volume)
+  - [x] Levar para `ambientes/selbetti-desenvolvimento.md` a regra de performance (banco da VM não mede volume)
     e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
   - [ ] Análise final do rascunho, antes de substituir o `CLAUDE.md`: boas práticas e recomendações da
     comunidade (documentação oficial e fontes da web), e quais regras deveriam sair do `CLAUDE.md` para

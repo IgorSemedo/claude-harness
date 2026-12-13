@@ -19,6 +19,10 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   `ssh <vm> 'cd /sistema/<repo> && <comando>'` (caminho do host trocando `~/projetos/<vm>` por `/sistema`).
 - `/sistema/monitoria` dentro da nexus é só cópia para consulta: não roda lá; ao atualizar, só o pull.
 - `/etc/hosts` do host: gravar só com `sudo tee /etc/hosts`, a única escrita liberada sem senha.
+- O banco das VMs não representa o volume dos clientes, nem com massa de teste carregada: nunca use o
+  volume observado nele ("são tabelas pequenas") para justificar performance. Argumente por
+  cardinalidade e complexidade em função das variáveis do domínio e por prática de mercado. O banco
+  local valida schema e sintaxe, não volume.
 
 ## Git
 - Sempre via ssh na VM. Pela montagem é lento e falha com "dubious ownership". Não usar `safe.directory`.
@@ -27,6 +31,7 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   O cache da credencial na VM vale 10 h (`credential.helper 'cache --timeout=36000'` no `/root/.gitconfig`).
   Não centralizar credenciais no host nem usar ForwardAgent.
 - Padrão de commit e de branch: seguir as skills do time no repositório (`commit-nexus`, `commit-monitoria`).
+- Na branch da tarefa, o squash para a branch principal é feito no PR, pela interface do Azure DevOps.
 - Na nexus, nunca incluir em commit os arquivos do ambiente local: `nginx.conf`, `favicon.ico`,
   `logo_login.png` e `uraEdit.css`.
 

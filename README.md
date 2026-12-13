@@ -143,8 +143,10 @@ porque valem também nas tarefas de desenvolvimento.
       marcas `carregado-*` para o estado poder entrar de novo. A regra "Antes de compactar" do rascunho encolhe
       para "grave tudo no estado antes". Aprovada em 13/12; criado, testado com runtime falso e registrado no
       `settings.json`; falta conferir num compact real
-    - [ ] Segredos: deny `Read(**/.env)`, `Read(**/.env.*)`, `Read(~/.config/azure-devops/**)` e `guard-bash`
-      bloqueando ssh com cat/less/grep em `.env` (hoje `Read(./.env)` só vale na pasta de abertura). Aguardando aprovação
+    - [x] Segredos: deny `Read(**/.env)`, `Read(**/.env.*)`, `Read(~/.config/azure-devops/**)` e `guard-bash`
+      bloqueando leitura de `.env` (inclusive via ssh, `source` e `<`) e qualquer comando no diretório do token
+      do Azure DevOps; `.env.example/.dist/.sample` passam no Bash. Aprovada em 13/12; 40 casos do guard ok e
+      bloqueio conferido ao vivo (Read de um `.env` falso fora da pasta de abertura e `ssh nexus 'cat .../.env'`)
     - [ ] Commit no vault: `git commit` em `permissions.ask` anula a exceção de `~/vault/tarefas/`; hook
       `PreToolUse` libera lá e pede no resto (conferir antes se a liberação do hook vence o `ask`). Aguardando aprovação
     - [ ] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma

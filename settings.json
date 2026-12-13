@@ -35,7 +35,10 @@
       "Read(~/.aws/**)",
       "Read(~/.claude/.credentials.json)",
       "Bash(git push --force:*)",
-      "Bash(git push -f:*)"
+      "Bash(git push -f:*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(~/.config/azure-devops/**)"
     ]
   },
   "hooks": {

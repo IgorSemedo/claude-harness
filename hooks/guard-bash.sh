@@ -12,6 +12,16 @@ tem() { printf '%s' "$cmd" | grep -Eiq -- "$1"; }
 
 tem "$perigo" && bloqueia ""
 
+# segredos: nunca ler .env nem o token do Azure DevOps, nem dentro de ssh (as regras deny do
+# settings.json só cobrem a ferramenta Read). Modelos de exemplo (.env.example/.dist/.sample) passam.
+sem_modelo=$(printf '%s' "$cmd" | sed -E 's/\.env\.(example|dist|sample)//g')
+if printf '%s' "$sem_modelo" | grep -Eq -- "(^|[ /'\"=<])\.env(\.[A-Za-z0-9_-]+)?(\$|[ '\";|&)])"; then
+  if printf '%s' "$sem_modelo" | grep -Eq -- "(^|[ ;&|'\"(])(cat|less|more|head|tail|grep|egrep|rg|sed|awk|bat|strings|xxd|od|base64|cp|scp|rsync|source|vi|vim|nano|diff)( |\$)|<[ ]*[^ ]*\.env"; then
+    bloqueia "Arquivo .env tem segredos: não leia, nem pela VM. Se o passo precisar de um valor, peça ao usuário."
+  fi
+fi
+tem "\.config/azure-devops" && bloqueia "O token do Azure DevOps não é lido pelo agente."
+
 # nexus: a suíte principal testes/phpunit.xml faz ligações reais pela rede telefônica.
 # phpunit na nexus só com -c apontando para a suíte de uma pasta (usuario/phpunit.xml etc.).
 if tem "(ssh +nexus|/sistema/nexus|projetos/nexus/nexus)" && tem "(^|[ /;&|'\"])phpunit( |$|['\"])"; then

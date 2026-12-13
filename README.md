@@ -81,6 +81,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | Antes de compactar, gravar no estado tudo que só existe na conversa e só então sugerir o `/compact` com texto de foco (fonte da verdade, próximo passo, regras de trabalho, o que não pode se perder). Regra na seção Continuidade do novo `CLAUDE.md`; a análise final avalia se um hook (`PreCompact`) pode reforçar | o compact resume a conversa sem controle sobre o que sobra; o que está em arquivo não depende dele |
 | 13/12/2026 | Hook `PreCompact` imprime o foco do resumo do compact (fonte da verdade, regras de trabalho, próximo passo), sem bloquear | o stdout do `PreCompact` vira instrução do resumo, então o auto-compact deixa de rodar sem foco; bloquear o automático estouraria o contexto |
 | 13/12/2026 | `git commit` sai do `permissions.ask`; o hook `hooks/commit-ok.sh` (`PreToolUse`) devolve "ask" para todo commit, menos `git -C ~/vault commit -m "<msg>"` com o stage inteiro em `tarefas/`, liberado por regras `allow` estreitas | a documentação diz que regras deny e ask valem seja qual for o retorno do hook, então o `ask` anulava a exceção do vault; o "ask" do hook leva ao pedido de aprovação também no modo automático. Risco aceito: falha do hook deixa commit fora do vault sem pedido |
+| 13/12/2026 | Tamanho do `CLAUDE.md` global segue a documentação oficial: abaixo de 200 linhas. A meta anterior de ~120 deixa de valer | a documentação diz que arquivo maior gasta contexto e reduz a aderência, e põe o limite em 200; chegar a 120 exigiria cortar a Postura, que é regra de correção repetida |
 
 ## Continuidade entre sessões
 
@@ -157,8 +158,11 @@ porque valem também nas tarefas de desenvolvimento.
       as regras não ficarem sem lugar enquanto a skill não existe
     - [x] Cortes: cabeçalho do rascunho, "pode editar e git add", "não chute comandos", atribuição citando que o
       `settings.json` já zera `attribution`. Aprovada e feita em 13/12 (rascunho de 180 para 174 linhas)
-    - [ ] Meta de tamanho ~150 linhas em vez de ~120, mantendo a Postura. Aguardando aprovação
-    - [ ] Hook `PostToolUse` avisando travessão gravado por Write/Edit. Aguardando aprovação
+    - [x] Meta de tamanho: a da documentação oficial, abaixo de 200 linhas (no lugar das ~120 combinadas antes),
+      mantendo a Postura. Decidida em 13/12 (ver Decisões)
+    - [x] Hook `PostToolUse` avisando travessão gravado por Write/Edit (`hooks/travessao.sh`, olha só o texto
+      que a edição gravou). Aprovada em 13/12; 6 casos ok no scratchpad; ao vivo, um Write com travessão
+      devolveu o aviso com arquivo e linha
     - [ ] Autonomia: rodar `fewer-permission-prompts` para liberar leituras repetidas; modo "executar plano
       aprovado" avaliado no redesenho da `sdd`. Aguardando aprovação
     - [ ] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aguardando aprovação

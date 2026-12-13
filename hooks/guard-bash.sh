@@ -3,8 +3,32 @@
 # Sair com código 2 bloqueia a ação; o texto em stderr volta ao modelo.
 cmd=$(jq -r '.tool_input.command // ""')
 perigo='rm -rf? +(/|~|\*|\$HOME)( |$)|git push .*(-f|--force)( |$)|git reset --hard|git clean -[a-z]*f|DROP +(TABLE|DATABASE)|TRUNCATE +TABLE|chmod -R 777|(curl|wget)[^|]*\| *(sudo +)?(ba)?sh|(cat|less|head|tail|more) +[^|;]*\.env( |$)'
-if printf '%s' "$cmd" | grep -Eiq "$perigo"; then
-  echo "Bloqueado pelo harness (~/.claude/hooks/guard-bash.sh): '$cmd'. Explique ao usuário por que precisa disso ou use uma alternativa segura." >&2
+
+bloqueia() {
+  echo "Bloqueado pelo harness (~/.claude/hooks/guard-bash.sh): '$cmd'. $1 Explique ao usuário por que precisa disso ou use uma alternativa segura." >&2
   exit 2
+}
+tem() { printf '%s' "$cmd" | grep -Eiq -- "$1"; }
+
+tem "$perigo" && bloqueia ""
+
+# nexus: a suíte principal testes/phpunit.xml faz ligações reais pela rede telefônica.
+# phpunit na nexus só com -c apontando para a suíte de uma pasta (usuario/phpunit.xml etc.).
+if tem "(ssh +nexus|/sistema/nexus|projetos/nexus/nexus)" && tem "(^|[ /;&|'\"])phpunit( |$|['\"])"; then
+  if tem "testes/phpunit\.xml|(-c|--configuration)[= ]+['\"]?(\./)?phpunit\.xml" \
+     || ! tem "(-c|--configuration)[= ]+['\"]?[A-Za-z0-9_.-]+/phpunit[A-Za-z0-9_-]*\.xml"; then
+    bloqueia "Na nexus, phpunit só com -c <suite>/phpunit.xml: a suíte principal faz ligações telefônicas reais."
+  fi
+fi
+
+# monitoria: o banco é backup de produção. Fila só a de relatórios; cron e worker continuam desligados.
+if tem "(ssh +monitoria|/sistema/monitoria|projetos/monitoria)"; then
+  if tem "artisan +(queue:(work|listen)|horizon)" && ! tem "--queue[= ]+['\"]?relatorios( |$|['\"])"; then
+    bloqueia "Na monitoria, fila só com --queue=relatorios (a default tem cerca de 23 mil jobs)."
+  fi
+  if { tem "desativados-task164429" && tem "(^|[ ;&|'\"])(mv|cp|ln|install|rsync) "; } \
+     || tem "(systemctl|service) +[^;&|]*(start|enable|restart|unmask)[^;&|]*(cron|supervisor)|(systemctl|service) +[^;&|]*(cron|supervisor)[^;&|]*(start|restart)|supervisorctl +(start|restart|update|reread)|crontab +[^-]|crontab +-e"; then
+    bloqueia "Na monitoria, cron e worker estão desligados de propósito; religar só com o ok do Igor."
+  fi
 fi
 exit 0

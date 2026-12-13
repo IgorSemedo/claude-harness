@@ -41,15 +41,35 @@ git add -A && git commit -m "harness: <o que mudou>" && git push
 Não substitua a pasta `~/.claude` de lá, porque ela tem o estado daquela instalação.
 Clone em uma pasta temporária e mova a `.git` e os arquivos do harness para dentro de `~/.claude`.
 
+## Retomada
+
+Para uma sessão nova continuar daqui: abrir a sessão em `~/.claude` e pedir
+"leia o README e me dê o briefing de retomada". O primeiro turno é só o briefing, sem alterar nada:
+objetivo, onde parou, estado conferido no git (`git status`, `git log -3` aqui e em `~/vault`),
+decisões esperando e o próximo passo. Em divergência, vale o git, não este texto.
+
+### Como trabalhamos neste projeto
+
+- Um passo por turno quando altera arquivo ou configuração. Leitura e diagnóstico podem ir juntos.
+- Conferir no sistema real (arquivo, VM, git) antes de afirmar ou mudar; documento antigo é pista.
+- Documento novo ou migrado: revisar ponto a ponto comigo antes de gravar.
+- Commit só com o meu ok naquele momento, com a mensagem proposta, sem linha de atribuição.
+  O push é meu (HTTPS com PAT).
+- Fechamento do turno: Resultado, Precisa de você (uma decisão), Atenção, Evidência, Próximo passo,
+  Pendências. Seção vazia não aparece.
+- Sem travessão nos textos.
+
 ## Próximos passos
 
 - [x] `CLAUDE.md` global
 - [x] `settings.json`: permissões e hooks (guard-bash, format, notificação)
 - [ ] skill `mapear-projeto`: ajustar para rodar comandos na VM via ssh e focar nos satélites
-  (nexus e monitoria já têm CLAUDE.md do time)
+  (nexus e monitoria já têm CLAUDE.md do time). Até o ajuste, `skills/mapear-projeto/` e a remoção de
+  `skills/.gitkeep` ficam fora do git de propósito.
 - [ ] subagente `revisor`
-- [x] Camada de ambiente: `ambientes/selbetti-desenvolvimento.md`, carregado pelo hook
-  `hooks/ambiente.sh` em sessões sob `~/projetos`; links `~/projetos/CLAUDE.md` e `MAPA.md` removidos
+- [x] Camada de ambiente: `ambientes/selbetti-desenvolvimento.md`, carregado pelo link `~/projetos/CLAUDE.md`
+  quando o Claude lê arquivos sob `~/projetos` (vale também em sessão aberta no `~`). O hook `SessionStart`
+  foi removido porque só funcionava com a sessão aberta dentro de `~/projetos`. `MAPA.md` removido.
 - [x] Vault de docs criado em `~/vault` (git local, sem remoto): infraestrutura e visão geral dos projetos
 - [ ] `~/projetos` só com montagens SSHFS: tirar de lá `claude/` (dossiês) e `ferramentas/`
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
@@ -63,7 +83,7 @@ com o motivo, em vez de sair da lista.
 
 | Pendência | Onde | Situação |
 |---|---|---|
-| Teste real do hook `SessionStart`: abrir sessão nova em `~/projetos/nexus/nexus` e perguntar quais regras de ambiente vieram. Se falhar, recriar os links: `ln -s ~/.claude-config/ambientes/selbetti/CLAUDE.md ~/projetos/CLAUDE.md` | `hooks/ambiente.sh` | aberta |
+| Teste real do hook `SessionStart`: abrir sessão nova em `~/projetos/nexus/nexus` e perguntar quais regras de ambiente vieram. Se falhar, recriar os links: `ln -s ~/.claude-config/ambientes/selbetti/CLAUDE.md ~/projetos/CLAUDE.md` | `hooks/ambiente.sh` | descartado: hook removido em 13/12/2026, substituído pelo link `~/projetos/CLAUDE.md`, que vale também em sessão aberta no `~`. Testado com subagente a partir do `~`: as regras entraram após a leitura de um arquivo em `~/projetos/claude/` |
 | `git-vm` guarda o token do Azure DevOps no host (`~/.config/azure-devops/pat`), contra a regra de não centralizar credenciais no host | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Conferir se o `admNcall bd` (CLAUDE.md do nexus) e a sequência manual do `diffBD.php` (ambiente) são o mesmo fluxo | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Decidir se o harness terá o MCP do Playwright para teste em tela | `settings.json` | aberta |

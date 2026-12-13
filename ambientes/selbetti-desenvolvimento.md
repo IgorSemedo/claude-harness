@@ -1,6 +1,6 @@
 # Código nas VMs (ambiente selbetti-desenvolvimento)
 
-Carregado pelo hook `~/.claude/hooks/ambiente.sh` em toda sessão iniciada sob `~/projetos`.
+Carregado pelo link `~/projetos/CLAUDE.md`: o Claude Code lê este arquivo ao acessar qualquer arquivo sob `~/projetos`.
 Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 
 ## Onde está cada coisa

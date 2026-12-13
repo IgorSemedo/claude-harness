@@ -102,6 +102,16 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/estado-inicio.sh"
+          }
+        ]
+      }
     ]
   },
   "autoMode": {

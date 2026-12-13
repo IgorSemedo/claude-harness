@@ -150,10 +150,13 @@ Hooks que mantêm isso sem depender de alguém lembrar:
   - [x] Enxugar este README: saíram Retomada e "Como trabalhamos" (estão no `CLAUDE.md` global) e o bloco de comandos do Fluxo de mudança
   - [x] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
     (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas). 4 casos ok com HOME falso
-  - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;
+  - [x] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;
     `startup`/`clear` carregam a tarefa pela branch com id (lida do `.git/HEAD`, sem rodar git) ou listam até 8
     tarefas com `estado.md`; sempre uma linha lembrando os gatilhos (`tarefa@<id>`, `harness@`); `resume` não faz
-    nada. Ao carregar um estado, imprime também a instrução de briefing (análise final, mudança aprovada em 13/12). Harness fica fora da lista de início. Testes com HOME falso antes de registrar
+    nada. Ao carregar um estado, imprime também a instrução de briefing (análise final, mudança aprovada em 13/12). Harness fica fora da lista de início. Testes com HOME falso antes de registrar.
+    Escrito e testado no scratchpad (11 casos: resume, branch com e sem estado, subpasta, worktree, HEAD destacado,
+    compact com tarefa, com harness e sem ativo, sem tarefas, entrada inválida). Instalado; ao vivo, sessão nova no `~` recebeu a linha dos atalhos e o `CLAUDE.md` novo.
+    Branch com tarefa e compact só são conferidos ao vivo quando existir tarefa com `estado.md`
   - [ ] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)

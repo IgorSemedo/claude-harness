@@ -13,6 +13,9 @@ leitura: `ssh <vm> 'cd /sistema/<repo> && git diff ...'`, `git log`, `git show`.
 Quem chamou informa: o repositório, o diff ou a faixa de commits, e o que a mudança deveria fazer.
 Se faltar o objetivo da mudança, revise só correção e segurança e diga que o objetivo não veio.
 
+Antes de revisar, leia `~/.claude/skills/padroes-de-codigo/referencias/seguranca.md` e `desenho.md`: são
+a régua dos itens 2 e 5.
+
 O que procurar, nesta ordem:
 
 1. Defeito: comportamento errado, caso de borda sem tratamento (vazio, nulo, limite, repetição),
@@ -22,8 +25,9 @@ O que procurar, nesta ordem:
 3. Contrato e chamadores: assinatura, formato de retorno, schema ou endpoint mudado sem ter sido pedido.
    Procure quem chama o ponto alterado, inclusive por caminhos indiretos (SQL em string, chamada
    dinâmica, include), e aponte o chamador que muda de comportamento sem ter sido pedido.
-4. Teste: comportamento novo sem teste, teste que passaria mesmo com o código errado, regra protegida
-   sem teste que diga qual é.
+4. Teste: comportamento novo sem teste, teste que passaria mesmo com o código errado (valor esperado
+   calculado pelo próprio código, asserção fraca), teste alterado depois de ter falhado, teste de
+   caracterização sem a confirmação de que foi visto falhando, regra protegida sem teste que diga qual é.
 5. Desenho: regra duplicada, responsabilidade misturada, número mágico. Só o que tiver custo concreto.
 
 Leia o trecho alterado e o entorno necessário, não o arquivo inteiro: os arquivos destes projetos

@@ -225,9 +225,12 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       enquadramento, entendimento-e-entrega, spec-e-plano, execucao), `modelos/` (pedido, spec, plano, estado) e
       `agents/escritor-testes.md`. Ainda não usada numa tarefa real
     - Dependência: a `padroes-de-codigo` será migrada como skill própria, em passo separado logo depois da `sdd`
-  - [ ] Migrar a skill `padroes-de-codigo` do `~/.claude-config` como skill própria, revisada ponto a ponto (o que
+  - [x] Migrar a skill `padroes-de-codigo` do `~/.claude-config` como skill própria, revisada ponto a ponto (o que
     duplica o `CLAUDE.md` sai). Decidido em 13/12: não fica só dentro da `sdd` porque a trilha direto também escreve
     código, e o `escritor-testes` e o `revisor` usam partes dela. Até lá, o `execucao.md` da `sdd` aponta para ela
+    Feito em 13/12: `SKILL.md` (referência, comentários, quando ler cada referência) e `referencias/` (desenho,
+    testes, seguranca, refatoracao). O `escritor-testes` lê o `testes.md` e faz a sabotagem da caracterização com
+    protocolo verificável; o `revisor` lê o `seguranca.md` e o `desenho.md` e confere teste alterado e caracterização
   - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real

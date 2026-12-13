@@ -25,8 +25,8 @@ tarefa. Antes de implementar, carregar a skill `padroes-de-codigo`.
    formatador só nos arquivos do diff, com o comando do próprio repositório; formatador que reescreve o
    arquivo inteiro roda em modo de checagem. Aviso que já existia fica; aviso novo, em linha que o passo
    escreveu, é corrigido antes da parada.
-6. **Revisão.** O `revisor` recebe o diff do passo, o objetivo copiado da `spec.md`, o item do Pronto quando e
-   a instrução: "só o que afeta correção, sem estilo; confira se o teste mudou depois do vermelho e se ele
+6. **Revisão.** O `revisor` recebe o diff do passo, o objetivo copiado da `spec.md`, o item do Pronto quando, o
+   nome dos testes que o `escritor-testes` entregou e a instrução: "só o que afeta correção, sem estilo; confira se o teste mudou depois do vermelho e se ele
    falharia com uma implementação errada". Em banco, dinheiro ou segurança, `model: opus`. Conferir cada
    achado no código; achado confirmado é corrigido no mesmo passo, com teste, antes da parada.
 7. **Registro.** No `estado.md`: o passo como feito aguardando commit, Onde parou e Próximo passo. Commit no

@@ -17,7 +17,8 @@
       "Bash(npm run lint:*)",
       "Bash(npm test:*)",
       "Bash(pytest:*)",
-      "Bash(go test:*)"
+      "Bash(go test:*)",
+      "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)"
     ],
     "ask": [
       "Bash(git push:*)",
@@ -79,6 +80,13 @@
           }
         ]
       }
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Host containment: nexus e monitoria são VMs de desenvolvimento locais do usuário (VirtualBox, rede host-only 192.168.56.0/24), acessadas por ssh como root. Rodar testes, ler código e rodar git nelas via ssh é o fluxo normal de trabalho.",
+      "Na monitoria, o banco é backup de produção de um cliente: nunca gravar nele, nunca rodar a fila default nem religar cron e worker. Na nexus, nunca rodar a suíte testes/phpunit.xml (faz ligações telefônicas reais)."
     ]
   }
 }

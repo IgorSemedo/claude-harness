@@ -131,7 +131,7 @@ porque valem também nas tarefas de desenvolvimento.
     1 Postura [x], 2 Comunicação [x], 3 Continuidade [x], 4 Ritmo [x], 5 Postura técnica [x], 6 Código [x],
     7 Git [x], 8 Agentes [x], 9 Proibições [x]
   - [x] Plano de agentes, subagentes e modelos, pesquisado e aprovado (Decisões de 13/12)
-  - [~] Seção 8 do rascunho [x] e migração dos subagentes, um por turno: `Explore` [x] (testado na tarefa 165702), `testador` [ ], `revisor` [ ]
+  - [~] Seção 8 do rascunho [x] e migração dos subagentes, um por turno: `Explore` [x] (testado na tarefa 165702), `testador` [x] (941 testes na monitoria), `revisor` [ ]
   - [ ] Levar para `ambientes/selbetti-desenvolvimento.md` a regra de performance (banco da VM não mede volume)
     e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
   - [ ] Análise final do rascunho, antes de substituir o `CLAUDE.md`: boas práticas e recomendações da
@@ -165,5 +165,6 @@ com o motivo, em vez de sair da lista.
 | Decidir se o harness terá o MCP do Playwright para teste em tela | `settings.json` | aberta |
 | Decidir se `notas/` entra no git (hoje fora; com o MAPA dividido, só a skill `mapear-projeto` escreve lá) | `.gitignore` | aberta |
 | Criar o remoto do vault (privado, HTTPS com PAT, SHA-1) | `~/vault` | aberta |
+| Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | aberta |
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

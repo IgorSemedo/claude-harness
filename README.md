@@ -79,6 +79,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | Modelos e subagentes: Opus na sessão para desenho e decisões; Sonnet para executar passos mecânicos de plano aprovado (o agente sugere a troca quando a fase muda); subagentes com modelo fixo: `Explore` (Sonnet com esforço medium, substitui o embutido; Haiku com low descartado porque em legado a lógica fica em caminhos indiretos e um chamador esquecido custa caro), `testador` (Haiku), `revisor` (Sonnet, Opus em banco, dinheiro ou segurança); `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` como rede de proteção; medir o consumo antes e depois | sem configuração, subagentes herdam o Opus e o Explore embutido usa o alias `opus`; a documentação oficial recomenda modelos mais baratos para busca e tarefas delimitadas |
 | 13/12/2026 | A skill `sdd` será refeita para o harness novo, aproveitando o aprendizado da antiga e ideias da comunidade, em vez de adotar outra metodologia pronta. O redesenho vem antes da mudança dos dossiês | os dossiês dependem do formato que a `sdd` definir; mover antes faria mudar o formato duas vezes. A antiga tem regras nascidas de erros reais, mas não conhece o `estado.md` nem os subagentes |
 | 13/12/2026 | Antes de compactar, gravar no estado tudo que só existe na conversa e só então sugerir o `/compact` com texto de foco (fonte da verdade, próximo passo, regras de trabalho, o que não pode se perder). Regra na seção Continuidade do novo `CLAUDE.md`; a análise final avalia se um hook (`PreCompact`) pode reforçar | o compact resume a conversa sem controle sobre o que sobra; o que está em arquivo não depende dele |
+| 13/12/2026 | Hook `PreCompact` imprime o foco do resumo do compact (fonte da verdade, regras de trabalho, próximo passo), sem bloquear | o stdout do `PreCompact` vira instrução do resumo, então o auto-compact deixa de rodar sem foco; bloquear o automático estouraria o contexto |
 
 ## Continuidade entre sessões
 
@@ -135,11 +136,26 @@ porque valem também nas tarefas de desenvolvimento.
   - [x] Seção 8 do rascunho [x] e migração dos subagentes, um por turno: `Explore` [x] (testado na tarefa 165702), `testador` [x] (941 testes na monitoria), `revisor` [x] (commit ae262fd5d8 da 165702, em Opus)
   - [x] Levar para `ambientes/selbetti-desenvolvimento.md` a regra de performance (banco da VM não mede volume)
     e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
-  - [ ] Análise final do rascunho, antes de substituir o `CLAUDE.md`: boas práticas e recomendações da
-    comunidade (documentação oficial e fontes da web), e quais regras deveriam sair do `CLAUDE.md` para
-    outra ferramenta mais adequada (hook, skill, permissão no `settings.json`, subagente, comando);
-    e onde dar mais autonomia (o que pode rodar sem me perguntar) para agilizar os processos repetitivos do dia a dia;
-    e se um hook `PreCompact` pode reforçar a regra de gravar tudo antes do compact
+  - [x] Análise final do rascunho (documentação oficial de memória, boas práticas, hooks e skills; HumanLayer;
+    blog de steering da Anthropic). Mudanças propostas, aprovadas uma a uma:
+    - [ ] Hook `PreCompact` (`hooks/estado-compact.sh`): imprime o foco do resumo (fonte da verdade = estado do
+      item ativo, regras de trabalho, próximo passo), inclusive no auto-compact; não bloqueia. A regra "Antes de
+      compactar" do rascunho encolhe para "grave tudo no estado antes". Aprovada em 13/12
+    - [ ] Segredos: deny `Read(**/.env)`, `Read(**/.env.*)`, `Read(~/.config/azure-devops/**)` e `guard-bash`
+      bloqueando ssh com cat/less/grep em `.env` (hoje `Read(./.env)` só vale na pasta de abertura). Aguardando aprovação
+    - [ ] Commit no vault: `git commit` em `permissions.ask` anula a exceção de `~/vault/tarefas/`; hook
+      `PreToolUse` libera lá e pede no resto (conferir antes se a liberação do hook vence o `ask`). Aguardando aprovação
+    - [ ] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma
+      linha apontando para ela. Aguardando aprovação
+    - [ ] Cortes: cabeçalho do rascunho, "pode editar e git add", "não chute comandos", atribuição em uma linha
+      (o `settings.json` já zera `attribution`). Aguardando aprovação
+    - [ ] Meta de tamanho ~150 linhas em vez de ~120, mantendo a Postura. Aguardando aprovação
+    - [ ] Hook `PostToolUse` avisando travessão gravado por Write/Edit. Aguardando aprovação
+    - [ ] Autonomia: rodar `fewer-permission-prompts` para liberar leituras repetidas; modo "executar plano
+      aprovado" avaliado no redesenho da `sdd`. Aguardando aprovação
+    - [ ] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aguardando aprovação
+    - Descartados: `~/.claude/rules/` no lugar do link `~/projetos/CLAUDE.md` (base dos caminhos no nível de
+      usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
   - [ ] Substituir o `CLAUDE.md` pelo rascunho e enxugar este README (sai o que foi para o global)
   - [ ] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
     (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas)

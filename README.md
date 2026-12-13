@@ -78,6 +78,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | `~/vault/tarefas/` (estado e pendências) recebe commit sem pedir, com mensagem `<tarefa@id>: <o que mudou>`. O resto do vault e o harness continuam com o meu ok | o estado é atualizado a cada passo; pedir ok a cada vez seria atrito, e é um registro local, sem remoto, que se desfaz sem custo |
 | 13/12/2026 | Modelos e subagentes: Opus na sessão para desenho e decisões; Sonnet para executar passos mecânicos de plano aprovado (o agente sugere a troca quando a fase muda); subagentes com modelo fixo: `Explore` (Sonnet com esforço medium, substitui o embutido; Haiku com low descartado porque em legado a lógica fica em caminhos indiretos e um chamador esquecido custa caro), `testador` (Haiku), `revisor` (Sonnet, Opus em banco, dinheiro ou segurança); `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` como rede de proteção; medir o consumo antes e depois | sem configuração, subagentes herdam o Opus e o Explore embutido usa o alias `opus`; a documentação oficial recomenda modelos mais baratos para busca e tarefas delimitadas |
 | 13/12/2026 | A skill `sdd` será refeita para o harness novo, aproveitando o aprendizado da antiga e ideias da comunidade, em vez de adotar outra metodologia pronta. O redesenho vem antes da mudança dos dossiês | os dossiês dependem do formato que a `sdd` definir; mover antes faria mudar o formato duas vezes. A antiga tem regras nascidas de erros reais, mas não conhece o `estado.md` nem os subagentes |
+| 13/12/2026 | Antes de compactar, gravar no estado tudo que só existe na conversa e só então sugerir o `/compact` com texto de foco (fonte da verdade, próximo passo, regras de trabalho, o que não pode se perder). Regra na seção Continuidade do novo `CLAUDE.md`; a análise final avalia se um hook (`PreCompact`) pode reforçar | o compact resume a conversa sem controle sobre o que sobra; o que está em arquivo não depende dele |
 
 ## Continuidade entre sessões
 
@@ -137,9 +138,15 @@ porque valem também nas tarefas de desenvolvimento.
   - [ ] Análise final do rascunho, antes de substituir o `CLAUDE.md`: boas práticas e recomendações da
     comunidade (documentação oficial e fontes da web), e quais regras deveriam sair do `CLAUDE.md` para
     outra ferramenta mais adequada (hook, skill, permissão no `settings.json`, subagente, comando);
-    e onde dar mais autonomia (o que pode rodar sem me perguntar) para agilizar os processos repetitivos do dia a dia
+    e onde dar mais autonomia (o que pode rodar sem me perguntar) para agilizar os processos repetitivos do dia a dia;
+    e se um hook `PreCompact` pode reforçar a regra de gravar tudo antes do compact
   - [ ] Substituir o `CLAUDE.md` pelo rascunho e enxugar este README (sai o que foi para o global)
-  - [ ] Hook `SessionStart`: identificação pela branch ou diretório, lista de tarefas, gatilhos e recarga após o compact
+  - [ ] Ajustar `estado-prompt.sh`: `harness@` carrega o README mas não toma o lugar de uma tarefa já ativa
+    (a tarefa continua sendo o foco da sessão; ver Decisões, duas camadas)
+  - [ ] Hook `SessionStart` (`hooks/estado-inicio.sh`): origem `compact` recarrega o estado do item ativo;
+    `startup`/`clear` carregam a tarefa pela branch com id (lida do `.git/HEAD`, sem rodar git) ou listam até 8
+    tarefas com `estado.md`; sempre uma linha lembrando os gatilhos (`tarefa@<id>`, `harness@`); `resume` não faz
+    nada. Harness fica fora da lista de início. Testes com HOME falso antes de registrar
   - [ ] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)

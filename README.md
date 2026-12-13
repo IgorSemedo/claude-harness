@@ -58,6 +58,51 @@ decisões esperando e o próximo passo. Em divergência, vale o git, não este t
 - Fechamento do turno: Resultado, Precisa de você (uma decisão), Atenção, Evidência, Próximo passo,
   Pendências. Seção vazia não aparece.
 - Sem travessão nos textos.
+- Antes de propor, conferir a seção Decisões. Proposta que contraria uma decisão ou cria pasta,
+  raiz ou estrutura nova: dizer isso explicitamente e perguntar antes de detalhar.
+- Decisão nova tomada no chat: registrar na seção Decisões no mesmo turno.
+
+## Decisões
+
+Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mudar uma delas exige o meu ok.
+
+| Data | Decisão | Porquê |
+|---|---|---|
+| 12/12/2026 | `~/projetos` fica só com as montagens SSHFS e o link `~/projetos/CLAUDE.md`. O que sair de lá vai para o vault (`~/vault`) ou para o harness (`~/.claude`); não criar pasta ou raiz nova para isso | evitar um terceiro lugar genérico, como foram o `~/.claude-config` e o `~/projetos/claude`. Critério: README do vault, seção "O que vem para cá e o que não vem". O link é exceção porque carrega as regras de ambiente |
+| 13/12/2026 | Os dossiês de `~/projetos/claude/tasks` vão para o vault | o critério harness × vault não cobria trabalho em andamento; decidido pelo vault |
+| 13/12/2026 | `~/projetos/claude/referencias` é avaliada arquivo por arquivo, como foi feito com o `MAPA.md` | cada arquivo tem destino diferente (vault, harness ou descarte) |
+| 13/12/2026 | Continuidade entre sessões por arquivo de estado e hooks, sem depender de memória da sessão nem de eu lembrar de pedir | uma sessão nova divergiu do plano (propôs `~/trabalho`) porque a decisão existia só no chat |
+
+## Continuidade entre sessões
+
+Vale para o harness e para as tasks de desenvolvimento. A fonte da verdade é um arquivo de estado por item
+de trabalho; a conversa e o resumo do compact não são.
+
+| Item | Arquivo de estado |
+|---|---|
+| harness | este README (seções Decisões, Próximos passos e Pendências) |
+| task de desenvolvimento | `~/vault/tasks/<projeto>/task@<número>/estado.md` |
+
+Formato do `estado.md`, curto e sempre com estas seções:
+
+```markdown
+# Objetivo
+# Decisões        (data | decisão | porquê; mudar uma exige o meu ok)
+# Onde parou
+# Próximo passo
+# Não fazer       (caminhos já descartados e por quê)
+```
+
+Hooks que mantêm isso sem depender de alguém lembrar (a criar, um por vez):
+
+| Momento | Hook | O que faz |
+|---|---|---|
+| Primeira menção da tarefa | `UserPromptSubmit` | mensagem cita número de task ou "harness": carrega o estado desse item e o marca como ativo na sessão |
+| Início da sessão e depois do compact | `SessionStart` | repositório com branch numerada: carrega o estado da task; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
+| Fim do turno | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
+
+As duas últimas regras de "Como trabalhamos" vão para o `CLAUDE.md` global quando os hooks existirem,
+porque valem também nas tasks de desenvolvimento.
 
 ## Próximos passos
 
@@ -71,7 +116,10 @@ decisões esperando e o próximo passo. Em divergência, vale o git, não este t
   quando o Claude lê arquivos sob `~/projetos` (vale também em sessão aberta no `~`). O hook `SessionStart`
   foi removido porque só funcionava com a sessão aberta dentro de `~/projetos`. `MAPA.md` removido.
 - [x] Vault de docs criado em `~/vault` (git local, sem remoto): infraestrutura e visão geral dos projetos
-- [ ] `~/projetos` só com montagens SSHFS: tirar de lá `claude/` (dossiês) e `ferramentas/`
+- [ ] Continuidade entre sessões: hooks `UserPromptSubmit`, `SessionStart` e `Stop`, regras no `CLAUDE.md`
+  global e teste com sessão nova numa task real
+- [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
+  Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
   hooks, skills), sem duplicar as skills que já estão nos repositórios do time
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness

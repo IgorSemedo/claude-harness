@@ -71,17 +71,18 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 12/12/2026 | `~/projetos` fica só com as montagens SSHFS e o link `~/projetos/CLAUDE.md`. O que sair de lá vai para o vault (`~/vault`) ou para o harness (`~/.claude`); não criar pasta ou raiz nova para isso | evitar um terceiro lugar genérico, como foram o `~/.claude-config` e o `~/projetos/claude`. Critério: README do vault, seção "O que vem para cá e o que não vem". O link é exceção porque carrega as regras de ambiente |
 | 13/12/2026 | Os dossiês de `~/projetos/claude/tasks` vão para o vault | o critério harness × vault não cobria trabalho em andamento; decidido pelo vault |
 | 13/12/2026 | `~/projetos/claude/referencias` é avaliada arquivo por arquivo, como foi feito com o `MAPA.md` | cada arquivo tem destino diferente (vault, harness ou descarte) |
+| 13/12/2026 | "tarefa" no lugar de "task" em nomes, pastas e textos novos (`~/vault/tarefas/`, `tarefa@<id>`). `tarefa@<id>` na mensagem é o gatilho que ativa uma tarefa de desenvolvimento na sessão, e `harness@` ativa o harness | é como eu me refiro às tarefas; um gatilho explícito evita falso positivo (número solto, ou a palavra harness falando de outro projeto). Caminhos antigos que ainda existem (`~/projetos/claude/tasks`, `task@` nos dossiês e no histórico do git) só mudam quando forem movidos |
 | 13/12/2026 | Continuidade entre sessões por arquivo de estado e hooks, sem depender de memória da sessão nem de eu lembrar de pedir | uma sessão nova divergiu do plano (propôs `~/trabalho`) porque a decisão existia só no chat |
 
 ## Continuidade entre sessões
 
-Vale para o harness e para as tasks de desenvolvimento. A fonte da verdade é um arquivo de estado por item
+Vale para o harness e para as tarefas de desenvolvimento. A fonte da verdade é um arquivo de estado por item
 de trabalho; a conversa e o resumo do compact não são.
 
 | Item | Arquivo de estado |
 |---|---|
 | harness | este README (seções Decisões, Próximos passos e Pendências) |
-| task de desenvolvimento | `~/vault/tasks/<projeto>/task@<número>/estado.md` |
+| tarefa de desenvolvimento | `~/vault/tarefas/<projeto>/tarefa@<id>/estado.md` |
 
 Formato do `estado.md`, curto e sempre com estas seções:
 
@@ -97,12 +98,12 @@ Hooks que mantêm isso sem depender de alguém lembrar (a criar, um por vez):
 
 | Momento | Hook | O que faz |
 |---|---|---|
-| Primeira menção da tarefa | `UserPromptSubmit` | mensagem cita número de task ou "harness": carrega o estado desse item e o marca como ativo na sessão |
-| Início da sessão e depois do compact | `SessionStart` | repositório com branch numerada: carrega o estado da task; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
+| Primeira menção da tarefa | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
+| Início da sessão e depois do compact | `SessionStart` | repositório com branch numerada: carrega o estado da tarefa; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
 | Fim do turno | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
 
 As duas últimas regras de "Como trabalhamos" vão para o `CLAUDE.md` global quando os hooks existirem,
-porque valem também nas tasks de desenvolvimento.
+porque valem também nas tarefas de desenvolvimento.
 
 ## Próximos passos
 
@@ -117,7 +118,7 @@ porque valem também nas tasks de desenvolvimento.
   foi removido porque só funcionava com a sessão aberta dentro de `~/projetos`. `MAPA.md` removido.
 - [x] Vault de docs criado em `~/vault` (git local, sem remoto): infraestrutura e visão geral dos projetos
 - [ ] Continuidade entre sessões: hooks `UserPromptSubmit`, `SessionStart` e `Stop`, regras no `CLAUDE.md`
-  global e teste com sessão nova numa task real
+  global e teste com sessão nova numa tarefa real
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,

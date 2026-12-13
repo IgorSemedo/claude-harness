@@ -138,9 +138,11 @@ porque valem também nas tarefas de desenvolvimento.
     e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
   - [x] Análise final do rascunho (documentação oficial de memória, boas práticas, hooks e skills; HumanLayer;
     blog de steering da Anthropic). Mudanças propostas, aprovadas uma a uma:
-    - [ ] Hook `PreCompact` (`hooks/estado-compact.sh`): imprime o foco do resumo (fonte da verdade = estado do
-      item ativo, regras de trabalho, próximo passo), inclusive no auto-compact; não bloqueia. A regra "Antes de
-      compactar" do rascunho encolhe para "grave tudo no estado antes". Aprovada em 13/12
+    - [~] Hook `PreCompact` (`hooks/estado-compact.sh`): imprime o foco do resumo (fonte da verdade = estado do
+      item ativo, regras de trabalho, próximo passo), inclusive no auto-compact; não bloqueia. Também apaga as
+      marcas `carregado-*` para o estado poder entrar de novo. A regra "Antes de compactar" do rascunho encolhe
+      para "grave tudo no estado antes". Aprovada em 13/12; criado, testado com runtime falso e registrado no
+      `settings.json`; falta conferir num compact real
     - [ ] Segredos: deny `Read(**/.env)`, `Read(**/.env.*)`, `Read(~/.config/azure-devops/**)` e `guard-bash`
       bloqueando ssh com cat/less/grep em `.env` (hoje `Read(./.env)` só vale na pasta de abertura). Aguardando aprovação
     - [ ] Commit no vault: `git commit` em `permissions.ask` anula a exceção de `~/vault/tarefas/`; hook

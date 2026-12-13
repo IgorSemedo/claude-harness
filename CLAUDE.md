@@ -78,8 +78,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   harness: Pendências do README do harness, com a origem. De um projeto: `~/vault/tarefas/pendencias.md`.
   Pendência só vira objetivo quando eu pedir.
 - Antes de compactar: quando o contexto estiver grande ou eu pedir um compact, primeiro grave no estado
-  tudo que só existe na conversa (decisões, plano, desenho combinado, achados). Só então sugira o
-  `/compact`. O foco do resumo vem do hook `PreCompact`.
+  tudo que só existe na conversa (decisões, plano, desenho combinado, achados). Só então sugira sessão
+  nova (o hook recarrega o estado), ou o `/compact` se eu preferir continuar aqui; o foco do resumo vem
+  do hook `PreCompact`.
 - `tarefa@<id>` e `harness@` carregam o estado na hora. São atalhos, não obrigação.
 - A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
   trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
@@ -92,6 +93,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - Um passo por turno quando altera código, banco ou configuração. Nunca encadeie passos, mesmo os
   paralelizáveis: paralelizável é ausência de dependência técnica, não permissão para entregar junto.
   Skill que executa em lote não muda isso. Investigação só de leitura pode ir num turno só.
+- "Commitar e seguir" na parada de um passo aprova o commit e o início do passo seguinte, no mesmo turno.
+  Cada passo continua com a sua parada; defeito do revisor ou descoberta que invalida o plano para antes.
 - Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere meu ok antes de editar.
 - Antes de agir, reafirme o objetivo do passo em uma linha.
 - Ao concluir cada passo, antes de começar o próximo: marque o status no Plano (aponte o commit em vez

@@ -57,6 +57,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | Hook `PreCompact` imprime o foco do resumo do compact (fonte da verdade, regras de trabalho, próximo passo), sem bloquear | o stdout do `PreCompact` vira instrução do resumo, então o auto-compact deixa de rodar sem foco; bloquear o automático estouraria o contexto |
 | 13/12/2026 | `git commit` sai do `permissions.ask`; o hook `hooks/commit-ok.sh` (`PreToolUse`) devolve "ask" para todo commit, menos `git -C ~/vault commit -m "<msg>"` com o stage inteiro em `tarefas/`, liberado por regras `allow` estreitas | a documentação diz que regras deny e ask valem seja qual for o retorno do hook, então o `ask` anulava a exceção do vault; o "ask" do hook leva ao pedido de aprovação também no modo automático. Risco aceito: falha do hook deixa commit fora do vault sem pedido |
 | 13/12/2026 | Tamanho do `CLAUDE.md` global segue a documentação oficial: abaixo de 200 linhas. A meta anterior de ~120 deixa de valer | a documentação diz que arquivo maior gasta contexto e reduz a aderência, e põe o limite em 200; chegar a 120 exigiria cortar a Postura, que é regra de correção repetida |
+| 13/12/2026 | Direção do harness: reduzir aos poucos as paradas passo a passo e trabalhar cada vez mais em loop, com skills e subagentes. Hoje vale "commitar e seguir"; cada redução de parada é uma decisão nova, tomada com evidência do uso real | quero autonomia sem precisar monitorar o tempo todo; a confiança para tirar uma parada vem de medir quanto o revisor e os testes pegam sozinhos |
 
 ## Continuidade entre sessões
 
@@ -142,8 +143,8 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       (grep, head, sed, jq, git de leitura) ou não são só leitura (git add/commit, python3, rm, cp), e `ssh`
       não entra em regra com curinga porque executa qualquer coisa na VM. Repetir depois de umas duas semanas
       de tarefas reais nas VMs
-    - [ ] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aprovada em 13/12; feita
-      dentro do passo do hook `SessionStart`, que ainda não existe
+    - [x] Instrução de briefing impressa pelo hook `SessionStart` ao carregar o estado. Aprovada em 13/12; feita
+      no hook `SessionStart` (`40ba2b7`)
     - Descartados: `~/.claude/rules/` no lugar do link `~/projetos/CLAUDE.md` (base dos caminhos no nível de
       usuário não está clara; o link funciona) e `opusplan` (só age no plan mode, que não uso)
   - [x] Substituir o `CLAUDE.md` pelo rascunho (173 linhas; rascunho apagado)
@@ -174,29 +175,50 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     - [x] Trilhas mantidas (direto, investigação, correção, mudança); correção usa atual, esperado e a preservar. Em legado,
       o comportamento atual da área tocada vira teste de caracterização antes da mudança (Feathers). Na dúvida, a mais
       pesada; sobe com aviso, nunca desce. Aprovado em 13/12
-    - [~] Paradas de 5 para 3 (enquadramento; entendimento e entrega; spec e plano), cada uma com subpassos e um ok curto
+    - [x] Paradas de 5 para 3 (enquadramento; entendimento e entrega; spec e plano), cada uma com subpassos e um ok curto
       em cada; depois, uma por passo. Parada 1 aprovada em 13/12: 1a entendimento do pedido (pedido.md, problema em até 3
       frases, trilha), 1b Pronto quando, 1c limite e perguntas da investigação ligadas aos itens. Formato do item do
       Pronto quando: nome curto; Dado/Quando/Então com exemplo e dados concretos; resultado observável, nunca solução;
       prova declarada (teste com nome ou roteiro manual); cobertura de caso principal, borda, erro e permissão quando
       couber; itens "a preservar" (viram caracterização no legado); versão do pedido na 1b e versão que vale na parada 2.
-      Paradas 2 e 3: aguardando detalhamento
-    - [ ] Regra de negócio escrita como "quando X, o sistema Y", com caso concreto, e o teste nomeado pela regra (rastreio
+      Parada 2 aprovada em 13/12: 2a como funciona hoje (Explore por pergunta, fluxo caminho:linha confirmado ou suposto,
+      chamadores classificados), 2b Pronto quando que vale (classificação com evidência e tabela pedido x versão que vale),
+      2c tamanho da entrega: estimativa só informativa ao lado do prazo do card; o prazo nunca molda escopo, qualidade,
+      testes ou desenho; passou do prazo, informar a diferença e parar; corte só por decisão minha, com teste de escopo e
+      registro em Decisões. Parada 3 aprovada em 13/12: 3a como deve funcionar (regras "quando X, o sistema Y" com caso
+      concreto, decisões no `estado.md`, plano só com "Em aberto" vazio), 3b plano (por passo: o que muda e onde, item do
+      Pronto quando, teste e por que falha antes, desenho; no legado, caracterização primeiro; refatoração declarada e
+      separada), 3c preparação (Plano do `estado.md` com todos `[ ]`, branch com o id da tarefa para o `SessionStart`,
+      sessão nova recomendada). Desenhos Mermaid em 2a (hoje), 3a (proposto, com o que muda destacado) e 3b (arquitetura
+      da solução e sequência), só quando o fluxo passa por 3 ou mais componentes, cruza repositórios ou tem decisão.
+      Execução de cada passo, sem checkpoint humano no meio: subagente `escritor-testes` (Sonnet, medium; Read, Grep,
+      Glob, Edit, Write, Bash; escreve só arquivo de teste) recebe só o item literal do Pronto quando, o lugar e a
+      convenção de testes, nunca o plano de implementação; devolve nome, motivo da falha e valor esperado. A sessão
+      principal confere (falha pelo comportamento, esperado literal do exemplo; devolve uma vez se não), implementa sem
+      mexer no teste, verifica e chama o `revisor`, que confere se o teste mudou depois do vermelho e se falharia com
+      implementação errada. Uma parada por passo. Motivo: Fowler documenta teste tautológico e vermelho pulado; o teste
+      nascido da spec, sem ver a solução, evita isso sem me pôr no meio do passo. Medir o consumo nas primeiras tarefas
+    - [x] Regra de negócio escrita como "quando X, o sistema Y", com caso concreto, e o teste nomeado pela regra (rastreio
       card, regra, teste). Spec mínima, em comportamento, sem stack. Cada passo do Plano cita o item do "Pronto quando"
       que atende, pelo nome curto. Na parada do passo, o teste vermelho aparece com o motivo da falha (teste escrito pelo
-      agente pode ser tautológico ou pular o vermelho). Aguardando aprovação
-    - [ ] Subagentes por fase: `Explore` responde as perguntas do discovery (uma chamada por pergunta), `testador` na
-      verificação, `revisor` ao fim de cada passo com o objetivo copiado do `spec.md` e "só correção, sem estilo". Execução
-      na sessão principal, sem subagente por tarefa em lote. Aguardando aprovação
-    - [ ] Aprendizado da antiga mantido: teste de escopo, chamadores do ponto alterado, sinais de desvio, como apresentar
+      agente pode ser tautológico ou pular o vermelho). Aprovado em 13/12, absorvido pelo Pronto quando, pelo 3a, pelo 3b
+      e pelo `escritor-testes`; resta a regra "o nome do teste diz a regra que protege", que vai no prompt do `escritor-testes`
+    - [x] Subagentes por fase: sessão principal (Opus) no enquadramento, spec, plano e decisões; `Explore` (Sonnet) uma
+      chamada por pergunta da 1c, via ssh na VM; `escritor-testes` (Sonnet) no teste de cada passo; implementação na
+      sessão principal com sugestão de `/model sonnet` na execução; `testador` (Haiku) na verificação; `revisor` (Sonnet,
+      Opus em banco, dinheiro ou segurança) em cada passo, com o objetivo copiado do `spec.md`, só correção, conferindo
+      também o teste. Todos sem pedir confirmação, por ser skill do harness. Aprovado em 13/12
+    - [x] Aprendizado da antiga mantido: teste de escopo, chamadores do ponto alterado, sinais de desvio, como apresentar
       parada, reabertura, verificação só no diff. Sai: prompt de sessão nova, hook de `/task`, migração de formato antigo,
-      `MAPA.md`, status report do Notion, dependência das skills do superpowers. Aguardando aprovação
-    - [ ] Autonomia na execução: resposta "commitar e seguir" aprova o commit e o início do passo seguinte no mesmo turno.
-      Aguardando aprovação
-    - [ ] Desvio entre spec e código: mudança de comportamento atualiza a `spec.md` antes do código; refatoração estrutural
-      vai primeiro no código e sincroniza a spec no mesmo commit (Fowler, SPDD). Aguardando aprovação
-    - [ ] Sessão nova recomendada ao fim de cada parada aprovada (contexto limpo, estado retomado pelo `estado.md` e pelos
-      hooks). Aguardando aprovação
+      `MAPA.md`, status report do Notion, dependência das skills do superpowers. Aprovado em 13/12 (TDD passa ao `escritor-testes`; verificação dentro da skill)
+    - [x] Autonomia na execução: resposta "commitar e seguir" aprova o commit e o início do passo seguinte no mesmo turno.
+      Aprovado em 13/12, com a linha no Ritmo do `CLAUDE.md`
+    - [x] Desvio entre spec e código: mudança de comportamento atualiza a `spec.md` antes do código; refatoração estrutural
+      vai primeiro no código e sincroniza a spec no mesmo commit (Fowler, SPDD). Divergência achada: vale o código, aviso e corrijo a spec. Aprovado em 13/12
+    - [x] Sessão nova pelo tamanho do contexto, não pela parada: contexto grande, gravar no estado e preferir sessão
+      nova ao compact (o hook recarrega o estado; o resumo do compact perde detalhe); na virada para a execução, sessão
+      nova mesmo com contexto pequeno (Opus para Sonnet). Motivo da regra antiga: tudo rodava na sessão principal e o
+      contexto enchia rápido; com os subagentes, a leitura pesada sai dela. Aprovado em 13/12
     - Dependência aberta: a antiga usa a skill `padroes-de-codigo`, que está só em `~/.claude-config/skills/` e não foi
       migrada
   - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
@@ -223,4 +245,5 @@ com o motivo, em vez de sair da lista.
 | Criar o remoto do vault (privado, HTTPS com PAT, SHA-1) | `~/vault` | aberta |
 | Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | resolvido em 13/12/2026: três regras no `guard-bash`, 24 casos testados e bloqueio conferido ao vivo |
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |
+| Barra de status mostrando a porcentagem de contexto usada, para o gatilho de sessão nova (ponto 9 da nova `sdd`) deixar de ser impressão | `settings.json` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

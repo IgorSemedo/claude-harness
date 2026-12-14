@@ -122,10 +122,9 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   `mapear-projeto` saíram; a `padroes-de-codigo` está desativada. Tudo recuperável pela tag `antes-da-purga`.
 - Fluxo disponível: só `org`, com manifesto vazio, esperando o plugin da organização.
 - Git: push feito em 14/12/2026, com a tag `antes-da-purga` no GitHub.
-- Próximo passo: pesquisar e validar os pacotes de fluxo de trabalho mais usados pela comunidade (Superpowers,
-  Spec Kit e outros), com evidência de uso e de como cada um se encaixa no `fluxo@` (plugin, skills, hooks
-  próprios, arquivos que grava no repositório). Depois, escolher o primeiro a testar e testar o `fluxo@` ao vivo.
-- Esperando decisão: nada até a pesquisa.
+- Próximo passo: pesquisa dos pacotes de fluxo feita (Próximos passos, Primeiro fluxo da comunidade). Falta
+  escolher o primeiro a testar e testar o `fluxo@` ao vivo com ele.
+- Esperando decisão: qual pacote testar primeiro (recomendação: Superpowers).
 
 ## Próximos passos
 
@@ -403,6 +402,32 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     - [x] Substituído pela purga. Era: depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
       A decisão de 13/12 pede evidência de uso real para cortar parada, e a `sdd` nunca rodou
   - [x] T6 - substituído pela purga de 14/12/2026: o primeiro fluxo novo é escolhido do zero. Era: Superpowers como fluxo, testado numa tarefa real
+
+- [~] Primeiro fluxo da comunidade (14/12/2026)
+  - [x] Pesquisa dos pacotes mais usados. Adoção medida pela API do GitHub em 14/12/2026 (estrelas, último push):
+    | Pacote | Estrelas | Instalação | Peças | Hooks próprios | Grava no repositório |
+    |---|---|---|---|---|---|
+    | Superpowers (`obra/superpowers`) | 337.761 | plugin | 15 skills | só `SessionStart`, injeta a `using-superpowers` | `docs/superpowers/plans` e `specs`, com commit |
+    | Spec Kit (`github/spec-kit`) | 155.539 | CLI Python (`uv`), `specify init` | 36 comandos | por extensão | `.specify/` e `.claude/skills/speckit-*` |
+    | OpenSpec (`Fission-AI/OpenSpec`) | 77.071 | CLI Node, `openspec init` | 32 skills | nenhum | `openspec/`; ou repositório separado (Stores, beta) |
+    | GSD (`gsd-build/get-shit-done`) | 64.041 | arquivado em 05/2026; segue como `open-gsd/gsd-core` (12.252) | 146 skills, 68 agentes | 13, incluindo `PreToolUse` em Write/Edit, `Stop` e `PreCompact` | `.planning/` |
+    | BMAD (`bmad-code-org/BMAD-METHOD`) | 56.688 | `npx bmad-method install` | 57 skills, 7 agentes | sim | `_bmad/` |
+    | Compound Engineering (`EveryInc/compound-engineering-plugin`) | 26.461 | plugin | 47 skills, 42 agentes | nenhum no plugin | `docs/plans` e `docs/solutions` |
+    Fora da comparação: Task Master (28.622) e SuperClaude (24.007) são ferramentas de tarefas e de persona, não
+    processo de ponta a ponta; Agent OS (5.691, sem push desde 10/2026) tem adoção baixa.
+  - Encaixe no `fluxo@`: só plugin cabe sem mexer no repositório do time (Superpowers, Compound Engineering).
+    Spec Kit, OpenSpec e BMAD gravam skills e pastas no repositório, o que bate com a regra de não criar arquivo de
+    harness nos repositórios do time; servem em repositório pessoal ou com `.git/info/exclude`. O GSD traz hooks em
+    Write/Edit, Stop e PreCompact que disputam com os do harness, e o tamanho (146 skills, 68 agentes) repete o
+    custo medido na `sdd`.
+  - Custo: comparação de terceiros de 10/2026 (não verificada) dá Superpowers 40 s e US$ 0,33, BMAD 217 s e
+    US$ 1,89, Spec Kit 473 s e US$ 2,84 na mesma tarefa. Nenhuma fonte independente mostra código melhor que o
+    Claude Code sem fluxo.
+  - [ ] Escolher o primeiro a testar. Recomendação: Superpowers (mais adotado, plugin, menos peças, mais barato).
+    Conflitos a resolver antes: a `using-superpowers` é injetada em toda sessão com o plugin ligado, inclusive fora
+    do fluxo (o bloqueio nega as skills, mas o texto fica); o TDD dele é para todo código, e o `CLAUDE.md` diz teste
+    proporcional ao risco; os planos vão para `docs/superpowers/` com commit, o que entra no PR do time.
+  - [ ] Testar o `fluxo@` ao vivo com o primeiro pacote, incluindo o formato real de `tool_input.skill`.
 
 ## Pendências
 

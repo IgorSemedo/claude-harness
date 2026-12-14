@@ -109,8 +109,10 @@ sessões do Claude não são necessários.
   segredos no `guard-bash`), skills `sdd` e `padroes-de-codigo`, subagente `escritor-testes`, dossiês no vault
   (`~/vault/tarefas/`, 3 tarefas; só a 165702 aberta de fato, na T17).
 - Git: harness com 20 commits sem push (o push é meu); vault sem remoto (Pendências).
-- Próximo passo: migrar a skill `comentario-card` do `~/.claude-config`, revisada ponto a ponto, antes de fechar a
-  T17 da 165702 (o retorno no card depende dela). Depois, seguir os Próximos passos abaixo na ordem.
+- 14/12/2026: skill `comentario-card` migrada para `skills/comentario-card/`, com o modelo de entrega revisto a partir
+  das entregas dos cards 167307, 167250 e 165702. O retorno da 165702 foi publicado antes da migração (comentário
+  20137939), já no modelo novo.
+- Próximo passo: Igor revisar a `comentario-card` ponto a ponto. Depois, seguir os Próximos passos abaixo na ordem.
 - Esperando decisão: nada.
 
 ## Próximos passos
@@ -301,8 +303,9 @@ sessões do Claude não são necessários.
   - [~] T5 - troca real para org e volta: link, `deny` e hook de início conferidos; `settings.json` voltou idêntico.
     Falta conferir numa sessão nova com o fluxo org (`/context`): subagente não serve de prova, recebe o
     `CLAUDE.md` do início da sessão que o criou
-- [ ] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
-  ponto a ponto; antes de publicar o retorno da T17 da 165702
+- [~] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
+  ponto a ponto. Migrada em 14/12/2026: modelo de entrega com "Configuração na implantação", quadro "Card | Entregue |
+  Por quê", um item de "Deploy" e "Horário do deploy"; dossiê no vault; sem `context: fork`. Falta a revisão do Igor
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,

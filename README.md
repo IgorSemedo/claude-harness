@@ -128,7 +128,7 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 - Obsidian 1.15.1 instalado para ler `~/.claude` e `~/vault`.
 - Próximo passo: avaliar o resultado do teste do `pocock` (seguir até `/to-spec` e `/to-tickets` na 168914, ou
   fixar agente e modelo da `code-review` antes do `/implement`) e decidir se ele vira o fluxo padrão ou se testa o
-  Superpowers em seguida. Pendências abertas: 10, na seção Pendências.
+  Superpowers em seguida. Pendências abertas: 9, na seção Pendências.
 - Esperando decisão: nada.
 
 ## Próximos passos

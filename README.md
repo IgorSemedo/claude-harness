@@ -90,7 +90,7 @@ de trabalho; a conversa e o resumo do compact não são.
 | Item | Arquivo de estado |
 |---|---|
 | harness | este README (seções Decisões, Onde parou, Próximos passos e Pendências) |
-| tarefa de desenvolvimento | `~/vault/tarefas/<projeto>/tarefa@<id>/estado.md` |
+| tarefa de desenvolvimento | onde o fluxo da sessão define; no `pocock`, `~/vault/tarefas/<repo>/tarefa@<card>/estado.md` |
 
 Formato do `estado.md`, curto e sempre com estas seções:
 
@@ -107,7 +107,7 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 
 | Momento | Hook | O que faz |
 |---|---|---|
-| Primeira menção da tarefa (existe) | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
+| Primeira menção do harness (existe) | `UserPromptSubmit` | mensagem cita `harness@`: carrega este README e o marca como ativo na sessão. O gatilho `tarefa@<id>` saiu na purga de 14/12/2026: a tarefa é retomada pelo que o fluxo da sessão define |
 | Antes do compact (existe) | `PreCompact` | imprime o foco do resumo: fonte da verdade (estado do item ativo), o que preservar e as regras de trabalho; apaga as marcas `carregado-*` |
 | Início da sessão e depois do compact | `SessionStart` | início: lembra `fluxo@` e `harness@`, sem carregar estado; depois do compact: reinjeta o fluxo da sessão e o README do harness, se foi o item ativo |
 | Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
@@ -465,6 +465,11 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     manda despachar subagente para fatos (usou o `Explore`, `sonnet`); a `code-review` despacha 2 sem nomear o tipo
     (provavelmente `general-purpose`, que herda o Opus). Proposta de fixar no `fluxo.md` (`Explore` para fatos,
     revisores com `sonnet`) adiada: o Igor testa o fluxo como está, até o `/to-spec` (14/12/2026).
+  - Teste até a entrevista concluído em 14/12/2026 (vault `bf88d44`: estado, glossário, ADR 0001, dúvidas da PO;
+    5 `Explore`, nenhuma negação do hook). Corrigido no `fluxo.md` com o que ele mostrou: pasta `tarefa@<card>/`
+    (escolha do Igor na sessão), `estado.md` atualizado ao fim de cada fase e ticket, retomada pelo card e
+    `git fetch` antes de ler o código. O README dizia que `tarefa@<id>` carregava o estado: falso desde a purga;
+    corrigido em "Continuidade entre sessões".
   - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
     o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 
@@ -497,7 +502,7 @@ com o motivo, em vez de sair da lista.
 | Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org/fluxo.md` não abre exceção) | `fluxos/org/fluxo.md`, `CLAUDE.md` | resolvida em 14/12/2026 no T4 da reavaliação: escolher o fluxo aprova o despacho dos agentes dele |
 | PRIORIDADE: MCP do Azure DevOps (`~/.claude.json`, escopo de usuário) roda `npx -y @azure-devops/mcp` sem versão fixa: cada sessão pode baixar e executar a versão mais nova publicada no npm, sem revisão (cadeia de suprimentos). Em 14/12/2026 a versão em uso era 2.11.1. Fixar com `@azure-devops/mcp@2.11.1` | `~/.claude.json` | descartado em 14/12/2026 por decisão do Igor: fica sem versão fixa. Ressalva registrada: a recomendação era fixar; o risco de cadeia de suprimentos continua. Custo medido: um processo por sessão (cerca de 225 MB), subagentes não abrem outro |
 | Testes dos hooks não versionados: os 42 casos do T3 da reavaliação rodaram no scratchpad. Versionar exige pasta nova no harness (decidir onde) | `hooks/` | aberta |
-| Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |
+| Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | resolvida em 14/12/2026: destino continua o Time Log Entries do card; skill comum `esforco-do-dia` monta o texto a partir dos commits das VMs (`task@NNNNNN ::` na mensagem) e do vault, sem rascunho intermediário; lembrete de uma linha de volta ao `CLAUDE.md` |
 | Promoção de fatos ao fim da tarefa: o que uma tarefa descobre e vale além dela (ambiente, projeto) não tem passo que leve ao vault. O passo é do fluxo (no `pocock`, a `/retro` propõe mudanças no ambiente). Sobra concreta da 165702: levar a `~/vault/projetos/nexus/visao-geral.md` os fatos dos bancos da VM nexus (`ncall` do dev, `ncall_teste` do Laravel, escolha do banco pelo `res_pgsql.conf` da `BASECONFS`, suítes de integração gravando no banco principal), hoje só no dossiê `tarefa@165702` e em `tarefas/pendencias.md`. Revisada em 14/12/2026 (antes falava do dossiê da `sdd`) | fluxo da sessão, `~/vault/projetos/nexus/` | aberta; a proteção no `testador` foi feita em 14/12/2026 |
 | Dois arquivos `selbetti-desenvolvimento.md` com funções diferentes: `ambientes/` do harness (regras carregadas pelo link `~/projetos/CLAUDE.md`) e `~/vault/ambientes/` (infraestrutura). Renomear um deles para o nome dizer a função. Origem: tarefa 165702, 14/12/2026 | `ambientes/`, `~/vault/ambientes/` | resolvida em 14/12/2026: o do vault virou `~/vault/ambientes/selbetti-infraestrutura.md`; o do harness, que tem o link `~/projetos/CLAUDE.md` e as referências, ficou com o nome |
 | README do vault defasado: diz que o formato do dossiê está "na skill sdd do harness", que saiu na purga de 14/12. Atualizar a referência e a estrutura planejada. Origem: tarefa 165702, 14/12/2026 | `~/vault/README.md` | resolvida em 14/12/2026: a estrutura de tarefas passou a seguir o fluxo da sessão, com as pastas `tarefa@<id>/` como histórico da `sdd` (vault `README.md`) |

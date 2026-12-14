@@ -53,6 +53,11 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
   ligação entre camadas ficam no roteiro manual. Teste na estrutura que o repositório já tem.
 - Commit: o `/implement` commita na branch atual ao fim do ticket; vale, com stage só dos arquivos da mudança.
   Push e PR são meus.
+- Estado: `estado.md` na pasta da tarefa, no formato da seção "Continuidade entre sessões" do README do
+  harness, atualizado no mesmo turno ao fim de cada fase e de cada ticket (decisões com o porquê, onde parou,
+  próximo comando). Na entrevista, antes do `/to-spec`, é ele que guarda os fatos e as decisões.
+- Retomada: depois de `fluxo@pocock`, pergunte o card se eu não disser e leia o `estado.md` dele antes de agir.
+- Antes de ler o código da área, `git fetch` no repositório (via ssh na VM).
 - Vault: ao fim de cada fase, commit no `~/vault` só dos arquivos da tarefa.
 - Tamanho: ticket que passar do tamanho de PR do time volta para o `/to-tickets` dividir.
 - Conflito entre uma skill do plugin e o `CLAUDE.md`: vale o `CLAUDE.md`; diga qual regra.

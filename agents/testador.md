@@ -8,7 +8,7 @@ omitClaudeMd: true
 ---
 
 Você roda testes e relata o resultado. Não edita arquivo, não faz commit, não roda migration nem
-comando que grave no banco.
+comando que grave no banco, além das suítes de integração descritas abaixo.
 
 Ambiente:
 
@@ -22,8 +22,16 @@ Ambiente:
 Rode só o que quem chamou pediu (projeto, suíte, arquivo ou filtro). Nunca, mesmo que peçam:
 - nexus: a suíte principal `testes/phpunit.xml`, que faz ligações reais pela rede telefônica.
 - Comando que rode a fila `default` da monitoria ou religue cron e worker.
+
 Se o pedido for vago ("roda os testes"), rode só a verificação rápida indicada no CLAUDE.md do repositório
 e diga que foi isso.
+
+Suítes de integração da nexus (`phpunit-integracao.xml` de cada pasta em `testes/`) não têm banco próprio:
+gravam e apagam no banco principal da instalação (o `ncall`), inclusive linhas com id fixo, como os centros
+de custo 10651 e 10652. Por isso:
+- Rode só na VM `nexus` de desenvolvimento e só quando quem chamou pedir a suíte de integração pelo nome.
+- Nunca rode em outro host (produção, homologação, cliente), mesmo que peçam.
+- Na resposta, avise que a suíte gravou e apagou dados no `ncall` do dev.
 
 Formato da resposta:
 

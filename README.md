@@ -446,13 +446,16 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     risco, sem `/implement-spec`) e manifesto com `58da2c13-5ed4-4485-9625-fb87b369e6b4:*` (nome do plugin no
     diretório do app) e `mattpocock-skills:*`. 9 casos dos hooks passando (escolha, injeção, bloqueio sem fluxo e
     em sessão `org`, skill comum liberada, compact).
-  - [ ] Instalar o plugin "Skills For Real Engineers" pelo app (feito pelo Igor; versão do diretório 1.2.3, a do
-    GitHub é 1.3.2).
+  - [x] Plugin "Skills For Real Engineers" instalado pelo app em 14/12/2026: registrado como
+    `58da2c13-5ed4-4485-9625-fb87b369e6b4@anthropic-plugin-directory`, `name: mattpocock-skills`, versão 1.2.3, em
+    `~/.config/Claude/local-agent-mode-sessions/.../rpm/`. A 1.2.3 não traz `pr`, `retro` nem `implement-spec`
+    (a 1.3.2 do GitHub traz); a fase de PR do `fluxo.md` foi ajustada. A `code-review` dele tem o nome do
+    `/code-review` nativo. Skills de plugin só entram em sessão aberta depois da instalação.
   - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
     o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 
-- [~] Obsidian para ler o `~/.claude` e o `~/vault` (14/12/2026): instalação pelo snap oficial
-  (`sudo snap install obsidian --classic`, publisher obsidianmd), feita pelo Igor por pedir senha. Cada pasta abre
+- [x] Obsidian para ler o `~/.claude` e o `~/vault` (14/12/2026): snap oficial 1.15.1 (publisher obsidianmd),
+  instalado pelo Igor (`sudo snap install obsidian --classic`). Cada pasta abre
   como um cofre. A pasta `.obsidian/` que ele cria fica fora do git: no harness pelo `.gitignore` (já ignora tudo
   fora da lista), no vault por `.git/info/exclude`, sem arquivo versionado.
 

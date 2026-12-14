@@ -117,7 +117,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok para o T5 da reavaliação sob fluxos modulares (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
+- Esperando decisão: ok da proposta do T5 da reavaliação sob fluxos modulares (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
 
 ## Próximos passos
 
@@ -379,7 +379,14 @@ sessões do Claude não são necessários.
     `CLAUDE.md` o Ritmo, o teste primeiro, a cadência do commit, o `revisor` por passo e a sugestão de modelo, e
     entraram em `fluxos/pessoal/fluxo.md`; a seção Fluxo de trabalho diz que, em processo, o fluxo manda.
     `CLAUDE.md` de 146 para 137 linhas
-  - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)
+  - [~] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar). Proposta de 14/12/2026, esperando ok:
+    - Agora, com evidência: ciclo do passo por risco (`escritor-testes` só em item com regra de ramo, cálculo,
+      dinheiro, permissão, segurança ou banco; `testador` com o teste do passo e a suíte completa só no fim;
+      `revisor` no passo de banco, dinheiro, segurança ou permissão e uma vez na branch inteira antes do PR), no
+      `execucao.md`, no `SKILL.md` e no `fluxos/pessoal/fluxo.md`; e tirar da `sdd` o que repete o `CLAUDE.md`
+      (Sessões e retomada, regra de nome curto da Escrita)
+    - Depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
+      A decisão de 13/12 pede evidência de uso real para cortar parada, e a `sdd` nunca rodou
   - [ ] T6 - Superpowers como fluxo, testado numa tarefa real
 
 ## Pendências

@@ -331,7 +331,7 @@ sessões do Claude não são necessários.
     - Acoplamento: repete regras do `CLAUDE.md` (retomada, briefing, commit do vault, escrita) e fixa o vault no
       `allowed-tools`; como um fluxo entre outros, isso tem de sair
     - Ciclo por passo lento e caro (percepção do Igor, 14/12): a única medição que sobrou é um `revisor` (Opus) num
-      commit da 165702, com 150 s e cerca de 731 mil tokens (87 mil novos, 623 mil de cache, 22 mil de saída). Estimativa,
+      commit da 165702, com 150 s e cerca de 732 mil tokens (87 mil novos, 623 mil de cache, 22 mil de saída). Estimativa,
       supondo passos parecidos: 52 passos dariam perto de 38 milhões de tokens só de revisão. As suítes de integração
       do nexus passam de 20 min por rodada (`~/vault/tarefas/pendencias.md`). O `escritor-testes` nunca rodou.
       Alavancas já listadas em Pendências (custo do ciclo da `sdd`) entram no desenho de qualquer fluxo

@@ -1,8 +1,8 @@
 # Testes
 
 Onde o repositório tem estrutura de teste, todo comportamento novo ou corrigido nasce de um teste que falha
-pelo motivo esperado, não por erro de sintaxe ou de montagem. Na `sdd`, quem escreve é o `escritor-testes`,
-a partir do item do Pronto quando; fora dela, a mesma regra vale para quem escrever.
+pelo motivo esperado, não por erro de sintaxe ou de montagem. Quem escreve o teste é quem o fluxo ativo
+definir; a regra vale para qualquer um.
 
 ## Quanto testar
 

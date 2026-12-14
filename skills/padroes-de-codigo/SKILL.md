@@ -1,6 +1,6 @@
 ---
 name: padroes-de-codigo
-description: Padrões para escrever e revisar código em qualquer projeto e stack (SOLID, código limpo, comentários, testes, segurança, reaproveitamento, refatoração controlada). Use antes de escrever, alterar, refatorar ou revisar código de produção ou de teste, inclusive na execução da sdd e em correção que cabe numa frase.
+description: Padrões para escrever e revisar código em qualquer projeto e stack (SOLID, código limpo, comentários, testes, segurança, reaproveitamento, refatoração controlada). Use antes de escrever, alterar, refatorar ou revisar código de produção ou de teste, em qualquer fluxo de trabalho e em correção que cabe numa frase.
 ---
 
 # Padrões de código

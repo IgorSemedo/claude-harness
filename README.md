@@ -451,6 +451,11 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
     o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 
+- [~] Obsidian para ler o `~/.claude` e o `~/vault` (14/12/2026): instalação pelo snap oficial
+  (`sudo snap install obsidian --classic`, publisher obsidianmd), feita pelo Igor por pedir senha. Cada pasta abre
+  como um cofre. A pasta `.obsidian/` que ele cria fica fora do git: no harness pelo `.gitignore` (já ignora tudo
+  fora da lista), no vault por `.git/info/exclude`, sem arquivo versionado.
+
 ## Pendências
 
 Questões abertas que não são passos do roteiro. Item resolvido muda para "resolvido" ou "descartado",

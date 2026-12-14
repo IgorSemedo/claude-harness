@@ -72,6 +72,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 14/12/2026 | Sai a seção Fechamento do turno do `CLAUDE.md` (seis seções fixas), sem formato substituto; o Igor volta ao assunto quando achar um formato que queira. Referências ajustadas no `CLAUDE.md` (pendência e hash citados "na resposta") e no foco do `PreCompact` | a caixa de próximo passo do app já mostra resumo e pergunta, e o formato repetia os dois; não há padrão da comunidade para isso, só princípios gerais |
 | 14/12/2026 | Commit sem pedir, teste primeiro, `revisor` por passo e plano com ok acima de 3 arquivos passam a ser regras do fluxo pessoal, não do `CLAUDE.md`. Revê, no alcance, a decisão de 14/12 de commit sem pedir em qualquer repositório: vale onde o fluxo da sessão disser. Escolher o fluxo com `fluxo@` aprova o despacho dos subagentes que ele prevê, inclusive de plugin de terceiros | aplicação do princípio da modularidade (inventário do T2): pacote de fluxo pronto traz a própria cadência, e regra de processo no `CLAUDE.md` passaria por cima dela |
 | 14/12/2026 | Na `sdd`, teste e revisão proporcionais ao risco: teste só em item com regra de ramo, cálculo, dinheiro, permissão, segurança ou banco, escrito na sessão principal; `revisor` no passo de risco e na branch inteira antes do PR; suíte completa só no fim. Sai o subagente `escritor-testes` | custo medido de uma revisão (cerca de 732 mil tokens) multiplicado por todo passo, suítes do nexus acima de 20 min, e percepção do Igor de processo lento e caro; a independência do teste fica coberta pela ordem (vermelho antes do código) e pelo `revisor` nos passos de risco |
+| 14/12/2026 | Purga do fluxo de trabalho: sai a `sdd` e tudo que serve só a ela (fluxo pessoal, `tarefa@`, lista de tarefas no início, permissões do vault de tarefas); fica só o harness de ambiente, e um fluxo novo começa do zero. Substitui a decisão de 13/12 de refazer a `sdd` e encerra o T5 e o T6 da reavaliação. Os dados em `~/vault/tarefas/` ficam como histórico | a `sdd` nunca rodou numa tarefa real e o fluxo antigo gerou PRs fora do padrão do time; o Igor prefere desenhar o fluxo novo sem herdar as regras dele |
 
 ## Continuidade entre sessões
 
@@ -118,7 +119,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok para o T6 da reavaliação sob fluxos modulares (Superpowers como fluxo, numa tarefa real). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
+- Esperando decisão: se o mecanismo `fluxo@` fica, e ok do plano da purga do fluxo de trabalho (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
 
 ## Próximos passos
 
@@ -317,6 +318,14 @@ sessões do Claude não são necessários.
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
   hooks, skills), sem duplicar as skills que já estão nos repositórios do time
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness
+- [ ] Purga do fluxo de trabalho (Decisões de 14/12, purga). Plano proposto em 14/12/2026, esperando ok:
+  - [ ] P1 - marco no git do harness antes de apagar (tag), para recuperar a `sdd` se preciso
+  - [ ] P2 - sai `skills/sdd`, `fluxos/pessoal` e as regras `allow` do vault de tarefas no `settings.json`
+  - [ ] P3 - hooks de estado só com `harness@` e `fluxo@`: sai o `tarefa@` e a lista de tarefas no início
+  - [ ] P4 - ritmo do trabalho no harness (plano nos Próximos passos, status, um passo por turno) vai para a
+    seção Fluxo de mudança deste README, porque hoje vem do fluxo pessoal
+  - [ ] P5 - `comentario-card` e `padroes-de-codigo` sem depender do dossiê no vault
+  - [ ] P6 - README: T5 e T6 da reavaliação encerrados como substituídos
 - [ ] Reavaliação do harness sob fluxos modulares (Decisões de 14/12, princípio da modularidade). Escopo: todas as
   configurações, inclusive a `sdd`, que o Igor avalia ter problemas sérios (ainda sem registro com evidência).
   Plano aprovado em 14/12/2026; cada passo para no fim:

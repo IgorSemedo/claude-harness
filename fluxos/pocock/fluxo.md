@@ -28,14 +28,14 @@ time não recebem arquivo de harness, e esta seção substitui o que ele gravari
 
 ### Issue tracker
 
-Markdown local, fora do repositório, no vault: `~/vault/tarefas/<repo>/<card>-<slug>/`.
+Markdown local, fora do repositório, no vault: `~/vault/tarefas/<repo>/tarefa@<card>/`, com todos os arquivos da tarefa dentro dela.
 
 - A spec é `spec.md` nessa pasta.
 - Um arquivo por ticket em `issues/<NN>-<slug>.md`, numerados a partir de `01` na ordem de dependência, com
   `Blocked by:` e `Status:` no topo e conversa em `## Comments` no fim.
 - "Publicar no issue tracker" é criar o arquivo nessa pasta; "buscar o ticket" é ler o arquivo pelo caminho
   ou número que eu passar.
-- `<card>` é o número do card do Azure DevOps; sem card, só `<slug>`.
+- `<card>` é o número do card do Azure DevOps; sem card, `tarefa@<slug>`.
 - Nunca grave `.scratch/` nem nada disso dentro do repositório.
 
 ### Triage labels

@@ -115,7 +115,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok para o T2 da reavaliação sob fluxos modulares (Próximos passos).
+- Esperando decisão: ok da classificação do T2 da reavaliação sob fluxos modulares (Próximos passos).
 
 ## Próximos passos
 
@@ -336,8 +336,29 @@ sessões do Claude não são necessários.
       do nexus passam de 20 min por rodada (`~/vault/tarefas/pendencias.md`). O `escritor-testes` nunca rodou.
       Alavancas já listadas em Pendências (custo do ciclo da `sdd`) entram no desenho de qualquer fluxo
     - Consequência para o T5: decidir o destino da `sdd` comparando com outro fluxo numa tarefa real, não no papel
-  - [ ] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
-    invariante, processo de um fluxo ou descarte
+  - [~] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
+    invariante, processo de um fluxo ou descarte. Proposta de 14/12/2026, esperando ok. Invariante = vale em qualquer
+    fluxo e nenhum pacote sobrescreve; processo = o fluxo escolhido define e pode trocar:
+    - Invariante, fica no `CLAUDE.md`: Postura; Comunicação, Escrita, Fechamento do turno e Revisão de documento;
+      Continuidade só nos princípios (estado é a fonte da verdade, código vence o documento, deriva vira pendência,
+      briefing na retomada, gravar antes de compactar, memória só para fato durável); Postura técnica inteira;
+      Código (molde do vizinho, tamanho do time, refatoração só no que a tarefa altera, dependência, comentário,
+      segurança); Git sem a cadência (stage só dos arquivos, nunca `add -A`, push meu, sem atribuição, mensagem no
+      padrão); subagente com objetivo único; Proibições
+    - Processo, sai para o pacote do fluxo: Ritmo inteiro (plano e ok acima de 3 arquivos, reafirmar o objetivo);
+      teste primeiro; quando commitar; `revisor` ao fim de cada passo; sugestão de `/model` por fase; regra de
+      despacho de agentes por skill (passa a ser: o fluxo escolhido despacha os agentes que prevê); formato e lugar
+      do estado da tarefa
+    - Ferramenta comum a todos os fluxos: `Explore`, `testador`, `revisor` (o agente; a cadência é do fluxo),
+      `padroes-de-codigo`, `comentario-card`, `mapear-projeto`, hooks `guard-bash`, `format`, `travessao`,
+      notificação, `harness@`; `settings.json` com deny de segredo, ask de push, instalação e `sudo`, atribuição
+      vazia, modelo padrão
+    - Do fluxo pessoal (`sdd`): a skill, o `escritor-testes`, `tarefa@` e a lista de tarefas no início da sessão,
+      as regras `allow` do vault
+    - Ambiente, fica em `ambientes/selbetti-desenvolvimento.md` e `notas/`: VMs, git via ssh, proibições de deploy e
+      banco, teste em tela, tamanho dos PRs do time
+    - Descarte, substituído no T3: link `fluxos/ativo.md`, `fluxos/trocar.sh`, seção Fluxo de trabalho do
+      `CLAUDE.md` e a linha 91 (ritmo vem do fluxo ativo); `fluxos/org.md` vira o manifesto do fluxo da organização
   - [ ] T3 - mecanismo: `fluxo@<nome>` por sessão, manifesto por fluxo e hook `PreToolUse` na `Skill`
   - [ ] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo
   - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)

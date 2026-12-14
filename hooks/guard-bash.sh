@@ -14,7 +14,8 @@ tem "$perigo" && bloqueia ""
 
 # force-push em qualquer forma: opções globais antes do push (-C, -c, --git-dir), --force-with-lease,
 # flags curtas juntas (-fu) e refspec com +. As regras deny do settings.json só casam o prefixo "git push".
-forca="git( +(-c|--git-dir|--work-tree|--namespace)( +|=)(\"[^\"]*\"|'[^']*'|[^ ;&|]+)| +-[a-z-]+(=[^ ;&|]*)?)* +push( [^;&|]*)? (-[a-z]*f[a-z]*|--force(-with-lease|-if-includes)?(=[^ ;&|]*)?|\\+[^ ;&|]+)( |\$|[;&|])"
+git_push="git( +(-c|--git-dir|--work-tree|--namespace)( +|=)(\"[^\"]*\"|'[^']*'|[^ ;&|]+)| +-[a-z-]+(=[^ ;&|]*)?)* +push"
+forca="${git_push}( [^;&|]*)? (-[a-z]*f[a-z]*|--force(-with-lease|-if-includes)?(=[^ ;&|]*)?|\\+[^ ;&|]+)( |\$|[;&|])"
 tem "$forca" && bloqueia "Force-push é do usuário."
 
 # segredos: nunca ler .env nem o token do Azure DevOps, nem dentro de ssh (as regras deny do
@@ -45,5 +46,13 @@ if tem "(ssh +monitoria|/sistema/monitoria|projetos/monitoria)"; then
      || tem "(systemctl|service) +[^;&|]*(start|enable|restart|unmask)[^;&|]*(cron|supervisor)|(systemctl|service) +[^;&|]*(cron|supervisor)[^;&|]*(start|restart)|supervisorctl +(start|restart|update|reread)|crontab +[^-]|crontab +-e"; then
     bloqueia "Na monitoria, cron e worker estão desligados de propósito; religar só com o ok do Igor."
   fi
+fi
+
+# push em qualquer forma pede aprovação, também no modo automático. O ask do settings.json só casa o
+# prefixo "git push"; esta regra cobre as opções globais antes do push. Fica no fim para não pular os
+# bloqueios acima.
+if tem "${git_push}( |\$|[;&|])"; then
+  jq -n '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"ask",
+    permissionDecisionReason:"Push é do usuário (hook guard-bash.sh do harness)."}}'
 fi
 exit 0

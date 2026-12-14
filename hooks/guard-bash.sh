@@ -2,7 +2,7 @@
 # PreToolUse/Bash: bloqueia comandos destrutivos antes de rodar.
 # Sair com código 2 bloqueia a ação; o texto em stderr volta ao modelo.
 cmd=$(jq -r '.tool_input.command // ""')
-perigo='rm -rf? +(/|~|\*|\$HOME)( |$)|git push .*(-f|--force)( |$)|git reset --hard|git clean -[a-z]*f|DROP +(TABLE|DATABASE)|TRUNCATE +TABLE|chmod -R 777|(curl|wget)[^|]*\| *(sudo +)?(ba)?sh|(cat|less|head|tail|more) +[^|;]*\.env( |$)'
+perigo='rm -rf? +(/|~|\*|\$HOME)( |$)|git reset --hard|git clean -[a-z]*f|DROP +(TABLE|DATABASE)|TRUNCATE +TABLE|chmod -R 777|(curl|wget)[^|]*\| *(sudo +)?(ba)?sh|(cat|less|head|tail|more) +[^|;]*\.env( |$)'
 
 bloqueia() {
   echo "Bloqueado pelo harness (~/.claude/hooks/guard-bash.sh): '$cmd'. $1 Explique ao usuário por que precisa disso ou use uma alternativa segura." >&2
@@ -11,6 +11,11 @@ bloqueia() {
 tem() { printf '%s' "$cmd" | grep -Eiq -- "$1"; }
 
 tem "$perigo" && bloqueia ""
+
+# force-push em qualquer forma: opções globais antes do push (-C, -c, --git-dir), --force-with-lease,
+# flags curtas juntas (-fu) e refspec com +. As regras deny do settings.json só casam o prefixo "git push".
+forca="git( +(-c|--git-dir|--work-tree|--namespace)( +|=)(\"[^\"]*\"|'[^']*'|[^ ;&|]+)| +-[a-z-]+(=[^ ;&|]*)?)* +push( [^;&|]*)? (-[a-z]*f[a-z]*|--force(-with-lease|-if-includes)?(=[^ ;&|]*)?|\\+[^ ;&|]+)( |\$|[;&|])"
+tem "$forca" && bloqueia "Force-push é do usuário."
 
 # segredos: nunca ler .env nem o token do Azure DevOps, nem dentro de ssh (as regras deny do
 # settings.json só cobrem a ferramenta Read). Modelos de exemplo (.env.example/.dist/.sample) passam.

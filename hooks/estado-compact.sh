@@ -4,6 +4,7 @@
 # resumo precisa preservar. Também apaga as marcas carregado-*, porque o estado injetado antes
 # some com o compact e precisa poder entrar de novo. Nunca bloqueia: sempre sai com 0.
 entrada=$(cat)
+fluxo=$(basename "$(readlink "$HOME/.claude/fluxos/ativo.md" 2>/dev/null)" .md); [ -n "$fluxo" ] || fluxo=pessoal
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"
 ativo=""
@@ -24,8 +25,10 @@ cat <<'TXT'
 - Decisão, achado ou plano que aparece na conversa e não está no arquivo de estado: liste à parte,
   marcado como NÃO GRAVADO, para ser registrado no estado logo depois do compact.
 - Arquivos alterados e ainda não commitados, com o repositório.
-- Regras de trabalho do usuário: um passo por turno, commit só com o ok dele e a mensagem proposta,
-  push é dele, fechamento em Resultado/Precisa de você/Atenção/Evidência/Próximo passo/Pendências,
-  uma pergunta por vez, sem travessão.
+- Regras de trabalho do usuário: commit sem pedir, só com os arquivos do passo; push é dele;
+  fechamento em Resultado/Precisa de você/Atenção/Evidência/Próximo passo/Pendências; uma pergunta por
+  vez; sem travessão.
 TXT
+[ "$fluxo" = pessoal ] && echo "- Fluxo pessoal: um passo por turno, com parada ao fim de cada passo."
+[ "$fluxo" = pessoal ] || echo "- Fluxo ativo: $fluxo (regras em ~/.claude/fluxos/$fluxo.md)."
 exit 0

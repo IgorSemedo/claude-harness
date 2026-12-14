@@ -4,6 +4,8 @@
 # startup/clear: lista até 8 tarefas abertas, sem carregar estado; a branch do diretório só rotula a linha.
 # Sempre lembra os gatilhos. resume: nada. Nunca bloqueia: sai com 0.
 entrada=$(cat)
+# Estado de tarefa no vault é do fluxo pessoal; com outro fluxo ligado, só o harness.
+fluxo=$(basename "$(readlink "$HOME/.claude/fluxos/ativo.md" 2>/dev/null)" .md); [ -n "$fluxo" ] || fluxo=pessoal
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
 origem=$(jq -r '.source // ""' <<<"$entrada" 2>/dev/null)
 pasta=$(jq -r '.cwd // ""' <<<"$entrada" 2>/dev/null); [ -n "$pasta" ] || pasta=$PWD
@@ -24,7 +26,7 @@ if [ "$origem" = compact ]; then
   ativo=$(head -1 "$marcas/ativo" 2>/dev/null)
   if [ -n "$ativo" ] && [ -r "$ativo" ]; then
     case "$ativo" in
-      */vault/tarefas/*) chave=$(basename "$(dirname "$ativo")"); chave=${chave#tarefa@}; titulo="tarefa@$chave" ;;
+      */vault/tarefas/*) [ "$fluxo" = pessoal ] || exit 0; chave=$(basename "$(dirname "$ativo")"); chave=${chave#tarefa@}; titulo="tarefa@$chave" ;;
       *) chave=harness; titulo=harness ;;
     esac
     echo "Contexto compactado. O resumo é memória, não fonte da verdade: siga o estado abaixo e confira no código antes de agir."
@@ -32,6 +34,8 @@ if [ "$origem" = compact ]; then
   fi
   exit 0
 fi
+
+[ "$fluxo" = pessoal ] || { echo "Fluxo ativo: $fluxo. Atalho: harness@ carrega o README do harness."; exit 0; }
 
 # startup/clear: nunca carrega estado (só entra quando o usuário diz a tarefa ou usa tarefa@<id>).
 # Lista até 8 tarefas abertas; encerrada = Próximo passo "Nenhum". A branch do diretório só rotula a linha.

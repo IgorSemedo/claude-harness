@@ -5,6 +5,8 @@
 # Tarefa sem estado.md só gera aviso; o item ativo não muda até existir um estado para carregar.
 # A saída entra no contexto. Nunca bloqueia: sempre sai com 0.
 entrada=$(cat)
+# tarefa@ é do fluxo pessoal; harness@ vale com qualquer fluxo.
+fluxo=$(basename "$(readlink "$HOME/.claude/fluxos/ativo.md" 2>/dev/null)" .md); [ -n "$fluxo" ] || fluxo=pessoal
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
 prompt=$(jq -r '.prompt // ""' <<<"$entrada" 2>/dev/null)
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"
@@ -27,6 +29,7 @@ if grep -qi 'harness@' <<<"$prompt"; then
   carregar harness "$HOME/.claude/README.md" "harness"
 fi
 
+[ "$fluxo" = pessoal ] || exit 0
 for id in $(grep -oiE 'tarefa@[A-Za-z0-9._-]*[A-Za-z0-9]' <<<"$prompt" | cut -d@ -f2 | sort -u); do
   case "${id,,}" in id|numero|número|x|n|xxx) continue ;; esac  # ids de exemplo, não tarefas
   pasta=$(ls -d "$HOME"/vault/tarefas/*/tarefa@"$id" 2>/dev/null | head -1)

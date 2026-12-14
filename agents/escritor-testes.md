@@ -22,8 +22,9 @@ Antes de escrever, leia `~/.claude/skills/padroes-de-codigo/referencias/testes.m
 
 Como escrever:
 
-- Um teste por comportamento do item: o caso do exemplo e, quando o item pedir, a borda, o erro ou a
+- Um teste por comportamento do item: o caso do exemplo e, só quando o item declarar, a borda, o erro ou a
   permissão.
+- Use a suíte, o bootstrap e os helpers que já existem. Se faltar algum, pare e diga o que falta, sem criar.
 - O nome diz a regra que o teste protege (`testFiltroPorFilaRestringeTotal`), no padrão de nomes do
   repositório.
 - Dado vira a massa de dados, Quando vira a chamada, Então vira a asserção.

@@ -38,7 +38,7 @@ Desenho: (Mermaid, quando couber)
   mesmo repositório (mediana e p90, medidos no `git log` e guardados em `~/.claude/notas/<repo>.md`). Acima do
   p90, o plano diz por quê e propõe dividir em entregas menores. Arquivo novo e saída do molde vêm listados
   para o ok.
-- No legado, os primeiros passos são os testes de caracterização da área tocada, um por item "a preservar".
+- No legado, os primeiros passos são os testes de caracterização do código que o plano vai mover ou reescrever.
 - Refatoração, quando houver, é um passo próprio, declarado, antes do passo que muda comportamento e sem
   mudar comportamento.
 - O último passo de mudança em banco, dinheiro, segurança ou vários repositórios é a revisão da branch

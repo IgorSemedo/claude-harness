@@ -23,8 +23,8 @@ Classificar o pedido antes de investigar e anunciar a trilha com o motivo, para 
 | Mudança | o pedido traz comportamento novo | os quatro |
 
 - Na dúvida entre duas trilhas, a mais pesada. Complexidade que aparece sobe a trilha, com aviso; ela nunca desce.
-- Em correção e mudança no legado, o comportamento atual da área tocada vira teste de caracterização antes
-  da alteração.
+- Em correção e mudança no legado, vira teste de caracterização, antes da alteração, o comportamento atual do
+  código que o passo vai mover ou reescrever. O resto da área tocada, não.
 
 ## Fluxo
 

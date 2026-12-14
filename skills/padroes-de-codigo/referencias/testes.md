@@ -4,11 +4,19 @@ Onde o repositório tem estrutura de teste, todo comportamento novo ou corrigido
 pelo motivo esperado, não por erro de sintaxe ou de montagem. Na `sdd`, quem escreve é o `escritor-testes`,
 a partir do item do Pronto quando; fora dela, a mesma regra vale para quem escrever.
 
+## Quanto testar
+
+- Teste automatizado para o que pode errar em silêncio: regra de negócio com ramo ou cálculo, dinheiro,
+  permissão, segurança e o que grava no banco. Tela, texto, ligação entre camadas e configuração simples
+  ficam no roteiro manual.
+- Por item do Pronto quando: o caso do exemplo. Borda, erro e permissão só quando o item declara esse risco.
+- A estrutura de teste é a do vizinho: suíte, bootstrap, massa de dados e helpers que já existem. Suíte,
+  bootstrap ou trait novos são saída do molde e pedem ok no plano.
+- Tamanho: o plano estima as linhas de teste e compara a razão teste/produção com os PRs do time que têm
+  teste (na nota do repositório). Acima da maior razão do time, diz por quê.
+
 ## Casos
 
-- Cobrir, quando o comportamento pedir, três grupos, cada caso com o resultado esperado: feliz (uso normal),
-  borda (vazio, nulo, zero, limite, repetição, texto com aspas) e falha (dependência fora do ar, dado
-  inválido, permissão negada). Grupo que ficar vazio tem o motivo dito.
 - Cada valor de teste tem motivo. Valores distintos entre campos (quantidade 3, preço 7, desconto 2, nunca
   tudo 1), para que a troca de um campo pelo outro faça o teste falhar.
 - Valor esperado é literal, vindo do exemplo da regra, nunca calculado chamando o código testado.

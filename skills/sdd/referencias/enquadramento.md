@@ -43,10 +43,10 @@ Prova: teste automatizado
 - **Resultado, não solução.** "O total mostra só a fila filtrada" é resultado; "criar parâmetro na query" é
   solução.
 - **Prova declarada:** teste automatizado ou roteiro manual. Item sem prova possível é reescrito.
-- **Cobertura**, quando couber: o caso principal, uma borda (período vazio, fila sem consumo), um erro ou
-  recusa e a permissão (quem não pode ver não vê).
-- **A preservar também é item:** "o relatório sem filtro continua mostrando o total geral". No legado, vira o
-  teste de caracterização.
+- **Cobertura:** o caso principal. Borda (período vazio, fila sem consumo), erro ou permissão só quando o
+  item tiver esse risco, dito no próprio item.
+- **A preservar também é item:** "o relatório sem filtro continua mostrando o total geral". Vira teste de
+  caracterização só se um passo mexe no código que o garante. Se não, fica no roteiro manual.
 - Aqui fica a versão do pedido, sem julgamento. A versão que vale sai da 2b, depois de ler o código.
 
 Ok do usuário: "é isso que prova a entrega?".

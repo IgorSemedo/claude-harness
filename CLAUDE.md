@@ -122,7 +122,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - O código vizinho é o molde da forma: pastas, quantas classes e de que tamanho, arrays ou objetos,
   estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
   Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
-- Teste primeiro onde houver estrutura de teste. Roteiro de teste manual e rastreabilidade seguem
+- Teste primeiro onde houver estrutura de teste, proporcional ao risco
+  (`padroes-de-codigo/referencias/testes.md`). Roteiro de teste manual e rastreabilidade seguem
   `~/.claude/skills/sdd/referencias/execucao.md`, mesmo fora da skill.
 - Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
   declarada no plano e separada da mudança de comportamento.

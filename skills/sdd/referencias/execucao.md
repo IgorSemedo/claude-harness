@@ -29,15 +29,13 @@ tarefa. Antes de implementar, carregar a skill `padroes-de-codigo`.
    nome dos testes que o `escritor-testes` entregou e a instrução: "só o que afeta correção, sem estilo; confira se o teste mudou depois do vermelho e se ele
    falharia com uma implementação errada". Em banco, dinheiro ou segurança, `model: opus`. Conferir cada
    achado no código; achado confirmado é corrigido no mesmo passo, com teste, antes da parada.
-7. **Registro.** No `estado.md`: o passo como feito aguardando commit, Onde parou e Próximo passo. Commit no
-   vault.
+7. **Registro.** Commit no repositório, sem pedir, com mensagem no padrão dele e só os arquivos do passo. No
+   `estado.md`: o passo como feito com o hash, Onde parou e Próximo passo. Commit no vault.
 8. **Parada do passo.** Resultado; evidência numa linha ("vermelho pelo motivo esperado, verde depois ·
-   unitária 412 ✓ · revisor: nada"); roteiro de teste manual, quando couber; a mensagem de commit no padrão
-   do repositório.
-   - "Commitar": commit no repositório, hash no Plano do `estado.md`, commit no vault.
-   - "Commitar e seguir": o mesmo e o ciclo do passo seguinte no mesmo turno, até a parada dele. Defeito do
-     revisor ou descoberta que invalida o plano para antes.
-   - "Vou testar antes": o commit espera o teste do usuário.
+   unitária 412 ✓ · revisor: nada"); roteiro de teste manual, quando couber; o hash e a mensagem do commit.
+   - "Seguir": o ciclo do passo seguinte no mesmo turno, até a parada dele. Defeito do revisor ou descoberta
+     que invalida o plano para antes.
+   - Defeito achado no teste do usuário: correção num commit novo, antes do push.
 
 ## Roteiro de teste manual
 

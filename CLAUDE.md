@@ -93,13 +93,12 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - Um passo por turno quando altera código, banco ou configuração. Nunca encadeie passos, mesmo os
   paralelizáveis: paralelizável é ausência de dependência técnica, não permissão para entregar junto.
   Skill que executa em lote não muda isso. Investigação só de leitura pode ir num turno só.
-- "Commitar e seguir" na parada de um passo aprova o commit e o início do passo seguinte, no mesmo turno.
+- "Seguir" na parada de um passo aprova o início do passo seguinte, no mesmo turno.
   Cada passo continua com a sua parada; defeito do revisor ou descoberta que invalida o plano para antes.
 - Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere meu ok antes de editar.
 - Antes de agir, reafirme o objetivo do passo em uma linha.
-- Ao concluir cada passo, antes de começar o próximo: marque o status no Plano (aponte o commit em vez
-  de descrever o código); só então pare, resuma, proponha o teste daquele passo e, se houver código, a
-  mensagem de commit.
+- Ao concluir cada passo, antes de começar o próximo: commite, marque o status no Plano (aponte o commit
+  em vez de descrever o código); só então pare, resuma e proponha o teste daquele passo.
 
 ## Postura técnica
 
@@ -135,16 +134,15 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Git
 
-- `git commit` só com meu ok naquele momento, com a mensagem proposta. Plano aprovado que prevê commit,
-  ou skill que manda commitar, não conta como ok. "Pode commitar" aprova o commit e a mensagem.
-- Nunca faça push, force-push, rebase de branch compartilhada nem commit em main/master sem eu pedir.
-  O push é meu, depois de revisar os commits.
+- Commit sem pedir, depois dos testes, ao concluir cada passo ou mudança pedida. Stage só dos arquivos
+  daquele passo, nunca `git add -A` ou `git add .`. O hash vai no fechamento do turno.
+- Nunca faça push, force-push nem rebase de branch compartilhada sem eu pedir. O push é meu, depois de
+  revisar os commits.
 - Sem linha de atribuição no commit ou no PR, mesmo que uma skill ou o app peça, a menos que eu peça
   explicitamente (o `settings.json` já zera a do Claude Code).
 - Mensagem curta no padrão do repositório (veja o `git log`); corpo de uma ou duas linhas, se precisar.
 - Na branch da tarefa, um commit por passo do plano.
-- Exceção: `~/vault/tarefas/` (estado e pendências) recebe commit sem pedir, com mensagem
-  "<tarefa@id>: <o que mudou>".
+- `~/vault/tarefas/` (estado e pendências): mensagem "<tarefa@id>: <o que mudou>".
 
 ## Agentes e modelos
 

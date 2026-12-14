@@ -19,6 +19,8 @@
       "Bash(pytest:*)",
       "Bash(go test:*)",
       "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
       "Bash(git -C ~/vault add tarefas/:*)",
       "Bash(git -C ~/vault commit:*)"
     ],
@@ -50,10 +52,6 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/guard-bash.sh"
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/commit-ok.sh"
           }
         ]
       }

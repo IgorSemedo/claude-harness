@@ -100,7 +100,7 @@ Nesta ordem:
 `~/vault` é um git local, sem remoto. Ele substitui qualquer arquivo de histórico.
 
 - Commit depois de cada ok de subpasso, parada ou passo, sem pedir permissão, sempre nesta forma (é a que o
-  hook libera): `git -C ~/vault add tarefas/<projeto>/tarefa@<id>` e depois
+  `settings.json` libera): `git -C ~/vault add tarefas/<projeto>/tarefa@<id>` e depois
   `git -C ~/vault commit -m "tarefa@<id>: <o que mudou>"`.
 - Nada fora de `tarefas/` entra nesse commit.
 

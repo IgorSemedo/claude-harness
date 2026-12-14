@@ -243,8 +243,10 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       esse histórico no T4. Decidido: copiar sem histórico; a origem fica como backup até a 165702 terminar (ver Decisões)
       Feito: vault `1438ff9` (189 arquivos, `diff -r` sem diferença) e `pendencias.md` atualizado. O commit saiu sem
       pedido de aprovação: exceção do `commit-ok.sh` conferida ao vivo
-    - [ ] T2 - 165702: `andamento.md` vira `estado.md` no modelo da `sdd` (sai o `andamento.md`; histórico no git);
-      conferir status misturado em `plano.md` e `spec.md`; revisão ponto a ponto antes de gravar
+    - [x] T2 - 165702: `andamento.md` vira `estado.md` no modelo da `sdd` (sai o `andamento.md`; histórico no git);
+      conferir status misturado em `plano.md` e `spec.md`; revisão ponto a ponto antes de gravar. Feito: vault `16203f9`
+      (92 linhas no lugar de 3.325; `plano.md` sem status). Exceção aprovada: as decisões desta tarefa ficam na `spec.md`,
+      e o `estado.md` aponta para elas, para o estado injetado pelos hooks não carregar 375 linhas
     - [ ] T3 - `estado.md` mínimo da 167250 (GMUD e resposta da Julia) e da 167307
     - [ ] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
       depois que a 165702 terminar

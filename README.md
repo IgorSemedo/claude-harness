@@ -121,8 +121,11 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   sessão, skill de outro fluxo negada). A `sdd`, o fluxo pessoal, o `tarefa@`, o `revisor`, a `comentario-card` e a
   `mapear-projeto` saíram; a `padroes-de-codigo` está desativada. Tudo recuperável pela tag `antes-da-purga`.
 - Fluxo disponível: só `org`, com manifesto vazio, esperando o plugin da organização.
-- Próximo passo: desenhar o primeiro fluxo novo (pacote da comunidade ou próprio) e testar o `fluxo@` ao vivo.
-- Esperando decisão: qual fluxo testar primeiro.
+- Git: push feito em 14/12/2026, com a tag `antes-da-purga` no GitHub.
+- Próximo passo: pesquisar e validar os pacotes de fluxo de trabalho mais usados pela comunidade (Superpowers,
+  Spec Kit e outros), com evidência de uso e de como cada um se encaixa no `fluxo@` (plugin, skills, hooks
+  próprios, arquivos que grava no repositório). Depois, escolher o primeiro a testar e testar o `fluxo@` ao vivo.
+- Esperando decisão: nada até a pesquisa.
 
 ## Próximos passos
 

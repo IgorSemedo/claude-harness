@@ -27,6 +27,8 @@ histórico, credenciais) e `notas/`, que guarda detalhes de projetos da empresa.
   ("the receiving end does not support this repository's hash algorithm").
 - Autenticação: PAT colado no lugar da senha. Se o token for fine-grained,
   ele precisa incluir este repositório com *Contents: Read and write*.
+- Máquina da empresa: nunca chave SSH na conta do GitHub nem `credential.helper store`; no máximo `cache`
+  com tempo limite. A conta pessoal não fica presa a esta máquina.
 
 ## Fluxo de mudança
 
@@ -70,7 +72,7 @@ de trabalho; a conversa e o resumo do compact não são.
 
 | Item | Arquivo de estado |
 |---|---|
-| harness | este README (seções Decisões, Próximos passos e Pendências) |
+| harness | este README (seções Decisões, Onde parou, Próximos passos e Pendências) |
 | tarefa de desenvolvimento | `~/vault/tarefas/<projeto>/tarefa@<id>/estado.md` |
 
 Formato do `estado.md`, curto e sempre com estas seções:
@@ -92,6 +94,20 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 | Antes do compact (existe) | `PreCompact` | imprime o foco do resumo: fonte da verdade (estado do item ativo), o que preservar e as regras de trabalho; apaga as marcas `carregado-*` |
 | Início da sessão e depois do compact | `SessionStart` | início: lista até 8 tarefas abertas, uma linha curta cada, sem carregar estado (a branch do diretório só rotula a linha); depois do compact: recarrega o estado do item ativo |
 | Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
+
+## Onde parou
+
+Atualizado em 13/12/2026, no fim do dia. Para retomar em qualquer sessão ou conta: diga `harness@` (carrega este
+README) e peça o briefing. Tudo que vale está neste arquivo, no `CLAUDE.md` e no vault; memória e histórico de
+sessões do Claude não são necessários.
+
+- Feito hoje: `CLAUDE.md` novo, hooks (`PreCompact`, `SessionStart` só com a lista, `commit-ok`, `travessao`,
+  segredos no `guard-bash`), skills `sdd` e `padroes-de-codigo`, subagente `escritor-testes`, dossiês no vault
+  (`~/vault/tarefas/`, 3 tarefas; só a 165702 aberta de fato, na T17).
+- Git: harness com 20 commits sem push (o push é meu); vault sem remoto (Pendências).
+- Próximo passo: migrar a skill `comentario-card` do `~/.claude-config`, revisada ponto a ponto, antes de fechar a
+  T17 da 165702 (o retorno no card depende dela). Depois, seguir os Próximos passos abaixo na ordem.
+- Esperando decisão: nada.
 
 ## Próximos passos
 
@@ -263,6 +279,8 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     (Decisões de 13/12). Encerrada = Próximo passo "Nenhum" (linha no `modelos/estado.md` da `sdd`). 9 casos ok com HOME
     falso (no `~`, branch rotulada, resume, clear, compact, 10 abertas viram 8, sem tarefas, "nenhum", entrada inválida)
   - Adiado: hook `Stop`, só se o registro falhar no uso real
+- [ ] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
+  ponto a ponto; antes de publicar o retorno da T17 da 165702
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
@@ -286,4 +304,5 @@ com o motivo, em vez de sair da lista.
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |
 | Barra de status mostrando a porcentagem de contexto usada, para o gatilho de sessão nova (ponto 9 da nova `sdd`) deixar de ser impressão | `settings.json` | aberta |
 | Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | aberta |
+| Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

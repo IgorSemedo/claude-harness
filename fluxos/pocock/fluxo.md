@@ -12,13 +12,11 @@ consegue chamá-los. Ao fim de cada fase, diga em uma linha qual é o próximo c
 2. `/grill-with-docs`: escopo por entrevista, uma pergunta por vez, até fechar as dúvidas.
 3. `/to-spec`: a spec, a partir da conversa.
 4. `/to-tickets`: tickets verticais pequenos, cada um do tamanho de um PR do time, com as dependências.
-5. `/implement` por ticket, com `/clear` entre eles. Os comandos do plugin aparecem como
-   `/mattpocock-skills:<skill>`.
+5. `/implement` por ticket, com `/clear` entre eles. Não usar `/implement-spec` (implementadores em paralelo,
+   custo alto) sem eu pedir. Os comandos do plugin aparecem como `/mattpocock-skills:<skill>`.
 6. Revisão: o `/implement` chama a `code-review` do plugin. O Claude Code tem um `/code-review` nativo com o
    mesmo nome; ao revisar, diga qual das duas rodou.
-7. PR: a versão do plugin no diretório do app (1.2.3) não traz `pr`, `retro` nem `implement-spec`. O texto do PR
-   segue o padrão dos PRs do time no repositório (veja os últimos), e a retrospectiva é uma conversa ao fim da
-   tarefa, só se eu pedir.
+7. `/pr` para o texto do PR (no padrão dos PRs do time no repositório) e `/retro` quando a tarefa fechar.
 
 Tarefa pequena (cabe numa sessão, um PR): pode pular `/to-spec` e `/to-tickets` e ir de `/grill-with-docs`
 direto a `/implement`, como a `ask-matt` prevê. Diga quando recomendar isso.

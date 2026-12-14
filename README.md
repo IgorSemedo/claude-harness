@@ -116,15 +116,20 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 
 Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
-- O harness virou uma instalação nova que conhece a máquina: `CLAUDE.md` só com regras gerais e de segurança,
-  regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@` e o mecanismo `fluxo@` (um fluxo por
-  sessão, skill de outro fluxo negada). A `sdd`, o fluxo pessoal, o `tarefa@`, o `revisor`, a `comentario-card` e a
-  `mapear-projeto` saíram; a `padroes-de-codigo` está desativada. Tudo recuperável pela tag `antes-da-purga`.
-- Fluxo disponível: só `org`, com manifesto vazio, esperando o plugin da organização.
-- Git: push feito em 14/12/2026, com a tag `antes-da-purga` no GitHub.
-- Próximo passo: fluxo `pocock` montado (Próximos passos, Primeiro fluxo da comunidade). Falta instalar o plugin
-  pelo app e testar `fluxo@pocock` ao vivo numa sessão nova.
-- Esperando decisão: nada; a instalação do plugin é do Igor.
+- O harness é uma instalação nova que conhece a máquina: `CLAUDE.md` só com regras gerais e de segurança,
+  regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@`, o mecanismo `fluxo@` (um fluxo por
+  sessão, skill de outro fluxo negada) e a skill comum `esforco-do-dia` (texto do Time Log). A `padroes-de-codigo`
+  está desativada (o Igor vai refazê-la). O que saiu na purga está na tag `antes-da-purga`.
+- Fluxos: `org` (manifesto vazio, esperando o plugin da organização) e `pocock` (plugin `mattpocock-skills` 1.3.2,
+  instalado pelo marketplace do autor). Ver Próximos passos, "Primeiro fluxo da comunidade".
+- Teste do `pocock` na tarefa 168914 feito até a entrevista (`/grill-with-docs`); estado da tarefa em
+  `~/vault/tarefas/nexus/tarefa@168914/estado.md`, parada antes do `/to-spec`. O `fluxo.md` já recebeu as
+  correções do teste. A cópia 1.2.3 do plugin instalada pelo app deve ter sido removida pelo Igor (conferir).
+- Obsidian 1.15.1 instalado para ler `~/.claude` e `~/vault`.
+- Próximo passo: avaliar o resultado do teste do `pocock` (seguir até `/to-spec` e `/to-tickets` na 168914, ou
+  fixar agente e modelo da `code-review` antes do `/implement`) e decidir se ele vira o fluxo padrão ou se testa o
+  Superpowers em seguida. Pendências abertas: 10, na seção Pendências.
+- Esperando decisão: nada.
 
 ## Próximos passos
 

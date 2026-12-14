@@ -112,7 +112,8 @@ sessões do Claude não são necessários.
 - 14/12/2026: skill `comentario-card` migrada para `skills/comentario-card/`, com o modelo de entrega revisto a partir
   das entregas dos cards 167307, 167250 e 165702. O retorno da 165702 foi publicado antes da migração (comentário
   20137939), já no modelo novo.
-- Próximo passo: Igor revisar a `comentario-card` ponto a ponto. Depois, seguir os Próximos passos abaixo na ordem.
+- Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
+  (Pendências), com a análise do modelo de entrega já escrita.
 - Esperando decisão: nada.
 
 ## Próximos passos
@@ -306,7 +307,7 @@ sessões do Claude não são necessários.
     `CLAUDE.md` do início da sessão que o criou
 - [~] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
   ponto a ponto. Migrada em 14/12/2026: modelo de entrega com "Configuração na implantação", quadro "Card | Entregue |
-  Por quê", um item de "Deploy" e "Horário do deploy"; dossiê no vault; sem `context: fork`. Falta a revisão do Igor
+  Por quê", um item de "Deploy" e "Horário do deploy"; dossiê no vault; sem `context: fork`. Revisão adiada (Pendências)
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
@@ -320,6 +321,7 @@ com o motivo, em vez de sair da lista.
 
 | Pendência | Onde | Situação |
 |---|---|---|
+| Revisar a skill `comentario-card` ponto a ponto e melhorar o modelo de entrega a partir da análise das entregas dos cards 167307, 167250 e 165702 (seis perguntas no fim da análise). Origem: retorno da tarefa 165702, 14/12/2026 | `skills/comentario-card/analise-modelo-entrega.md` | aberta |
 | Teste real do hook `SessionStart`: abrir sessão nova em `~/projetos/nexus/nexus` e perguntar quais regras de ambiente vieram. Se falhar, recriar os links: `ln -s ~/.claude-config/ambientes/selbetti/CLAUDE.md ~/projetos/CLAUDE.md` | `hooks/ambiente.sh` | descartado: hook removido em 13/12/2026, substituído pelo link `~/projetos/CLAUDE.md`, que vale também em sessão aberta no `~`. Testado com subagente a partir do `~`: as regras entraram após a leitura de um arquivo em `~/projetos/claude/` |
 | `git-vm` guarda o token do Azure DevOps no host (`~/.config/azure-devops/pat`), contra a regra de não centralizar credenciais no host | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Conferir se o `admNcall bd` (CLAUDE.md do nexus) e a sequência manual do `diffBD.php` (ambiente) são o mesmo fluxo | `ambientes/selbetti-desenvolvimento.md` | aberta |

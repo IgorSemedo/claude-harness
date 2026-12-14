@@ -124,7 +124,7 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 - Git: push feito em 14/12/2026, com a tag `antes-da-purga` no GitHub.
 - Próximo passo: pesquisa dos pacotes de fluxo feita (Próximos passos, Primeiro fluxo da comunidade). Falta
   escolher o primeiro a testar e testar o `fluxo@` ao vivo com ele.
-- Esperando decisão: qual pacote testar primeiro (recomendação: Superpowers).
+- Esperando decisão: qual pacote testar primeiro (recomendação: Matt Pocock Skills).
 
 ## Próximos passos
 
@@ -407,6 +407,7 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   - [x] Pesquisa dos pacotes mais usados. Adoção medida pela API do GitHub em 14/12/2026 (estrelas, último push):
     | Pacote | Estrelas | Instalação | Peças | Hooks próprios | Grava no repositório |
     |---|---|---|---|---|---|
+    | Matt Pocock Skills (`mattpocock/skills`) | 347.067 | plugin (`mattpocock-skills@claude-plugins-official`) | 27 skills (16 só por comando do usuário, 11 pelo modelo) | nenhum | `/setup-matt-pocock-skills` grava seção `## Agent skills` no CLAUDE.md ou AGENTS.md do repositório, `docs/agents/`, `GLOSSARY.md` e `docs/adr/` |
     | Superpowers (`obra/superpowers`) | 337.761 | plugin | 15 skills | só `SessionStart`, injeta a `using-superpowers` | `docs/superpowers/plans` e `specs`, com commit |
     | Spec Kit (`github/spec-kit`) | 155.539 | CLI Python (`uv`), `specify init` | 36 comandos | por extensão | `.specify/` e `.claude/skills/speckit-*` |
     | OpenSpec (`Fission-AI/OpenSpec`) | 77.071 | CLI Node, `openspec init` | 32 skills | nenhum | `openspec/`; ou repositório separado (Stores, beta) |
@@ -423,10 +424,17 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   - Custo: comparação de terceiros de 10/2026 (não verificada) dá Superpowers 40 s e US$ 0,33, BMAD 217 s e
     US$ 1,89, Spec Kit 473 s e US$ 2,84 na mesma tarefa. Nenhuma fonte independente mostra código melhor que o
     Claude Code sem fluxo.
-  - [ ] Escolher o primeiro a testar. Recomendação: Superpowers (mais adotado, plugin, menos peças, mais barato).
-    Conflitos a resolver antes: a `using-superpowers` é injetada em toda sessão com o plugin ligado, inclusive fora
-    do fluxo (o bloqueio nega as skills, mas o texto fica); o TDD dele é para todo código, e o `CLAUDE.md` diz teste
-    proporcional ao risco; os planos vão para `docs/superpowers/` com commit, o que entra no PR do time.
+  - Matt Pocock Skills (incluído em 14/12/2026 a pedido): não é processo pronto, é caixa de skills pequenas que
+    se compõem (o README dele se põe contra GSD, BMAD e Spec Kit por tomarem o controle do processo). Sem hooks,
+    sem agentes, sem texto injetado na sessão; a `tdd` só entra quando pedida. As 16 de comando do usuário não
+    passam pela ferramenta Skill, então o bloqueio do `fluxo@` não as alcança, mas também não disparam sozinhas.
+    Conflitos: o setup grava no repositório (resolve-se apontando os docs para fora dele ou não rodando o setup
+    no repositório do time); rastreador de tarefas nativo só GitHub, GitLab ou markdown local, sem Azure DevOps.
+  - [ ] Escolher o primeiro a testar. Recomendação revista com o Matt Pocock Skills: ele primeiro (mais estrelas,
+    plugin sem hooks nem injeção, menos peças, e o fluxo é montado por nós em `fluxos/<nome>/fluxo.md` encadeando
+    as skills, o que é o objetivo da modularidade). Superpowers em segundo; conflitos dele: a `using-superpowers`
+    é injetada em toda sessão com o plugin ligado; TDD para todo código contra teste proporcional ao risco do
+    `CLAUDE.md`; planos commitados em `docs/superpowers/`, que entram no PR do time.
   - [ ] Testar o `fluxo@` ao vivo com o primeiro pacote, incluindo o formato real de `tool_input.skill`.
 
 ## Pendências

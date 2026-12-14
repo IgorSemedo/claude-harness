@@ -292,7 +292,7 @@ sessões do Claude não são necessários.
   `referencias/desenho.md`), `sdd` (`referencias/spec-e-plano.md`) e `notas/nexus.md` com o tamanho dos PRs do time
 - [x] Teste proporcional ao risco (Decisões de 14/12): `padroes-de-codigo/referencias/testes.md`, `sdd` (`SKILL.md`,
   `enquadramento.md`, `spec-e-plano.md`), `agents/escritor-testes.md`, `CLAUDE.md` e razão do time em `notas/nexus.md`
-- [~] Desacoplar o fluxo de trabalho (Decisões de 14/12), plano aprovado para rodar sem paradas:
+- [~] Desacoplar o fluxo de trabalho (Decisões de 14/12), plano aprovado para rodar sem paradas (T5 em espera):
   - [x] T1 - fluxo pessoal fora do `CLAUDE.md`, em `fluxos/pessoal.md`, importado por `@fluxos/ativo.md` (`942bb0f`);
     o app carregou o arquivo pelo link, então o import segue link simbólico
   - [x] T2 - hooks de estado de tarefa só com o fluxo pessoal; `harness@` sempre; PreCompact sem a regra antiga de
@@ -300,7 +300,8 @@ sessões do Claude não são necessários.
   - [x] T3 - `padroes-de-codigo` sem referência à `sdd` (`2fb5a0a`)
   - [x] T4 - `fluxos/org.md` e `fluxos/trocar.sh` (`59cdbf6`), 11 casos ok. O script troca o link e o `Skill(sdd)` no
     `deny`; o plugin da organização é instalado e ligado pelo app, que guarda esses plugins fora do `settings.json`
-  - [~] T5 - troca real para org e volta: link, `deny` e hook de início conferidos; `settings.json` voltou idêntico.
+  - [~] T5 - em espera desde 14/12/2026: os devs que cuidam do plugin Fluxo SDD pediram para não usar as skills dele
+    ainda, porque estão trabalhando nelas; harness de volta no fluxo pessoal. Troca real para org e volta: link, `deny` e hook de início conferidos; `settings.json` voltou idêntico.
     Falta conferir numa sessão nova com o fluxo org (`/context`): subagente não serve de prova, recebe o
     `CLAUDE.md` do início da sessão que o criou
 - [~] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada

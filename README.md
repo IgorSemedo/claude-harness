@@ -116,7 +116,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok da classificação do T2 da reavaliação sob fluxos modulares (Próximos passos).
+- Esperando decisão: ok do desenho do T3 da reavaliação sob fluxos modulares (Próximos passos).
 
 ## Próximos passos
 
@@ -337,8 +337,8 @@ sessões do Claude não são necessários.
       do nexus passam de 20 min por rodada (`~/vault/tarefas/pendencias.md`). O `escritor-testes` nunca rodou.
       Alavancas já listadas em Pendências (custo do ciclo da `sdd`) entram no desenho de qualquer fluxo
     - Consequência para o T5: decidir o destino da `sdd` comparando com outro fluxo numa tarefa real, não no papel
-  - [~] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
-    invariante, processo de um fluxo ou descarte. Proposta de 14/12/2026, esperando ok. Invariante = vale em qualquer
+  - [x] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
+    invariante, processo de um fluxo ou descarte. Aprovado em 14/12/2026 (`7c77d28`). Invariante = vale em qualquer
     fluxo e nenhum pacote sobrescreve; processo = o fluxo escolhido define e pode trocar:
     - Invariante, fica no `CLAUDE.md`: Postura; Comunicação, Escrita, Fechamento do turno e Revisão de documento;
       Continuidade só nos princípios (estado é a fonte da verdade, código vence o documento, deriva vira pendência,

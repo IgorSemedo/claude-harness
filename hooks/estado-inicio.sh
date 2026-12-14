@@ -6,6 +6,7 @@
 entrada=$(cat)
 . "$HOME/.claude/hooks/fluxo-lib.sh"
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
+sessao_valida "$sessao" || sessao=sem-sessao  # vira caminho de pasta: nunca com / ou ..
 origem=$(jq -r '.source // ""' <<<"$entrada" 2>/dev/null)
 pasta=$(jq -r '.cwd // ""' <<<"$entrada" 2>/dev/null); [ -n "$pasta" ] || pasta=$PWD
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"

@@ -368,8 +368,11 @@ sessões do Claude não são necessários.
     sessão (outro `fluxo@` só avisa); o compact reinjeta o `fluxo.md`; saem `ativo.md`, `trocar.sh`, o
     `Skill(sdd)` no deny e a seção Fluxo de trabalho do `CLAUDE.md`. Comando digitado (`/sdd`) não passa pelo
     bloqueio, por ser escolha explícita. Feito em 14/12/2026: `hooks/fluxo-lib.sh`, `hooks/fluxo-skill.sh`,
-    hooks `estado-*` e `settings.json`; 25 casos ok com HOME falso. Falta conferir ao vivo numa sessão nova
-    (formato real da entrada do hook da `Skill` e o `fluxo@` no app). O manifesto do fluxo org está sem skills até o
+    hooks `estado-*` e `settings.json` (`2d67aac`). Revisor: 7 defeitos e riscos corrigidos (skill em dois
+    fluxos, exemplo antes do fluxo real, gatilho em texto de exemplo ou em relatório de subagente, nome sem
+    normalizar, manifesto inválido falhando aberto, fluxo apagado, `session_id` como caminho); 42 casos ok com HOME
+    falso. Ao vivo nesta sessão: o hook de prompt rodou no app e gravou o fluxo. Falta conferir numa sessão nova o
+    formato real da entrada do hook da `Skill`. O manifesto do fluxo org está sem skills até o
     plugin voltar (T5 da troca para o fluxo org, em espera)
   - [ ] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo
   - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)
@@ -396,6 +399,7 @@ com o motivo, em vez de sair da lista.
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
 | A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |
-| Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org.md` não abre exceção) | `fluxos/org.md`, `CLAUDE.md` | aberta |
+| Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org/fluxo.md` não abre exceção) | `fluxos/org/fluxo.md`, `CLAUDE.md` | aberta |
 | PRIORIDADE: MCP do Azure DevOps (`~/.claude.json`, escopo de usuário) roda `npx -y @azure-devops/mcp` sem versão fixa: cada sessão pode baixar e executar a versão mais nova publicada no npm, sem revisão (cadeia de suprimentos). Em 14/12/2026 a versão em uso era 2.11.1. Fixar com `@azure-devops/mcp@2.11.1` | `~/.claude.json` | descartado em 14/12/2026 por decisão do Igor: fica sem versão fixa. Ressalva registrada: a recomendação era fixar; o risco de cadeia de suprimentos continua. Custo medido: um processo por sessão (cerca de 225 MB), subagentes não abrem outro |
+| Testes dos hooks não versionados: os 42 casos do T3 da reavaliação rodaram no scratchpad. Versionar exige pasta nova no harness (decidir onde) | `hooks/` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

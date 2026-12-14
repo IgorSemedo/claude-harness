@@ -7,15 +7,18 @@
 # A saída entra no contexto. Nunca bloqueia: sempre sai com 0.
 entrada=$(cat)
 . "$HOME/.claude/hooks/fluxo-lib.sh"
+exemplos='id|nome|numero|número|x|n|xxx'  # usados em texto de exemplo, nunca fluxo nem tarefa
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
+sessao_valida "$sessao" || sessao=sem-sessao  # vira caminho de pasta: nunca com / ou ..
 prompt=$(jq -r '.prompt // ""' <<<"$entrada" 2>/dev/null)
+# Relatório de subagente chega como mensagem, mas não é do usuário: os gatilhos citados nele não valem.
+case "${prompt:0:200}" in "Another Claude session sent a message:"*|*"<agent-message from="*) exit 0 ;; esac
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"
 mkdir -p "$marcas" || exit 0
 
 # fluxo@<nome> escolhe o fluxo da sessão; um fluxo por sessão, porque as regras do anterior ficariam no contexto.
 fluxo=$(fluxo_da_sessao "$sessao")
-pedido=$(grep -oiE 'fluxo@[a-z0-9_-]+' <<<"$prompt" | head -1 | cut -d@ -f2 | tr 'A-Z' 'a-z')
-case "$pedido" in nome|x|n|id) pedido="" ;; esac  # exemplos, não fluxos
+pedido=$(grep -oiE 'fluxo@[a-z0-9_-]+' <<<"$prompt" | cut -d@ -f2 | tr 'A-Z' 'a-z' | grep -vxE "$exemplos" | head -1)
 if [ -n "$pedido" ]; then
   if ! fluxo_existe "$pedido"; then
     echo "fluxo@$pedido não existe. Disponíveis: $(fluxos_disponiveis). Avise o usuário."
@@ -27,7 +30,8 @@ if [ -n "$pedido" ]; then
 fi
 
 # tarefa@ e harness@ sem fluxo escolhido: o fluxo pessoal, que é o do vault e o do harness.
-if [ -z "$fluxo" ] && grep -qiE 'harness@|tarefa@' <<<"$prompt" && fluxo_existe pessoal; then
+ids=$(grep -oiE 'tarefa@[A-Za-z0-9._-]*[A-Za-z0-9]' <<<"$prompt" | cut -d@ -f2 | grep -viE -x "$exemplos" | sort -u)
+if [ -z "$fluxo" ] && { grep -qi 'harness@' <<<"$prompt" || [ -n "$ids" ]; } && fluxo_existe pessoal; then
   gravar_fluxo "$sessao" pessoal; fluxo=pessoal; mostrar_fluxo pessoal
 fi
 
@@ -49,11 +53,10 @@ if grep -qi 'harness@' <<<"$prompt"; then
 fi
 
 if [ "$fluxo" != pessoal ]; then
-  grep -qiE 'tarefa@[A-Za-z0-9]' <<<"$prompt" && echo "tarefa@ é do fluxo pessoal e esta sessão segue o fluxo '$fluxo': o estado da tarefa não foi carregado. Avise o usuário."
+  [ -n "$ids" ] && echo "tarefa@ é do fluxo pessoal e esta sessão segue o fluxo '$fluxo': o estado da tarefa não foi carregado. Avise o usuário."
   exit 0
 fi
-for id in $(grep -oiE 'tarefa@[A-Za-z0-9._-]*[A-Za-z0-9]' <<<"$prompt" | cut -d@ -f2 | sort -u); do
-  case "${id,,}" in id|numero|número|x|n|xxx) continue ;; esac  # ids de exemplo, não tarefas
+for id in $ids; do
   pasta=$(ls -d "$HOME"/vault/tarefas/*/tarefa@"$id" 2>/dev/null | head -1)
   if [ -n "$pasta" ] && [ -r "$pasta/estado.md" ]; then
     carregar "$id" "$pasta/estado.md" "tarefa@$id"

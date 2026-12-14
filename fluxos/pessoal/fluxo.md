@@ -1,7 +1,7 @@
 # Fluxo pessoal (skill sdd)
 
-Vale quando `~/.claude/fluxos/ativo.md` aponta para este arquivo. Troca de fluxo:
-`~/.claude/fluxos/trocar.sh <pessoal|org>`.
+Vale na sessão em que foi escolhido (`fluxo@pessoal`, ou `tarefa@<id>` e `harness@` quando nenhum fluxo foi
+escolhido antes). É o fluxo do trabalho no harness.
 
 ## Estado das tarefas
 

@@ -47,8 +47,8 @@ revisão.
 
 A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado é.
 
-- Estado de cada trabalho: harness no `~/.claude/README.md`, com o formato; tarefa onde o fluxo ativo
-  define.
+- Estado de cada trabalho: harness no `~/.claude/README.md`, com o formato; tarefa onde o fluxo da
+  sessão define.
 - Antes de começar: quando eu disser em que trabalho vamos (no pedido ou pelo gatilho), leia o estado
   dele; branch e diretório só confirmam, nunca disparam a leitura. Se não souber qual é, pergunte.
 - Ao retomar, o primeiro turno é só o briefing, sem alterar nada: objetivo, onde parou, estado
@@ -60,7 +60,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   estrutura nova: diga isso explicitamente e pergunte antes de detalhar.
 - Deriva: o que aparecer fora do objetivo não é perseguido. Vira uma linha de pendência, citada na
   resposta, e o trabalho volta ao objetivo. Do harness: Pendências do README do harness, com a
-  origem. Do próprio trabalho e de um projeto: onde o fluxo ativo define. Pendência só vira objetivo
+  origem. Do próprio trabalho e de um projeto: onde o fluxo da sessão define. Pendência só vira objetivo
   quando eu pedir.
 - Antes de compactar: quando o contexto estiver grande ou eu pedir um compact, primeiro grave no estado
   tudo que só existe na conversa (decisões, plano, desenho combinado, achados). Só então sugira sessão
@@ -74,7 +74,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 - Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere meu ok antes de editar.
 - Antes de agir, reafirme o objetivo do passo em uma linha.
-- O resto do ritmo (passos, paradas, plano em arquivo) vem do fluxo ativo, no fim deste arquivo.
+- O resto do ritmo (passos, paradas, plano em arquivo) vem do fluxo escolhido na sessão.
 
 ## Postura técnica
 
@@ -140,7 +140,5 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Fluxo de trabalho
 
-O fluxo ativo (estado das tarefas, ritmo, quem implementa) vem de `~/.claude/fluxos/ativo.md`, um link para
-o arquivo do fluxo ligado. Troca: `~/.claude/fluxos/trocar.sh <pessoal|org>`.
-
-@fluxos/ativo.md
+O processo (estado das tarefas, ritmo, quem implementa) vem do fluxo escolhido na sessão com `fluxo@<nome>`,
+um por pasta em `~/.claude/fluxos/`. Sem fluxo escolhido, pergunte qual seguir antes de usar skill de fluxo.

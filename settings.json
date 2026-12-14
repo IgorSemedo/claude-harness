@@ -54,6 +54,15 @@
             "command": "~/.claude/hooks/guard-bash.sh"
           }
         ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/fluxo-skill.sh"
+          }
+        ]
       }
     ],
     "PostToolUse": [

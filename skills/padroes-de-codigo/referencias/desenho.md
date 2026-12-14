@@ -46,4 +46,4 @@ Parar no primeiro degrau que resolve:
 - Antes de escrever código novo, procurar no repositório helper, componente ou padrão que já resolva o
   problema. Reaproveitar o que segue as práticas acima; o que fere não se copia.
 - Em correção de bug, corrigir a causa uma vez, no código compartilhado. Antes de editar, levantar quem mais
-  chama esse código, se o fluxo ativo ainda não levantou.
+  chama esse código, se o fluxo da sessão ainda não levantou.

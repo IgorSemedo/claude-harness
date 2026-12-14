@@ -116,7 +116,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok do desenho do T3 da reavaliação sob fluxos modulares (Próximos passos).
+- Esperando decisão: teste ao vivo do T3 e ok para o T4 da reavaliação sob fluxos modulares (Próximos passos).
 
 ## Próximos passos
 
@@ -360,7 +360,17 @@ sessões do Claude não são necessários.
       banco, teste em tela, tamanho dos PRs do time
     - Descarte, substituído no T3: link `fluxos/ativo.md`, `fluxos/trocar.sh`, seção Fluxo de trabalho do
       `CLAUDE.md` e a linha 91 (ritmo vem do fluxo ativo); `fluxos/org.md` vira o manifesto do fluxo da organização
-  - [ ] T3 - mecanismo: `fluxo@<nome>` por sessão, manifesto por fluxo e hook `PreToolUse` na `Skill`
+  - [x] T3 - mecanismo: `fluxo@<nome>` por sessão, manifesto por fluxo e hook `PreToolUse` na `Skill`. Desenho
+    aprovado em 14/12/2026: pasta por fluxo (`fluxos/<nome>/fluxo.md` e `manifesto.json` com as skills do fluxo,
+    prefixo de plugin aceito); `fluxo@<nome>` grava a escolha por sessão em `~/.local/state/claude-fluxos/` e injeta
+    o `fluxo.md`; `tarefa@` e `harness@` escolhem o pessoal quando nenhum foi escolhido; sessão sem fluxo nega as
+    skills de qualquer fluxo e pede a escolha; skill que nenhum manifesto reivindica sempre passa; um fluxo por
+    sessão (outro `fluxo@` só avisa); o compact reinjeta o `fluxo.md`; saem `ativo.md`, `trocar.sh`, o
+    `Skill(sdd)` no deny e a seção Fluxo de trabalho do `CLAUDE.md`. Comando digitado (`/sdd`) não passa pelo
+    bloqueio, por ser escolha explícita. Feito em 14/12/2026: `hooks/fluxo-lib.sh`, `hooks/fluxo-skill.sh`,
+    hooks `estado-*` e `settings.json`; 25 casos ok com HOME falso. Falta conferir ao vivo numa sessão nova
+    (formato real da entrada do hook da `Skill` e o `fluxo@` no app). O manifesto do fluxo org está sem skills até o
+    plugin voltar (T5 da troca para o fluxo org, em espera)
   - [ ] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo
   - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)
   - [ ] T6 - Superpowers como fluxo, testado numa tarefa real

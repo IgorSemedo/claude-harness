@@ -1,7 +1,7 @@
 # Testes
 
 Onde o repositório tem estrutura de teste, todo comportamento novo ou corrigido nasce de um teste que falha
-pelo motivo esperado, não por erro de sintaxe ou de montagem. Quem escreve o teste é quem o fluxo ativo
+pelo motivo esperado, não por erro de sintaxe ou de montagem. Quem escreve o teste é quem o fluxo da sessão
 definir; a regra vale para qualquer um.
 
 ## Quanto testar

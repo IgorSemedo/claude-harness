@@ -4,8 +4,9 @@
 # resumo precisa preservar. Também apaga as marcas carregado-*, porque o estado injetado antes
 # some com o compact e precisa poder entrar de novo. Nunca bloqueia: sempre sai com 0.
 entrada=$(cat)
-fluxo=$(basename "$(readlink "$HOME/.claude/fluxos/ativo.md" 2>/dev/null)" .md); [ -n "$fluxo" ] || fluxo=pessoal
+. "$HOME/.claude/hooks/fluxo-lib.sh"
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
+fluxo=$(fluxo_da_sessao "$sessao")
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"
 ativo=""
 [ -r "$marcas/ativo" ] && ativo=$(head -1 "$marcas/ativo")
@@ -28,6 +29,9 @@ cat <<'TXT'
 - Regras de trabalho do usuário: commit sem pedir, só com os arquivos do passo; push é dele; uma
   pergunta por vez; sem travessão.
 TXT
-[ "$fluxo" = pessoal ] && echo "- Fluxo pessoal: um passo por turno, com parada ao fim de cada passo."
-[ "$fluxo" = pessoal ] || echo "- Fluxo ativo: $fluxo (regras em ~/.claude/fluxos/$fluxo.md)."
+if [ -n "$fluxo" ]; then
+  echo "- Fluxo desta sessão: $fluxo (regras em ~/.claude/fluxos/$fluxo/fluxo.md, reinjetadas depois do compact)."
+else
+  echo "- Nenhum fluxo de trabalho escolhido nesta sessão."
+fi
 exit 0

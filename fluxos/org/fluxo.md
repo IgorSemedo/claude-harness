@@ -1,7 +1,7 @@
 # Fluxo da organização (plugin Fluxo SDD, dispatcher)
 
-Vale quando `~/.claude/fluxos/ativo.md` aponta para este arquivo. Troca de fluxo:
-`~/.claude/fluxos/trocar.sh <pessoal|org>`. A skill `sdd` pessoal fica desligada (`Skill(sdd)` no deny).
+Vale na sessão em que foi escolhido (`fluxo@org`). As skills de outros fluxos, como a `sdd`, ficam negadas
+nesta sessão pelo hook `fluxo-skill.sh`.
 
 - O fluxo é o do plugin Fluxo SDD (dispatcher): ele classifica o pedido e delega aos papéis do plugin
   (PM, Architect, Tech Lead, Dev, QA, Adversarial Review, Workflow, Technical Writer). Estado das tarefas,

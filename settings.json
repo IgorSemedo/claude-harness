@@ -20,9 +20,7 @@
       "Bash(go test:*)",
       "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git -C ~/vault add tarefas/:*)",
-      "Bash(git -C ~/vault commit:*)"
+      "Bash(git commit:*)"
     ],
     "ask": [
       "Bash(git push:*)",

@@ -17,8 +17,8 @@ echo "Instruções para este resumo (hook PreCompact do harness):"
 if [ -n "$ativo" ]; then
   echo "- Fonte da verdade do trabalho: $ativo. Diga no resumo que ele deve ser relido antes de agir."
 else
-  echo "- Fonte da verdade: o arquivo de estado do trabalho (estado.md da tarefa em ~/vault/tarefas/ ou"
-  echo "  ~/.claude/README.md no harness). Se nenhum foi identificado nesta sessão, diga isso no resumo."
+  echo "- Fonte da verdade: o arquivo de estado do trabalho (~/.claude/README.md no harness; numa tarefa, onde"
+  echo "  o fluxo da sessão define). Se nenhum foi identificado nesta sessão, diga isso no resumo."
 fi
 cat <<'TXT'
 - Não copie o conteúdo do arquivo de estado: ele está em disco. Aponte o caminho.

@@ -34,6 +34,13 @@ histórico, credenciais) e `notas/`, que guarda detalhes de projetos da empresa.
 
 Uma falha do agente, a menor mudança no lugar certo, um commit sem pedir. O push é meu.
 
+- O plano fica nos Próximos passos, cada passo com status: `[ ]` pendente, `[~]` em andamento, `[x]` feito, com o
+  commit.
+- Um passo por turno quando altera configuração; investigação só de leitura pode ir num turno só. "Seguir" na
+  parada aprova o passo seguinte.
+- Commit sem pedir ao fim de cada passo, só com os arquivos dele; antes de uma mudança grande, uma tag para o
+  rollback.
+
 ## Instalar em outra máquina
 
 Não substitua a pasta `~/.claude` de lá, porque ela tem o estado daquela instalação.
@@ -73,6 +80,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 14/12/2026 | Commit sem pedir, teste primeiro, `revisor` por passo e plano com ok acima de 3 arquivos passam a ser regras do fluxo pessoal, não do `CLAUDE.md`. Revê, no alcance, a decisão de 14/12 de commit sem pedir em qualquer repositório: vale onde o fluxo da sessão disser. Escolher o fluxo com `fluxo@` aprova o despacho dos subagentes que ele prevê, inclusive de plugin de terceiros | aplicação do princípio da modularidade (inventário do T2): pacote de fluxo pronto traz a própria cadência, e regra de processo no `CLAUDE.md` passaria por cima dela |
 | 14/12/2026 | Na `sdd`, teste e revisão proporcionais ao risco: teste só em item com regra de ramo, cálculo, dinheiro, permissão, segurança ou banco, escrito na sessão principal; `revisor` no passo de risco e na branch inteira antes do PR; suíte completa só no fim. Sai o subagente `escritor-testes` | custo medido de uma revisão (cerca de 732 mil tokens) multiplicado por todo passo, suítes do nexus acima de 20 min, e percepção do Igor de processo lento e caro; a independência do teste fica coberta pela ordem (vermelho antes do código) e pelo `revisor` nos passos de risco |
 | 14/12/2026 | Purga do fluxo de trabalho: sai a `sdd` e tudo que serve só a ela (fluxo pessoal, `tarefa@`, lista de tarefas no início, permissões do vault de tarefas); fica só o harness de ambiente, e um fluxo novo começa do zero. Substitui a decisão de 13/12 de refazer a `sdd` e encerra o T5 e o T6 da reavaliação. Os dados em `~/vault/tarefas/` ficam como histórico | a `sdd` nunca rodou numa tarefa real e o fluxo antigo gerou PRs fora do padrão do time; o Igor prefere desenhar o fluxo novo sem herdar as regras dele |
+| 14/12/2026 | Harness como instalação nova que conhece a máquina: saem também o agente `revisor` e as skills `comentario-card` e `mapear-projeto`; a `padroes-de-codigo` fica desativada (`SKILL.md` renomeado para `SKILL.md.desativada`) até o Igor refazê-la. Na base ficam o `CLAUDE.md`, as regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@` e o mecanismo `fluxo@`. Recuperação pela tag `antes-da-purga` | o Igor quer começar o fluxo de trabalho do zero, testando pacotes da comunidade e fluxos próprios com rollback, sem peças antigas disputando com eles. Ressalva registrada: a recomendação era manter `revisor` e `comentario-card` com ajustes, e as regras de tamanho e molde continuam no `CLAUDE.md` |
 
 ## Continuidade entre sessões
 
@@ -101,33 +109,26 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 |---|---|---|
 | Primeira menção da tarefa (existe) | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
 | Antes do compact (existe) | `PreCompact` | imprime o foco do resumo: fonte da verdade (estado do item ativo), o que preservar e as regras de trabalho; apaga as marcas `carregado-*` |
-| Início da sessão e depois do compact | `SessionStart` | início: lista até 8 tarefas abertas, uma linha curta cada, sem carregar estado (a branch do diretório só rotula a linha); depois do compact: recarrega o estado do item ativo |
+| Início da sessão e depois do compact | `SessionStart` | início: lembra `fluxo@` e `harness@`, sem carregar estado; depois do compact: reinjeta o fluxo da sessão e o README do harness, se foi o item ativo |
 | Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
 
 ## Onde parou
 
-Atualizado em 13/12/2026, no fim do dia. Para retomar em qualquer sessão ou conta: diga `harness@` (carrega este
-README) e peça o briefing. Tudo que vale está neste arquivo, no `CLAUDE.md` e no vault; memória e histórico de
-sessões do Claude não são necessários.
+Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
-- Feito hoje: `CLAUDE.md` novo, hooks (`PreCompact`, `SessionStart` só com a lista, `commit-ok`, `travessao`,
-  segredos no `guard-bash`), skills `sdd` e `padroes-de-codigo`, subagente `escritor-testes`, dossiês no vault
-  (`~/vault/tarefas/`, 3 tarefas; só a 165702 aberta de fato, na T17).
-- Git: harness com 20 commits sem push (o push é meu); vault sem remoto (Pendências).
-- 14/12/2026: skill `comentario-card` migrada para `skills/comentario-card/`, com o modelo de entrega revisto a partir
-  das entregas dos cards 167307, 167250 e 165702. O retorno da 165702 foi publicado antes da migração (comentário
-  20137939), já no modelo novo.
-- Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
-  (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: se o mecanismo `fluxo@` fica, e ok do plano da purga do fluxo de trabalho (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
+- O harness virou uma instalação nova que conhece a máquina: `CLAUDE.md` só com regras gerais e de segurança,
+  regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@` e o mecanismo `fluxo@` (um fluxo por
+  sessão, skill de outro fluxo negada). A `sdd`, o fluxo pessoal, o `tarefa@`, o `revisor`, a `comentario-card` e a
+  `mapear-projeto` saíram; a `padroes-de-codigo` está desativada. Tudo recuperável pela tag `antes-da-purga`.
+- Fluxo disponível: só `org`, com manifesto vazio, esperando o plugin da organização.
+- Próximo passo: desenhar o primeiro fluxo novo (pacote da comunidade ou próprio) e testar o `fluxo@` ao vivo.
+- Esperando decisão: qual fluxo testar primeiro.
 
 ## Próximos passos
 
 - [x] `CLAUDE.md` global
 - [x] `settings.json`: permissões e hooks (guard-bash, format, notificação)
-- [ ] skill `mapear-projeto`: ajustar para rodar comandos na VM via ssh e focar nos satélites
-  (nexus e monitoria já têm CLAUDE.md do time). Até o ajuste, `skills/mapear-projeto/` e a remoção de
-  `skills/.gitkeep` ficam fora do git de propósito.
+- [x] skill `mapear-projeto`: descartada na purga de 14/12/2026 (guardada no git em `121fd9f`, tag `antes-da-purga`)
 - [x] subagente `revisor` (ver Continuidade entre sessões, migração dos subagentes)
 - [x] Camada de ambiente: `ambientes/selbetti-desenvolvimento.md`, carregado pelo link `~/projetos/CLAUDE.md`
   quando o Claude lê arquivos sob `~/projetos` (vale também em sessão aberta no `~`). O hook `SessionStart`
@@ -310,7 +311,7 @@ sessões do Claude não são necessários.
     ainda, porque estão trabalhando nelas; harness de volta no fluxo pessoal. Troca real para org e volta: link, `deny` e hook de início conferidos; `settings.json` voltou idêntico.
     Falta conferir numa sessão nova com o fluxo org (`/context`): subagente não serve de prova, recebe o
     `CLAUDE.md` do início da sessão que o criou
-- [~] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
+- [x] Migrar a skill `comentario-card` do `~/.claude-config` (descartada na purga de 14/12/2026; tag `antes-da-purga`) (retorno de entrega no card do Azure DevOps), revisada
   ponto a ponto. Migrada em 14/12/2026: modelo de entrega com "Configuração na implantação", quadro "Card | Entregue |
   Por quê", um item de "Deploy" e "Horário do deploy"; dossiê no vault; sem `context: fork`. Revisão adiada (Pendências)
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
@@ -318,15 +319,15 @@ sessões do Claude não são necessários.
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
   hooks, skills), sem duplicar as skills que já estão nos repositórios do time
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness
-- [ ] Purga do fluxo de trabalho (Decisões de 14/12, purga). Plano proposto em 14/12/2026, esperando ok:
-  - [ ] P1 - marco no git do harness antes de apagar (tag), para recuperar a `sdd` se preciso
-  - [ ] P2 - sai `skills/sdd`, `fluxos/pessoal` e as regras `allow` do vault de tarefas no `settings.json`
-  - [ ] P3 - hooks de estado só com `harness@` e `fluxo@`: sai o `tarefa@` e a lista de tarefas no início
-  - [ ] P4 - ritmo do trabalho no harness (plano nos Próximos passos, status, um passo por turno) vai para a
+- [x] Purga do fluxo de trabalho (Decisões de 14/12, purga e instalação nova). Feita em 14/12/2026:
+  - [x] P1 - tag `antes-da-purga`, depois de guardar a `mapear-projeto` no git (`121fd9f`)
+  - [x] P2 - sai `skills/sdd`, `fluxos/pessoal` e as regras `allow` do vault de tarefas no `settings.json`
+  - [x] P3 - hooks de estado só com `harness@` e `fluxo@`: sai o `tarefa@` e a lista de tarefas no início
+  - [x] P4 - ritmo do trabalho no harness (plano nos Próximos passos, status, um passo por turno) vai para a
     seção Fluxo de mudança deste README, porque hoje vem do fluxo pessoal
-  - [ ] P5 - `comentario-card` e `padroes-de-codigo` sem depender do dossiê no vault
-  - [ ] P6 - README: T5 e T6 da reavaliação encerrados como substituídos
-- [ ] Reavaliação do harness sob fluxos modulares (Decisões de 14/12, princípio da modularidade). Escopo: todas as
+  - [x] P5 - substituído: `comentario-card` saiu e a `padroes-de-codigo` ficou desativada
+  - [x] P6 - README: T5 e T6 da reavaliação encerrados como substituídos
+- [x] Reavaliação do harness sob fluxos modulares (encerrada em 14/12/2026 pela purga) (Decisões de 14/12, princípio da modularidade). Escopo: todas as
   configurações, inclusive a `sdd`, que o Igor avalia ter problemas sérios (ainda sem registro com evidência).
   Plano aprovado em 14/12/2026; cada passo para no fim:
   - [x] T1 - diagnóstico da `sdd` com evidência (14/12/2026). Veredito: os problemas sérios são medidos nos resultados
@@ -389,16 +390,16 @@ sessões do Claude não são necessários.
     `CLAUDE.md` o Ritmo, o teste primeiro, a cadência do commit, o `revisor` por passo e a sugestão de modelo, e
     entraram em `fluxos/pessoal/fluxo.md`; a seção Fluxo de trabalho diz que, em processo, o fluxo manda.
     `CLAUDE.md` de 146 para 137 linhas
-  - [~] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar). Recorte aprovado em 14/12/2026:
+  - [x] T5 - substituído pela purga de 14/12/2026. Destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar). Recorte aprovado em 14/12/2026:
     - [x] Agora: ciclo do passo por risco (teste só em item com regra de ramo, cálculo, dinheiro, permissão,
       segurança ou banco; `testador` com o teste do passo e a suíte completa só no fim; `revisor` no passo de
       banco, dinheiro, segurança ou permissão e uma vez na branch inteira antes do PR); teste escrito na sessão
       principal e `escritor-testes` aposentado (no TDD a garantia vem da ordem, e o revisor confere teste mudado
       depois do vermelho nos passos de risco); fora da `sdd` o que repetia o `CLAUDE.md` (retomada, nome curto);
       proibição da suíte `testes/phpunit.xml` da nexus levada ao ambiente, porque a sessão passa a rodar teste
-    - [ ] Depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
+    - [x] Substituído pela purga. Era: depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
       A decisão de 13/12 pede evidência de uso real para cortar parada, e a `sdd` nunca rodou
-  - [ ] T6 - Superpowers como fluxo, testado numa tarefa real
+  - [x] T6 - substituído pela purga de 14/12/2026: o primeiro fluxo novo é escolhido do zero. Era: Superpowers como fluxo, testado numa tarefa real
 
 ## Pendências
 
@@ -407,7 +408,7 @@ com o motivo, em vez de sair da lista.
 
 | Pendência | Onde | Situação |
 |---|---|---|
-| Revisar a skill `comentario-card` ponto a ponto e melhorar o modelo de entrega a partir da análise das entregas dos cards 167307, 167250 e 165702 (seis perguntas no fim da análise). Origem: retorno da tarefa 165702, 14/12/2026 | `skills/comentario-card/analise-modelo-entrega.md` | aberta |
+| Revisar a skill `comentario-card` ponto a ponto e melhorar o modelo de entrega a partir da análise das entregas dos cards 167307, 167250 e 165702 (seis perguntas no fim da análise). Origem: retorno da tarefa 165702, 14/12/2026 | `skills/comentario-card/analise-modelo-entrega.md` | descartada em 14/12/2026: a skill saiu na purga |
 | Teste real do hook `SessionStart`: abrir sessão nova em `~/projetos/nexus/nexus` e perguntar quais regras de ambiente vieram. Se falhar, recriar os links: `ln -s ~/.claude-config/ambientes/selbetti/CLAUDE.md ~/projetos/CLAUDE.md` | `hooks/ambiente.sh` | descartado: hook removido em 13/12/2026, substituído pelo link `~/projetos/CLAUDE.md`, que vale também em sessão aberta no `~`. Testado com subagente a partir do `~`: as regras entraram após a leitura de um arquivo em `~/projetos/claude/` |
 | `git-vm` guarda o token do Azure DevOps no host (`~/.config/azure-devops/pat`), contra a regra de não centralizar credenciais no host | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Conferir se o `admNcall bd` (CLAUDE.md do nexus) e a sequência manual do `diffBD.php` (ambiente) são o mesmo fluxo | `ambientes/selbetti-desenvolvimento.md` | aberta |
@@ -420,7 +421,7 @@ com o motivo, em vez de sair da lista.
 | Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | resolvida em 14/12/2026 no T5 da reavaliação: ciclo por risco e `escritor-testes` aposentado |
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
-| A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |
+| A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | descartada em 14/12/2026: a skill saiu na purga |
 | Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org/fluxo.md` não abre exceção) | `fluxos/org/fluxo.md`, `CLAUDE.md` | resolvida em 14/12/2026 no T4 da reavaliação: escolher o fluxo aprova o despacho dos agentes dele |
 | PRIORIDADE: MCP do Azure DevOps (`~/.claude.json`, escopo de usuário) roda `npx -y @azure-devops/mcp` sem versão fixa: cada sessão pode baixar e executar a versão mais nova publicada no npm, sem revisão (cadeia de suprimentos). Em 14/12/2026 a versão em uso era 2.11.1. Fixar com `@azure-devops/mcp@2.11.1` | `~/.claude.json` | descartado em 14/12/2026 por decisão do Igor: fica sem versão fixa. Ressalva registrada: a recomendação era fixar; o risco de cadeia de suprimentos continua. Custo medido: um processo por sessão (cerca de 225 MB), subagentes não abrem outro |
 | Testes dos hooks não versionados: os 42 casos do T3 da reavaliação rodaram no scratchpad. Versionar exige pasta nova no harness (decidir onde) | `hooks/` | aberta |

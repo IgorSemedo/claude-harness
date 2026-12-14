@@ -92,7 +92,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - O código vizinho é o molde da forma: pastas, quantas classes e de que tamanho, arrays ou objetos,
   estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
   Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
-- Quanto testar segue `padroes-de-codigo/referencias/testes.md`, proporcional ao risco.
+- Teste proporcional ao risco, na estrutura de teste que o repositório já tem.
 - Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
   declarada no plano e separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.
@@ -113,9 +113,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Agentes e modelos
 
-- Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha), `testador` (roda
-  testes na VM e devolve a contagem e as falhas) e `revisor` (revisa o diff com contexto limpo). Quando
-  usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
+- Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha) e `testador` (roda
+  testes na VM e devolve a contagem e as falhas). Quando usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
 - O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é
   aprovar o processo dele. Confirme comigo antes o que foge disso: subagente avulso fora dos pré-aprovados
   e sessões paralelas propostas pelo app.

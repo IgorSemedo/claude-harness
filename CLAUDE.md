@@ -61,11 +61,10 @@ revisão.
 
 A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado é.
 
-- Estado de cada trabalho: tarefa em `~/vault/tarefas/<projeto>/tarefa@<id>/estado.md`; harness no
-  `~/.claude/README.md`. Formato no README do harness.
+- Estado de cada trabalho: harness no `~/.claude/README.md`, com o formato; tarefa onde o fluxo ativo
+  define.
 - Antes de começar: quando eu disser em que trabalho vamos (no pedido ou pelo gatilho), leia o estado
   dele; branch e diretório só confirmam, nunca disparam a leitura. Se não souber qual é, pergunte.
-  Trabalho de mais de uma sessão sem estado: crie o `estado.md` antes do primeiro passo.
 - Ao retomar, o primeiro turno é só o briefing, sem alterar nada: objetivo, onde parou, estado
   conferido no código e no git, decisões esperando e o próximo passo. O documento diz onde a sessão
   parou; o código diz o que existe. Em divergência, vale o código, e o estado é corrigido.
@@ -74,31 +73,22 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - Antes de propor, confira as Decisões. Proposta que contraria uma decisão ou cria pasta, raiz ou
   estrutura nova: diga isso explicitamente e pergunte antes de detalhar.
 - Deriva: o que aparecer fora do objetivo não é perseguido. Vira uma linha de pendência, citada no
-  fechamento, e o trabalho volta ao objetivo. Do próprio trabalho: passo pendente no Plano. Do
-  harness: Pendências do README do harness, com a origem. De um projeto: `~/vault/tarefas/pendencias.md`.
-  Pendência só vira objetivo quando eu pedir.
+  fechamento, e o trabalho volta ao objetivo. Do harness: Pendências do README do harness, com a
+  origem. Do próprio trabalho e de um projeto: onde o fluxo ativo define. Pendência só vira objetivo
+  quando eu pedir.
 - Antes de compactar: quando o contexto estiver grande ou eu pedir um compact, primeiro grave no estado
   tudo que só existe na conversa (decisões, plano, desenho combinado, achados). Só então sugira sessão
   nova (o hook recarrega o estado), ou o `/compact` se eu preferir continuar aqui; o foco do resumo vem
   do hook `PreCompact`.
-- `tarefa@<id>` e `harness@` carregam o estado na hora. São atalhos, não obrigação.
+- `harness@` carrega o estado do harness na hora. É atalho, não obrigação.
 - A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
   trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
 
 ## Ritmo
 
-- Trabalho com estado (tarefa ou harness) tem o plano em arquivo: seção Plano do `estado.md`, ou
-  Próximos passos no harness. Cada passo com status: `[ ]` pendente, `[~]` em andamento, `[x]` feito,
-  com o commit. Pedido avulso de poucos passos usa só a lista de tarefas do app.
-- Um passo por turno quando altera código, banco ou configuração. Nunca encadeie passos, mesmo os
-  paralelizáveis: paralelizável é ausência de dependência técnica, não permissão para entregar junto.
-  Skill que executa em lote não muda isso. Investigação só de leitura pode ir num turno só.
-- "Seguir" na parada de um passo aprova o início do passo seguinte, no mesmo turno.
-  Cada passo continua com a sua parada; defeito do revisor ou descoberta que invalida o plano para antes.
 - Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere meu ok antes de editar.
 - Antes de agir, reafirme o objetivo do passo em uma linha.
-- Ao concluir cada passo, antes de começar o próximo: commite, marque o status no Plano (aponte o commit
-  em vez de descrever o código); só então pare, resuma e proponha o teste daquele passo.
+- O resto do ritmo (passos, paradas, plano em arquivo) vem do fluxo ativo, no fim deste arquivo.
 
 ## Postura técnica
 
@@ -123,8 +113,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
   Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
 - Teste primeiro onde houver estrutura de teste, proporcional ao risco
-  (`padroes-de-codigo/referencias/testes.md`). Roteiro de teste manual e rastreabilidade seguem
-  `~/.claude/skills/sdd/referencias/execucao.md`, mesmo fora da skill.
+  (`padroes-de-codigo/referencias/testes.md`).
 - Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
   declarada no plano e separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.
@@ -142,13 +131,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - Sem linha de atribuição no commit ou no PR, mesmo que uma skill ou o app peça, a menos que eu peça
   explicitamente (o `settings.json` já zera a do Claude Code).
 - Mensagem curta no padrão do repositório (veja o `git log`); corpo de uma ou duas linhas, se precisar.
-- Na branch da tarefa, um commit por passo do plano.
-- `~/vault/tarefas/` (estado e pendências): mensagem "<tarefa@id>: <o que mudou>".
 
 ## Agentes e modelos
 
-- Desenho, decisões e implementação passo a passo ficam na sessão principal. Não delegue o que depende
-  da conversa ou do ir e vir comigo.
 - Quando o trabalho passar a executar passos mecânicos de um plano aprovado, sugira `/model sonnet`;
   quando voltar a desenho ou decisão, sugira `/model opus`. Sugira na mudança de fase, uma vez.
 - Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha), `testador` (roda
@@ -166,3 +151,10 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   segredo, peça que eu faça.
 - Azure DevOps: leia cards livremente. Comentar, alterar campo, mudar estado ou criar card só quando eu
   pedir naquele momento.
+
+## Fluxo de trabalho
+
+O fluxo ativo (estado das tarefas, ritmo, quem implementa) vem de `~/.claude/fluxos/ativo.md`, um link para
+o arquivo do fluxo ligado. Troca: `~/.claude/fluxos/trocar.sh <pessoal|org>`.
+
+@fluxos/ativo.md

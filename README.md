@@ -247,7 +247,8 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       conferir status misturado em `plano.md` e `spec.md`; revisão ponto a ponto antes de gravar. Feito: vault `16203f9`
       (92 linhas no lugar de 3.325; `plano.md` sem status). Exceção aprovada: as decisões desta tarefa ficam na `spec.md`,
       e o `estado.md` aponta para elas, para o estado injetado pelos hooks não carregar 375 linhas
-    - [ ] T3 - `estado.md` mínimo da 167250 (GMUD e resposta da Julia) e da 167307
+    - [x] T3 - `estado.md` mínimo da 167250 (GMUD e resposta da Julia) e da 167307. Feito: vault `598dd51`, com três
+      pendências que só estavam nos dossiês (`CSRF_ENFORCE`, callback SAC, aviso do pop-up à PM)
     - [ ] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
       depois que a 165702 terminar
     - [ ] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)

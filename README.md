@@ -461,6 +461,10 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     - lacuna: sem arquivo de estado durante a entrevista, os fatos ficam só na conversa até o `/to-spec` e um
       `/clear` ou compact antes disso os perde;
     - custo da entrevista inicial: 2 `Explore`, cerca de 88 mil tokens e 1m30 cada.
+  - Modelo e agentes: o plugin não define modelo nem tipo de subagente (nenhuma skill tem `model:`). A `grilling`
+    manda despachar subagente para fatos (usou o `Explore`, `sonnet`); a `code-review` despacha 2 sem nomear o tipo
+    (provavelmente `general-purpose`, que herda o Opus). Proposta de fixar no `fluxo.md` (`Explore` para fatos,
+    revisores com `sonnet`) adiada: o Igor testa o fluxo como está, até o `/to-spec` (14/12/2026).
   - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
     o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 

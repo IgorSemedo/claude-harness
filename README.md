@@ -284,8 +284,10 @@ sessões do Claude não são necessários.
     (Decisões de 13/12). Encerrada = Próximo passo "Nenhum" (linha no `modelos/estado.md` da `sdd`). 9 casos ok com HOME
     falso (no `~`, branch rotulada, resume, clear, compact, 10 abertas viram 8, sem tarefas, "nenhum", entrada inválida)
   - Adiado: hook `Stop`, só se o registro falhar no uso real
-- [~] Forma do código pelo vizinho (Decisões de 14/12): texto novo de `CLAUDE.md` (Código), `padroes-de-codigo`
-  (`SKILL.md`, `referencias/desenho.md`) e `sdd` (`referencias/spec-e-plano.md`) em revisão; depois, decidir quanto teste
+- [x] Forma do código pelo vizinho (Decisões de 14/12): `CLAUDE.md` (Código), `padroes-de-codigo` (`SKILL.md`,
+  `referencias/desenho.md`), `sdd` (`referencias/spec-e-plano.md`) e `notas/nexus.md` com o tamanho dos PRs do time
+- [ ] Decidir quanto teste escrever: hoje mais da metade das linhas dos PRs grandes, contra teste novo em 14 de 212
+  commits de PR do time no nexus
 - [ ] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
   ponto a ponto; antes de publicar o retorno da T17 da 165702
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
@@ -313,4 +315,5 @@ com o motivo, em vez de sair da lista.
 | Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | aberta |
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
+| A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

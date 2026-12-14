@@ -27,11 +27,17 @@ No `plano.md`, um bloco por passo:
 ## T3 - filtro por fila no total do relatório
 Atende: Filtro por fila restringe o total
 Muda: `classeRelatorioConsumoTokensIA.php` (montagem do WHERE), tela do filtro
+Novos: nenhum
 Teste: falha antes porque o total ignora a fila selecionada
 Desenho: (Mermaid, quando couber)
 ```
 
 - Passo pequeno: um commit, um item do Pronto quando (ou parte dele) e uma verificação que dá para rodar.
+- `Novos:` lista cada arquivo novo com o motivo, ou "nenhum".
+- Tamanho: o plano soma arquivos novos, arquivos alterados e linhas estimadas e compara com os PRs do time no
+  mesmo repositório (mediana e p90, medidos no `git log` e guardados em `~/.claude/notas/<repo>.md`). Acima do
+  p90, o plano diz por quê e propõe dividir em entregas menores. Arquivo novo e saída do molde vêm listados
+  para o ok.
 - No legado, os primeiros passos são os testes de caracterização da área tocada, um por item "a preservar".
 - Refatoração, quando houver, é um passo próprio, declarado, antes do passo que muda comportamento e sem
   mudar comportamento.

@@ -7,13 +7,14 @@ description: Padrões para escrever e revisar código em qualquer projeto e stac
 
 ## Referência
 
-- A referência de como escrever código é a boa prática de mercado: SOLID, orientação a objetos, código
-  limpo, testes primeiro e segurança. Vale para qualquer projeto e stack.
-- O código existente é a fonte da verdade do comportamento (o que o sistema faz hoje), não modelo de
-  desenho. Código que fere uma prática não justifica repeti-la.
-- Convenção do projeto (nomes, pastas, idioma do framework, formato de resposta) é seguida enquanto não
-  ferir uma prática. Quando fere, o código novo segue a prática e o conflito é dito na explicação.
-- KISS e YAGNI também são prática de mercado: abstração sem necessidade presente é defeito.
+- O código vizinho (o mesmo módulo, os arquivos irmãos da pasta) é o molde da forma: onde o código mora,
+  quantas classes e de que tamanho, arrays ou objetos, nomes, idioma do framework e formato de resposta.
+- A boa prática de mercado (SOLID, código limpo, testes, segurança) vale dentro desse molde: nome que revela
+  intenção, cláusula de guarda, regra sem duplicação, erro explícito. Ela não justifica pasta, camada ou
+  tipo que o vizinho não teria.
+- Sair do molde só com o ok do usuário, pedido no plano com o motivo e o custo (arquivos e linhas a mais).
+  Segurança é a exceção: falha de segurança nunca se copia do vizinho.
+- KISS e YAGNI: abstração sem necessidade presente é defeito.
 
 ## Quando ler cada referência
 

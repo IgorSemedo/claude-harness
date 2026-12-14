@@ -119,13 +119,13 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Código
 
-- Estilo e convenções (nomes, formatação, organização) seguem o código vizinho. Desenho segue a boa
-  prática de mercado (SOLID, código limpo, segurança): o código existente diz o que o sistema faz, não
-  como desenhar.
+- O código vizinho é o molde da forma: pastas, quantas classes e de que tamanho, arrays ou objetos,
+  estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
+  Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
 - Teste primeiro onde houver estrutura de teste. Roteiro de teste manual e rastreabilidade seguem
   `~/.claude/skills/sdd/referencias/execucao.md`, mesmo fora da skill.
-- Mudanças pequenas e revisáveis. Refatoração só no que a tarefa já altera, declarada no plano e
-  separada da mudança de comportamento.
+- Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
+  declarada no plano e separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.
 - Comentário só para motivo, restrição externa ou workaround, nunca citando o estado ou o dossiê.
 - Segurança: entrada validada na borda, consulta parametrizada, segredo fora do código, do log e da

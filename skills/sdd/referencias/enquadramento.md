@@ -23,8 +23,8 @@ Ok do usuário: "entendi certo?".
 
 ## 1b. Pronto quando
 
-O Pronto quando é o eixo da tarefa: o plano cita o item que cada passo atende, o `escritor-testes` escreve o
-teste a partir dele, o `revisor` compara o diff com ele e a entrega só fecha quando cada item foi verificado.
+O Pronto quando é o eixo da tarefa: o plano cita o item que cada passo atende, o teste é escrito a partir
+dele, o `revisor` compara o diff com ele e a entrega só fecha quando cada item foi verificado.
 Item fraco aqui enfraquece tudo depois.
 
 Cada item, na seção Escopo da `spec.md`:

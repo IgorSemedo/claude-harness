@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Conduz tarefas de desenvolvimento com escopo, Pronto quando, spec e plano aprovados antes do código, e execução passo a passo com teste e revisão por subagentes. Os arquivos da tarefa ficam em ~/vault/tarefas/<projeto>/tarefa@<id>/. Use quando a tarefa tiver regra de negócio, mexer em código pouco conhecido, cruzar repositórios ou alterar banco, inclusive correção de bug que não cabe numa frase, mesmo que o usuário não fale em spec. Use também para retomar uma tarefa que já tenha estado.md. Não usar quando a mudança cabe numa frase e o lugar dela é conhecido."
+description: "Conduz tarefas de desenvolvimento com escopo, Pronto quando, spec e plano aprovados antes do código, e execução passo a passo com teste e revisão proporcionais ao risco. Os arquivos da tarefa ficam em ~/vault/tarefas/<projeto>/tarefa@<id>/. Use quando a tarefa tiver regra de negócio, mexer em código pouco conhecido, cruzar repositórios ou alterar banco, inclusive correção de bug que não cabe numa frase, mesmo que o usuário não fale em spec. Use também para retomar uma tarefa que já tenha estado.md. Não usar quando a mudança cabe numa frase e o lugar dela é conhecido."
 argument-hint: "[tarefa@<id>]"
 allowed-tools: Read, Grep, Glob, Edit(~/vault/tarefas/**), Write(~/vault/tarefas/**), Bash(git -C ~/vault add tarefas/:*), Bash(git -C ~/vault commit:*)
 ---
@@ -77,11 +77,10 @@ conferir o trecho citado.
 | Quem | Quando | Recebe |
 |---|---|---|
 | `Explore` | 2a, uma chamada por pergunta da 1c | a pergunta, o limite e o que está fora |
-| `escritor-testes` | em cada passo, antes da implementação | só o item literal do Pronto quando, o lugar do teste e a convenção do repositório; nunca o plano |
-| `testador` | na verificação de cada passo | o repositório e o comando do CLAUDE.md dele |
-| `revisor` | ao fim de cada passo de código | o diff, o objetivo copiado da `spec.md` (nunca paráfrase) e o item do Pronto quando; `model: opus` em banco, dinheiro ou segurança |
+| `testador` | na verificação de cada passo, com o teste do passo; a suíte completa só no fim da tarefa | o repositório e o comando do CLAUDE.md dele |
+| `revisor` | no passo de banco, dinheiro, segurança ou permissão, e uma vez na branch inteira antes do PR | o diff, o objetivo copiado da `spec.md` (nunca paráfrase) e o item do Pronto quando; `model: opus` em banco, dinheiro ou segurança |
 
-Enquadramento, spec, plano e decisões ficam na sessão principal.
+Enquadramento, spec, plano, decisões e a escrita dos testes ficam na sessão principal.
 
 ## Como apresentar uma parada
 
@@ -108,8 +107,6 @@ Nesta ordem:
 
 - Contexto grande: gravar tudo no `estado.md` e preferir sessão nova ao compact. Na virada da parada 3 para a
   execução, recomendar sessão nova mesmo com contexto pequeno, porque o modelo muda para Sonnet.
-- Retomada: primeiro turno só com o briefing do `CLAUDE.md`. Conferir no código a branch, os commits e o
-  working tree; quando o código diverge do `estado.md`, vale o código e o estado é corrigido.
 - Atualizar a branch com a base só depois do briefing e com o ok do usuário.
 
 ## Escrita
@@ -117,5 +114,4 @@ Nesta ordem:
 - Conclusão primeiro: cada arquivo e cada seção abrem com a resposta, e o detalhe vem depois.
 - Regra vem com um caso concreto, com dado real: situação, ação e resultado.
 - Termo técnico é explicado na primeira vez em que aparece.
-- Item, decisão e passo têm nome curto, citado pelo nome; nunca código ou número sozinho.
 - Só existe seção com conteúdo. Seção "a definir" ensina a ignorar o documento.

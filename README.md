@@ -71,6 +71,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 14/12/2026 | Princípio da modularidade dos fluxos: o `CLAUDE.md` guarda só regras gerais e de segurança (comunicação, postura, proibições, push e autoria dos commits meus); todo o processo (ritmo, plano, testes, granularidade de commit, agentes, estado) é do fluxo escolhido, que pode ser a `sdd`, um pacote pronto (Superpowers, Spec Kit) ou o Fluxo SDD da organização. Em processo, o fluxo manda; o `CLAUDE.md` só veta o que fere um invariante. Revê a decisão de 14/12 que deixou código e git no `CLAUDE.md` e amplia a de 13/12 sobre refazer a `sdd`: ela continua, como um dos fluxos. Desenho do mecanismo ainda em discussão | regras de processo no `CLAUDE.md` passam por cima do fluxo do pacote, e skills de fluxos diferentes ligadas juntas disputam o mesmo momento; quero adotar processos prontos sem desmontar o harness |
 | 14/12/2026 | Sai a seção Fechamento do turno do `CLAUDE.md` (seis seções fixas), sem formato substituto; o Igor volta ao assunto quando achar um formato que queira. Referências ajustadas no `CLAUDE.md` (pendência e hash citados "na resposta") e no foco do `PreCompact` | a caixa de próximo passo do app já mostra resumo e pergunta, e o formato repetia os dois; não há padrão da comunidade para isso, só princípios gerais |
 | 14/12/2026 | Commit sem pedir, teste primeiro, `revisor` por passo e plano com ok acima de 3 arquivos passam a ser regras do fluxo pessoal, não do `CLAUDE.md`. Revê, no alcance, a decisão de 14/12 de commit sem pedir em qualquer repositório: vale onde o fluxo da sessão disser. Escolher o fluxo com `fluxo@` aprova o despacho dos subagentes que ele prevê, inclusive de plugin de terceiros | aplicação do princípio da modularidade (inventário do T2): pacote de fluxo pronto traz a própria cadência, e regra de processo no `CLAUDE.md` passaria por cima dela |
+| 14/12/2026 | Na `sdd`, teste e revisão proporcionais ao risco: teste só em item com regra de ramo, cálculo, dinheiro, permissão, segurança ou banco, escrito na sessão principal; `revisor` no passo de risco e na branch inteira antes do PR; suíte completa só no fim. Sai o subagente `escritor-testes` | custo medido de uma revisão (cerca de 732 mil tokens) multiplicado por todo passo, suítes do nexus acima de 20 min, e percepção do Igor de processo lento e caro; a independência do teste fica coberta pela ordem (vermelho antes do código) e pelo `revisor` nos passos de risco |
 
 ## Continuidade entre sessões
 
@@ -117,7 +118,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok da proposta do T5 da reavaliação sob fluxos modulares (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
+- Esperando decisão: ok para o T6 da reavaliação sob fluxos modulares (Superpowers como fluxo, numa tarefa real). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
 
 ## Próximos passos
 
@@ -379,13 +380,14 @@ sessões do Claude não são necessários.
     `CLAUDE.md` o Ritmo, o teste primeiro, a cadência do commit, o `revisor` por passo e a sugestão de modelo, e
     entraram em `fluxos/pessoal/fluxo.md`; a seção Fluxo de trabalho diz que, em processo, o fluxo manda.
     `CLAUDE.md` de 146 para 137 linhas
-  - [~] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar). Proposta de 14/12/2026, esperando ok:
-    - Agora, com evidência: ciclo do passo por risco (`escritor-testes` só em item com regra de ramo, cálculo,
-      dinheiro, permissão, segurança ou banco; `testador` com o teste do passo e a suíte completa só no fim;
-      `revisor` no passo de banco, dinheiro, segurança ou permissão e uma vez na branch inteira antes do PR), no
-      `execucao.md`, no `SKILL.md` e no `fluxos/pessoal/fluxo.md`; e tirar da `sdd` o que repete o `CLAUDE.md`
-      (Sessões e retomada, regra de nome curto da Escrita)
-    - Depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
+  - [~] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar). Recorte aprovado em 14/12/2026:
+    - [x] Agora: ciclo do passo por risco (teste só em item com regra de ramo, cálculo, dinheiro, permissão,
+      segurança ou banco; `testador` com o teste do passo e a suíte completa só no fim; `revisor` no passo de
+      banco, dinheiro, segurança ou permissão e uma vez na branch inteira antes do PR); teste escrito na sessão
+      principal e `escritor-testes` aposentado (no TDD a garantia vem da ordem, e o revisor confere teste mudado
+      depois do vermelho nos passos de risco); fora da `sdd` o que repetia o `CLAUDE.md` (retomada, nome curto);
+      proibição da suíte `testes/phpunit.xml` da nexus levada ao ambiente, porque a sessão passa a rodar teste
+    - [ ] Depois da comparação numa tarefa real (T6): paradas por subpasso e destino final (manter ou aposentar).
       A decisão de 13/12 pede evidência de uso real para cortar parada, e a `sdd` nunca rodou
   - [ ] T6 - Superpowers como fluxo, testado numa tarefa real
 
@@ -406,7 +408,7 @@ com o motivo, em vez de sair da lista.
 | Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | resolvido em 13/12/2026: três regras no `guard-bash`, 24 casos testados e bloqueio conferido ao vivo |
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |
 | Barra de status mostrando a porcentagem de contexto usada, para o gatilho de sessão nova (ponto 9 da nova `sdd`) deixar de ser impressão | `settings.json` | aberta |
-| Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | aberta |
+| Custo do ciclo de cada passo da nova `sdd` (`escritor-testes`, `testador`, `revisor` em todo passo): medir nas primeiras tarefas reais. Alavancas se ficar caro: `revisor` só no passo de maior risco e na branch inteira; `testador` com a suíte só no fim; passo trivial sem `escritor-testes` | `skills/sdd/referencias/execucao.md` | resolvida em 14/12/2026 no T5 da reavaliação: ciclo por risco e `escritor-testes` aposentado |
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
 | A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |

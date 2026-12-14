@@ -36,7 +36,8 @@ escolhido antes). É o fluxo do trabalho no harness.
 
 ## Agentes
 
-- `revisor` ao fim de cada passo de código.
+- `revisor` no passo de banco, dinheiro, segurança ou permissão, e uma vez na branch inteira antes do PR.
+- Teste escrito na sessão principal; a suíte completa só no fim da tarefa.
 - Quando o trabalho passar a executar passos mecânicos de um plano aprovado, sugira `/model sonnet`;
   quando voltar a desenho ou decisão, sugira `/model opus`. Sugira na mudança de fase, uma vez.
 - Desenho, decisões e implementação passo a passo ficam na sessão principal. Não delegue o que depende

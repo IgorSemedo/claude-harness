@@ -37,6 +37,8 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 
 ## Nunca
 - Executar `~/projetos/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
+- Na nexus: rodar a suíte principal `testes/phpunit.xml`, que faz ligações reais pela rede telefônica. Rodar só
+  o teste do passo (`--filter`) ou as suítes que o CLAUDE.md do repositório indica.
 - Na monitoria: o banco da VM é backup de produção do Boticário (19/10/2026). Cron e worker estão
   desligados (`/root/desativados-task164429/`); não religar sem meu ok. Nunca rodar a fila `default`
   (cerca de 23 mil jobs do backup). Para um relatório da Central:

@@ -430,6 +430,13 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     passam pela ferramenta Skill, então o bloqueio do `fluxo@` não as alcança, mas também não disparam sozinhas.
     Conflitos: o setup grava no repositório (resolve-se apontando os docs para fora dele ou não rodando o setup
     no repositório do time); rastreador de tarefas nativo só GitHub, GitLab ou markdown local, sem Azure DevOps.
+  - Fluxo do Matt Pocock (lido na `ask-matt`, 14/12/2026): o fluxo principal já vem desenhado (`/grill-with-docs`
+    escopo por entrevista, `/to-spec` spec, `/to-tickets` plano em tickets pequenos com dependências, `/implement`
+    por ticket com `/clear` entre eles, `/code-review` em dois eixos, `/pr`, `/retro`). Dentro do `/implement` o
+    encadeamento é automático (`tdd` onde der, typecheck, teste do arquivo, suíte no fim, commit, `code-review`).
+    Entre as fases não: essas skills são só de comando do usuário, o modelo não consegue chamá-las, de propósito.
+    O nosso `fluxo.md` seria um adaptador fino: ordem, onde gravar spec e tickets fora do repositório do time, card
+    do Azure DevOps como origem, teste proporcional ao risco, e o Claude dizendo o próximo comando ao fim de cada fase.
   - [ ] Escolher o primeiro a testar. Recomendação revista com o Matt Pocock Skills: ele primeiro (mais estrelas,
     plugin sem hooks nem injeção, menos peças, e o fluxo é montado por nós em `fluxos/<nome>/fluxo.md` encadeando
     as skills, o que é o objetivo da modularidade). Superpowers em segundo; conflitos dele: a `using-superpowers`

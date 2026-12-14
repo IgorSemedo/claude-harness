@@ -119,7 +119,7 @@
       "Na monitoria, o banco é backup de produção de um cliente: nunca gravar nele, nunca rodar a fila default nem religar cron e worker. Na nexus, nunca rodar a suíte testes/phpunit.xml (faz ligações telefônicas reais)."
     ]
   },
-  "model": "claude-opus-5-5",
+  "model": "opus",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"

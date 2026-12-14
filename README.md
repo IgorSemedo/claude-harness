@@ -58,6 +58,9 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | `git commit` sai do `permissions.ask`; o hook `hooks/commit-ok.sh` (`PreToolUse`) devolve "ask" para todo commit, menos `git -C ~/vault commit -m "<msg>"` com o stage inteiro em `tarefas/`, liberado por regras `allow` estreitas | a documentação diz que regras deny e ask valem seja qual for o retorno do hook, então o `ask` anulava a exceção do vault; o "ask" do hook leva ao pedido de aprovação também no modo automático. Risco aceito: falha do hook deixa commit fora do vault sem pedido |
 | 13/12/2026 | Tamanho do `CLAUDE.md` global segue a documentação oficial: abaixo de 200 linhas. A meta anterior de ~120 deixa de valer | a documentação diz que arquivo maior gasta contexto e reduz a aderência, e põe o limite em 200; chegar a 120 exigiria cortar a Postura, que é regra de correção repetida |
 | 13/12/2026 | Direção do harness: reduzir aos poucos as paradas passo a passo e trabalhar cada vez mais em loop, com skills e subagentes. Hoje vale "commitar e seguir"; cada redução de parada é uma decisão nova, tomada com evidência do uso real | quero autonomia sem precisar monitorar o tempo todo; a confiança para tirar uma parada vem de medir quanto o revisor e os testes pegam sozinhos |
+| 13/12/2026 | Na mudança dos dossiês para o vault, só a tarefa ativa (165702) é convertida para o formato da nova `sdd`; as encerradas (167250, 167307) mantêm os arquivos antigos e ganham um `estado.md` mínimo (objetivo, entregue, o que sobra) | converter as 6.763 linhas do formato antigo custa tokens e não serve a trabalho futuro; o estado mínimo basta para a lista do `SessionStart` e para retomar o que sobra |
+| 13/12/2026 | Dossiês copiados para o vault sem o histórico do repositório `~/projetos/claude/tasks` (532 commits); a origem fica como backup até a 165702 terminar | o histórico cobre todas as tarefas desde o início do git e não tem mais valor; o backup cobre a única tarefa aberta enquanto ela roda |
+| 13/12/2026 | Um git só para as tarefas, o do vault; nada de `.git` por dossiê | repositório dentro do vault vira repositório embutido (o vault deixa de versionar o conteúdo) ou obriga a ignorar `tarefas/`, deixando o `pendencias.md` sem git; o `commit-ok.sh` precisaria liberar commit em qualquer pasta de tarefa; o histórico de uma tarefa sai com `git log -- tarefas/<projeto>/tarefa@<id>` |
 
 ## Continuidade entre sessões
 
@@ -114,11 +117,11 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     e o squash no PR pelo Azure DevOps, que são do ambiente e do time, não regras gerais
   - [x] Análise final do rascunho (documentação oficial de memória, boas práticas, hooks e skills; HumanLayer;
     blog de steering da Anthropic). Mudanças propostas, aprovadas uma a uma:
-    - [~] Hook `PreCompact` (`hooks/estado-compact.sh`): imprime o foco do resumo (fonte da verdade = estado do
+    - [x] Hook `PreCompact` (`hooks/estado-compact.sh`): imprime o foco do resumo (fonte da verdade = estado do
       item ativo, regras de trabalho, próximo passo), inclusive no auto-compact; não bloqueia. Também apaga as
       marcas `carregado-*` para o estado poder entrar de novo. A regra "Antes de compactar" do rascunho encolhe
       para "grave tudo no estado antes". Aprovada em 13/12; criado, testado com runtime falso e registrado no
-      `settings.json`; falta conferir num compact real
+      `settings.json`; conferido num compact real em 13/12 (foco impresso; o `SessionStart` com origem compact recarregou este README)
     - [x] Segredos: deny `Read(**/.env)`, `Read(**/.env.*)`, `Read(~/.config/azure-devops/**)` e `guard-bash`
       bloqueando leitura de `.env` (inclusive via ssh, `source` e `<`) e qualquer comando no diretório do token
       do Azure DevOps; `.env.example/.dist/.sample` passam no Bash. Aprovada em 13/12; 40 casos do guard ok e
@@ -126,7 +129,7 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     - [x] Commit no vault: `git commit` em `permissions.ask` anula a exceção de `~/vault/tarefas/`. Aprovada em
       13/12 com o desenho de Decisões (hook `commit-ok.sh` pergunta, `ask` sai). 14 casos ok no scratchpad;
       ao vivo, `git commit --dry-run` no harness gerou o pedido de aprovação. A exceção do vault só é conferida
-      no primeiro commit real de estado (`~/vault/tarefas/` ainda não existe)
+      no primeiro commit real de estado: conferida em 13/12 (vault `1438ff9`)
     - [x] Rastreabilidade, roteiro de teste manual e "teste primeiro" saem do rascunho para a nova `sdd`, com uma
       linha apontando para ela. Aprovada em 13/12; a mudança é feita dentro do passo do redesenho da `sdd`, para
       as regras não ficarem sem lugar enquanto a skill não existe. Feito: roteiro e rastreabilidade em
@@ -231,7 +234,21 @@ Hooks que mantêm isso sem depender de alguém lembrar:
     Feito em 13/12: `SKILL.md` (referência, comentários, quando ler cada referência) e `referencias/` (desenho,
     testes, seguranca, refatoracao). O `escritor-testes` lê o `testes.md` e faz a sabotagem da caracterização com
     protocolo verificável; o `revisor` lê o `seguranca.md` e o `desenho.md` e confere teste alterado e caracterização
-  - [ ] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
+  - [~] Mover os dossiês para `~/vault/tarefas/` já no formato da nova `sdd` e criar o `estado.md` das tarefas ativas
+    (plano aprovado em 13/12; só a ativa é convertida, ver Decisões):
+    - [x] T1 - copiar os dossiês como estão para `~/vault/tarefas/nexus/tarefa@<id>/` (`references/` vira
+      `referencias/`) e o `pendencias.md` para `~/vault/tarefas/`, depois de varrer segredos; um commit no vault
+      Varredura feita: nenhum segredo (só nomes de campo e senha de teste `x` em massa de dados). Achado: a origem já é
+      um repositório git próprio (532 commits, sem remoto, 189 arquivos versionados, `.git` de 47 MB); cópia simples perderia
+      esse histórico no T4. Decidido: copiar sem histórico; a origem fica como backup até a 165702 terminar (ver Decisões)
+      Feito: vault `1438ff9` (189 arquivos, `diff -r` sem diferença) e `pendencias.md` atualizado. O commit saiu sem
+      pedido de aprovação: exceção do `commit-ok.sh` conferida ao vivo
+    - [ ] T2 - 165702: `andamento.md` vira `estado.md` no modelo da `sdd` (sai o `andamento.md`; histórico no git);
+      conferir status misturado em `plano.md` e `spec.md`; revisão ponto a ponto antes de gravar
+    - [ ] T3 - `estado.md` mínimo da 167250 (GMUD e resposta da Julia) e da 167307
+    - [ ] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
+      depois que a 165702 terminar
+    - [ ] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme

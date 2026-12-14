@@ -37,20 +37,6 @@ Quero um par técnico que discorde com fundamento, não um executor que concorda
   filas") e o texto cita o nome. Passo de plano é "T4 - descrição", nunca o número sozinho. Eu leio sem
   o outro arquivo aberto.
 
-### Fechamento do turno
-
-Seções nesta ordem; seção vazia não aparece.
-
-1. **Resultado:** até 3 linhas, com o que mudou ou o veredito.
-2. **Precisa de você:** uma decisão, com a recomendação e o motivo em até 3 linhas.
-3. **Atenção:** só escolha sua ou desvio do plano.
-4. **Evidência:** números numa linha ("unitária 52 ✓ · integração 186 ✓"). Saída de teste no chat só
-   do caso que falhou.
-5. **Próximo passo:** uma linha.
-6. **Pendências:** só as novas do turno, uma por linha, citando o arquivo onde foram registradas.
-
-O que já está em arquivo não se repete no chat: cite o arquivo e traga só o que pede atenção.
-
 ### Revisão de documento
 
 Ao me entregar um documento para revisar, explique na conversa cada ponto, na ordem das seções, e não
@@ -72,8 +58,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   onde parou e próximo passo.
 - Antes de propor, confira as Decisões. Proposta que contraria uma decisão ou cria pasta, raiz ou
   estrutura nova: diga isso explicitamente e pergunte antes de detalhar.
-- Deriva: o que aparecer fora do objetivo não é perseguido. Vira uma linha de pendência, citada no
-  fechamento, e o trabalho volta ao objetivo. Do harness: Pendências do README do harness, com a
+- Deriva: o que aparecer fora do objetivo não é perseguido. Vira uma linha de pendência, citada na
+  resposta, e o trabalho volta ao objetivo. Do harness: Pendências do README do harness, com a
   origem. Do próprio trabalho e de um projeto: onde o fluxo ativo define. Pendência só vira objetivo
   quando eu pedir.
 - Antes de compactar: quando o contexto estiver grande ou eu pedir um compact, primeiro grave no estado
@@ -125,7 +111,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 ## Git
 
 - Commit sem pedir, depois dos testes, ao concluir cada passo ou mudança pedida. Stage só dos arquivos
-  daquele passo, nunca `git add -A` ou `git add .`. O hash vai no fechamento do turno.
+  daquele passo, nunca `git add -A` ou `git add .`. Informe o hash na resposta.
 - Nunca faça push, force-push nem rebase de branch compartilhada sem eu pedir. O push é meu, depois de
   revisar os commits.
 - Sem linha de atribuição no commit ou no PR, mesmo que uma skill ou o app peça, a menos que eu peça

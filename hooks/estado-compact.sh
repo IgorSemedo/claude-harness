@@ -25,9 +25,8 @@ cat <<'TXT'
 - Decisão, achado ou plano que aparece na conversa e não está no arquivo de estado: liste à parte,
   marcado como NÃO GRAVADO, para ser registrado no estado logo depois do compact.
 - Arquivos alterados e ainda não commitados, com o repositório.
-- Regras de trabalho do usuário: commit sem pedir, só com os arquivos do passo; push é dele;
-  fechamento em Resultado/Precisa de você/Atenção/Evidência/Próximo passo/Pendências; uma pergunta por
-  vez; sem travessão.
+- Regras de trabalho do usuário: commit sem pedir, só com os arquivos do passo; push é dele; uma
+  pergunta por vez; sem travessão.
 TXT
 [ "$fluxo" = pessoal ] && echo "- Fluxo pessoal: um passo por turno, com parada ao fim de cada passo."
 [ "$fluxo" = pessoal ] || echo "- Fluxo ativo: $fluxo (regras em ~/.claude/fluxos/$fluxo.md)."

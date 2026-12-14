@@ -454,6 +454,13 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     `implement-spec`, registrada como `58da2c13-5ed4-4485-9625-fb87b369e6b4@anthropic-plugin-directory`, fora do
     `/reload-plugins`) sai pelo app, para não duplicar as skills. A `code-review` dele tem o nome do `/code-review`
     nativo. Skills de plugin só entram em sessão aberta depois da instalação.
+  - Achados do teste ao vivo (card 168914, 14/12/2026), a tratar no `fluxo.md` ao fim do teste:
+    - a `grilling` manda todas as perguntas da rodada de uma vez; o `CLAUDE.md` pede uma por vez (a sessão seguiu o
+      `CLAUDE.md`);
+    - a `domain-modeling` gravaria `GLOSSARY.md` e `docs/adr/` no repositório; redirecionada ao vault pelo fluxo;
+    - lacuna: sem arquivo de estado durante a entrevista, os fatos ficam só na conversa até o `/to-spec` e um
+      `/clear` ou compact antes disso os perde;
+    - custo da entrevista inicial: 2 `Explore`, cerca de 88 mil tokens e 1m30 cada.
   - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
     o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 

@@ -115,7 +115,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: nada.
+- Esperando decisão: ok do plano da reavaliação do harness sob fluxos modulares (Próximos passos).
 
 ## Próximos passos
 
@@ -314,6 +314,16 @@ sessões do Claude não são necessários.
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências do CLAUDE.md global, agents,
   hooks, skills), sem duplicar as skills que já estão nos repositórios do time
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness
+- [ ] Reavaliação do harness sob fluxos modulares (Decisões de 14/12, princípio da modularidade). Escopo: todas as
+  configurações, inclusive a `sdd`, que o Igor avalia ter problemas sérios (ainda sem registro com evidência).
+  Plano proposto em 14/12/2026, esperando ok; cada passo para no fim:
+  - [ ] T1 - diagnóstico da `sdd` com evidência (estados e transcrições das tarefas 165702, 167250, 167307)
+  - [ ] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
+    invariante, processo de um fluxo ou descarte
+  - [ ] T3 - mecanismo: `fluxo@<nome>` por sessão, manifesto por fluxo e hook `PreToolUse` na `Skill`
+  - [ ] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo
+  - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)
+  - [ ] T6 - Superpowers como fluxo, testado numa tarefa real
 
 ## Pendências
 

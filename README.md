@@ -290,12 +290,17 @@ sessões do Claude não são necessários.
   `referencias/desenho.md`), `sdd` (`referencias/spec-e-plano.md`) e `notas/nexus.md` com o tamanho dos PRs do time
 - [x] Teste proporcional ao risco (Decisões de 14/12): `padroes-de-codigo/referencias/testes.md`, `sdd` (`SKILL.md`,
   `enquadramento.md`, `spec-e-plano.md`), `agents/escritor-testes.md`, `CLAUDE.md` e razão do time em `notas/nexus.md`
-- [ ] Desacoplar o fluxo de trabalho (Decisões de 14/12), aguardando o ok do plano:
-  - [ ] T1 - extrair o fluxo pessoal do `CLAUDE.md` para `fluxos/pessoal.md`, com `@fluxos/ativo.md` (link), sem mudar comportamento
-  - [ ] T2 - hooks de estado de tarefa só agem com o fluxo pessoal ligado; `harness@` continua sempre
-  - [ ] T3 - `padroes-de-codigo` sem referência à `sdd` (quem escreve o teste e o levantamento de chamadores)
-  - [ ] T4 - `fluxos/org.md` e o script de troca (link, `Skill(sdd)` no `deny`, plugin Fluxo SDD no `enabledPlugins`)
-  - [ ] T5 - teste ao vivo: trocar para org, sessão nova, conferir `/context` e hooks calados, voltar para pessoal
+- [~] Desacoplar o fluxo de trabalho (Decisões de 14/12), plano aprovado para rodar sem paradas:
+  - [x] T1 - fluxo pessoal fora do `CLAUDE.md`, em `fluxos/pessoal.md`, importado por `@fluxos/ativo.md` (`942bb0f`);
+    o app carregou o arquivo pelo link, então o import segue link simbólico
+  - [x] T2 - hooks de estado de tarefa só com o fluxo pessoal; `harness@` sempre; PreCompact sem a regra antiga de
+    commit com ok (`e11c1b9`), 18 casos ok com HOME falso
+  - [x] T3 - `padroes-de-codigo` sem referência à `sdd` (`2fb5a0a`)
+  - [x] T4 - `fluxos/org.md` e `fluxos/trocar.sh` (`59cdbf6`), 11 casos ok. O script troca o link e o `Skill(sdd)` no
+    `deny`; o plugin da organização é instalado e ligado pelo app, que guarda esses plugins fora do `settings.json`
+  - [~] T5 - troca real para org e volta: link, `deny` e hook de início conferidos; `settings.json` voltou idêntico.
+    Falta conferir numa sessão nova com o fluxo org (`/context`): subagente não serve de prova, recebe o
+    `CLAUDE.md` do início da sessão que o criou
 - [ ] Migrar a skill `comentario-card` do `~/.claude-config` (retorno de entrega no card do Azure DevOps), revisada
   ponto a ponto; antes de publicar o retorno da T17 da 165702
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
@@ -324,4 +329,5 @@ com o motivo, em vez de sair da lista.
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
 | A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |
+| Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org.md` não abre exceção) | `fluxos/org.md`, `CLAUDE.md` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

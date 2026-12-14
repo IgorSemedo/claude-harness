@@ -249,8 +249,10 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       e o `estado.md` aponta para elas, para o estado injetado pelos hooks não carregar 375 linhas
     - [x] T3 - `estado.md` mínimo da 167250 (GMUD e resposta da Julia) e da 167307. Feito: vault `598dd51`, com três
       pendências que só estavam nos dossiês (`CSRF_ENFORCE`, callback SAC, aviso do pop-up à PM)
-    - [ ] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
-      depois que a 165702 terminar
+    - [x] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
+      depois que a 165702 terminar. Conferido em 13/12: origem no mesmo HEAD (`18e30cf`), árvore limpa, sem diferença
+      fora dos arquivos convertidos. Apagar o backup virou passo do fim da 165702 (ver item abaixo)
+    - [ ] Apagar `~/projetos/claude/tasks` com o meu ok, depois que a 165702 terminar
     - [ ] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)
   - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
   - Adiado: hook `Stop`, só se o registro falhar no uso real

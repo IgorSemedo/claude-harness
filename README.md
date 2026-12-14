@@ -122,9 +122,9 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
   `mapear-projeto` saíram; a `padroes-de-codigo` está desativada. Tudo recuperável pela tag `antes-da-purga`.
 - Fluxo disponível: só `org`, com manifesto vazio, esperando o plugin da organização.
 - Git: push feito em 14/12/2026, com a tag `antes-da-purga` no GitHub.
-- Próximo passo: pesquisa dos pacotes de fluxo feita (Próximos passos, Primeiro fluxo da comunidade). Falta
-  escolher o primeiro a testar e testar o `fluxo@` ao vivo com ele.
-- Esperando decisão: qual pacote testar primeiro (recomendação: Matt Pocock Skills).
+- Próximo passo: fluxo `pocock` montado (Próximos passos, Primeiro fluxo da comunidade). Falta instalar o plugin
+  pelo app e testar `fluxo@pocock` ao vivo numa sessão nova.
+- Esperando decisão: nada; a instalação do plugin é do Igor.
 
 ## Próximos passos
 
@@ -437,12 +437,19 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
     Entre as fases não: essas skills são só de comando do usuário, o modelo não consegue chamá-las, de propósito.
     O nosso `fluxo.md` seria um adaptador fino: ordem, onde gravar spec e tickets fora do repositório do time, card
     do Azure DevOps como origem, teste proporcional ao risco, e o Claude dizendo o próximo comando ao fim de cada fase.
-  - [ ] Escolher o primeiro a testar. Recomendação revista com o Matt Pocock Skills: ele primeiro (mais estrelas,
-    plugin sem hooks nem injeção, menos peças, e o fluxo é montado por nós em `fluxos/<nome>/fluxo.md` encadeando
-    as skills, o que é o objetivo da modularidade). Superpowers em segundo; conflitos dele: a `using-superpowers`
-    é injetada em toda sessão com o plugin ligado; TDD para todo código contra teste proporcional ao risco do
-    `CLAUDE.md`; planos commitados em `docs/superpowers/`, que entram no PR do time.
-  - [ ] Testar o `fluxo@` ao vivo com o primeiro pacote, incluindo o formato real de `tool_input.skill`.
+  - [x] Primeiro a testar: Matt Pocock Skills (14/12/2026, decisão do Igor). Superpowers fica em segundo; conflitos
+    dele: a `using-superpowers` é injetada em toda sessão com o plugin ligado; TDD para todo código contra teste
+    proporcional ao risco do `CLAUDE.md`; planos commitados em `docs/superpowers/`, que entram no PR do time.
+  - [x] `fluxos/pocock/` criado: `fluxo.md` adaptador (fases da `ask-matt`, próximo comando ao fim de cada fase,
+    seção `## Agent skills` no lugar do `/setup-matt-pocock-skills`, spec e tickets em
+    `~/vault/tarefas/<repo>/<card>-<slug>/`, glossário e ADR em `~/vault/tarefas/<repo>/`, `tdd` só nos casos de
+    risco, sem `/implement-spec`) e manifesto com `58da2c13-5ed4-4485-9625-fb87b369e6b4:*` (nome do plugin no
+    diretório do app) e `mattpocock-skills:*`. 9 casos dos hooks passando (escolha, injeção, bloqueio sem fluxo e
+    em sessão `org`, skill comum liberada, compact).
+  - [ ] Instalar o plugin "Skills For Real Engineers" pelo app (feito pelo Igor; versão do diretório 1.2.3, a do
+    GitHub é 1.3.2).
+  - [ ] Testar ao vivo numa sessão nova com `fluxo@pocock`: o nome real das skills instaladas (confere o manifesto),
+    o formato de `tool_input.skill`, e uma tarefa real pequena de ponta a ponta.
 
 ## Pendências
 

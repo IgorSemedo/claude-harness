@@ -63,9 +63,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 - Estado de cada trabalho: tarefa em `~/vault/tarefas/<projeto>/tarefa@<id>/estado.md`; harness no
   `~/.claude/README.md`. Formato no README do harness.
-- Antes de começar: identifique o trabalho (pelo pedido, pela branch ou pelo diretório) e leia o
-  estado dele. Se não souber qual é, pergunte. Trabalho de mais de uma sessão sem estado: crie o
-  `estado.md` antes do primeiro passo.
+- Antes de começar: quando eu disser em que trabalho vamos (no pedido ou pelo gatilho), leia o estado
+  dele; branch e diretório só confirmam, nunca disparam a leitura. Se não souber qual é, pergunte.
+  Trabalho de mais de uma sessão sem estado: crie o `estado.md` antes do primeiro passo.
 - Ao retomar, o primeiro turno é só o briefing, sem alterar nada: objetivo, onde parou, estado
   conferido no código e no git, decisões esperando e o próximo passo. O documento diz onde a sessão
   parou; o código diz o que existe. Em divergência, vale o código, e o estado é corrigido.

@@ -61,6 +61,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 13/12/2026 | Na mudança dos dossiês para o vault, só a tarefa ativa (165702) é convertida para o formato da nova `sdd`; as encerradas (167250, 167307) mantêm os arquivos antigos e ganham um `estado.md` mínimo (objetivo, entregue, o que sobra) | converter as 6.763 linhas do formato antigo custa tokens e não serve a trabalho futuro; o estado mínimo basta para a lista do `SessionStart` e para retomar o que sobra |
 | 13/12/2026 | Dossiês copiados para o vault sem o histórico do repositório `~/projetos/claude/tasks` (532 commits); a origem fica como backup até a 165702 terminar | o histórico cobre todas as tarefas desde o início do git e não tem mais valor; o backup cobre a única tarefa aberta enquanto ela roda |
 | 13/12/2026 | Um git só para as tarefas, o do vault; nada de `.git` por dossiê | repositório dentro do vault vira repositório embutido (o vault deixa de versionar o conteúdo) ou obriga a ignorar `tarefas/`, deixando o `pendencias.md` sem git; o `commit-ok.sh` precisaria liberar commit em qualquer pasta de tarefa; o histórico de uma tarefa sai com `git log -- tarefas/<projeto>/tarefa@<id>` |
+| 13/12/2026 | Estado de tarefa só entra quando eu digo em que tarefa vamos trabalhar (pedido ou `tarefa@<id>`), nunca sozinho pela branch ou pelo diretório. No início da sessão, só a lista das tarefas abertas ou não iniciadas, com o mínimo de contexto. O compact continua recarregando a tarefa já ativa. Descartado: varrer as branches de todos os repositórios montados | carregar sozinho gasta contexto e tokens sem eu ter pedido (estado da 165702 com 6,3 KB, mais o turno de briefing que ele dispara); a lista custa cerca de 0,5 KB |
 
 ## Continuidade entre sessões
 
@@ -89,7 +90,7 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 |---|---|---|
 | Primeira menção da tarefa (existe) | `UserPromptSubmit` | mensagem cita `tarefa@<id>` ou `harness@`: carrega o estado desse item e o marca como ativo na sessão; tarefa sem `estado.md`: avisa para criar |
 | Antes do compact (existe) | `PreCompact` | imprime o foco do resumo: fonte da verdade (estado do item ativo), o que preservar e as regras de trabalho; apaga as marcas `carregado-*` |
-| Início da sessão e depois do compact (a criar) | `SessionStart` | repositório com branch numerada: carrega o estado da tarefa; no `~`: lista de uma linha por item ativo; depois do compact: recarrega o estado do item ativo |
+| Início da sessão e depois do compact | `SessionStart` | início: lista até 8 tarefas abertas, uma linha curta cada, sem carregar estado (a branch do diretório só rotula a linha); depois do compact: recarrega o estado do item ativo |
 | Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
 
 ## Próximos passos
@@ -253,8 +254,14 @@ Hooks que mantêm isso sem depender de alguém lembrar:
       depois que a 165702 terminar. Conferido em 13/12: origem no mesmo HEAD (`18e30cf`), árvore limpa, sem diferença
       fora dos arquivos convertidos. Apagar o backup virou passo do fim da 165702 (ver item abaixo)
     - [ ] Apagar `~/projetos/claude/tasks` com o meu ok, depois que a 165702 terminar
-    - [ ] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)
-  - [ ] Teste com sessão nova numa tarefa real, sem usar gatilho
+    - [x] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)
+  - [x] Teste com sessão nova numa tarefa real, sem usar gatilho: em 13/12, sessão aberta em `~/projetos/nexus/nexus`
+    (branch da 165702) carregou o `estado.md` pelo `SessionStart` e respondeu com o briefing (T5 da mudança dos dossiês)
+  - [x] Sessão aberta no `~` continua funcionando (Decisões de 13/12): em 13/12, o hook com origem `startup` no `~` listou as
+    3 tarefas do vault com o próximo passo e os atalhos
+  - [x] `estado-inicio.sh` sem carregamento automático pela branch; lista só tarefas abertas, uma linha curta cada
+    (Decisões de 13/12). Encerrada = Próximo passo "Nenhum" (linha no `modelos/estado.md` da `sdd`). 9 casos ok com HOME
+    falso (no `~`, branch rotulada, resume, clear, compact, 10 abertas viram 8, sem tarefas, "nenhum", entrada inválida)
   - Adiado: hook `Stop`, só se o registro falhar no uso real
 - [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md`: dossiês e referências para o vault, conforme
   Decisões; destino de `ferramentas/` ainda aberto

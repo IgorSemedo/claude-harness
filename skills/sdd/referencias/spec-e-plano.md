@@ -45,8 +45,8 @@ Ok do usuário: "é assim que vamos construir?".
 ## 3c. Preparação da execução
 
 1. Preencher o Plano do `estado.md`: uma linha por passo, `[ ] T3 - filtro por fila no total do relatório`.
-2. Branch com o id da tarefa no nome (`<tipo>/<id>-<resumo>`, no padrão do repositório): é por ele que o hook
-   `SessionStart` carrega o estado sozinho.
+2. Branch com o id da tarefa no nome (`<tipo>/<id>-<resumo>`, no padrão do repositório): é por ele que a lista do hook
+   `SessionStart` marca a tarefa como "(branch atual)".
 3. Recomendar sessão nova para a execução: o contexto do planejamento não serve mais, e o modelo muda para
    Sonnet.
 

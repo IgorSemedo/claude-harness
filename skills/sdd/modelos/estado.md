@@ -19,7 +19,7 @@
 
 # Próximo passo
 
-<uma frase>
+<uma frase; tarefa encerrada: Nenhum.>
 
 # Não fazer
 

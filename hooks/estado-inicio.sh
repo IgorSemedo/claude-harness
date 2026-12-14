@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# SessionStart: põe o estado do trabalho no contexto sem depender de gatilho.
+# SessionStart: lista as tarefas abertas no início e recarrega o estado ativo depois do compact.
 # compact: recarrega o estado do item ativo (marcado pelo estado-prompt.sh).
-# startup/clear: carrega a tarefa pela branch com id (lida do .git/HEAD, sem rodar git) ou lista até
-# 8 tarefas com estado.md. Sempre lembra os gatilhos. resume: nada. Nunca bloqueia: sai com 0.
+# startup/clear: lista até 8 tarefas abertas, sem carregar estado; a branch do diretório só rotula a linha.
+# Sempre lembra os gatilhos. resume: nada. Nunca bloqueia: sai com 0.
 entrada=$(cat)
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
 origem=$(jq -r '.source // ""' <<<"$entrada" 2>/dev/null)
@@ -33,7 +33,8 @@ if [ "$origem" = compact ]; then
   exit 0
 fi
 
-# startup/clear: branch do repositório em que a sessão abriu
+# startup/clear: nunca carrega estado (só entra quando o usuário diz a tarefa ou usa tarefa@<id>).
+# Lista até 8 tarefas abertas; encerrada = Próximo passo "Nenhum". A branch do diretório só rotula a linha.
 branch=""; d=$pasta
 while [ -n "$d" ] && [ "$d" != / ]; do
   if [ -f "$d/.git/HEAD" ]; then head_arq="$d/.git/HEAD"; break; fi
@@ -41,27 +42,21 @@ while [ -n "$d" ] && [ "$d" != / ]; do
   d=$(dirname "$d")
 done
 [ -n "${head_arq:-}" ] && branch=$(sed -n 's#^ref: refs/heads/##p' "$head_arq" 2>/dev/null)
-carregou=""
-for id in $(grep -oE '[0-9]{5,}' <<<"$branch"); do
-  estado=$(ls -d "$HOME"/vault/tarefas/*/tarefa@"$id"/estado.md 2>/dev/null | head -1)
-  if [ -n "$estado" ] && [ -r "$estado" ]; then
-    mostrar "$id" "$estado" "tarefa@$id (branch $branch)"
-    echo
-    echo "Primeiro turno desta sessão: só o briefing, sem alterar nada (objetivo, onde parou, estado conferido"
-    echo "no código e no git, decisões esperando e o próximo passo)."
-    carregou=1; break
-  fi
-done
-if [ -z "$carregou" ]; then
-  lista=$(ls -t "$HOME"/vault/tarefas/*/tarefa@*/estado.md 2>/dev/null | head -8)
-  if [ -n "$lista" ]; then
-    echo "Tarefas com estado (mais recentes primeiro). Se o pedido for sobre uma delas, leia o estado antes de agir:"
-    while IFS= read -r e; do
-      t=$(basename "$(dirname "$e")"); p=$(basename "$(dirname "$(dirname "$e")")")
-      prox=$(awk '/^# Próximo passo/{f=1;next} /^# /{f=0} f&&NF{print;exit}' "$e")
-      echo "- $t ($p): ${prox:-sem próximo passo anotado}"
-    done <<<"$lista"
-  fi
+ids_branch=" $(grep -oE '[0-9]{5,}' <<<"$branch" | tr '\n' ' ')"
+linhas=""; n=0
+while IFS= read -r e; do
+  [ -n "$e" ] || continue
+  prox=$(awk '/^# Próximo passo/{f=1;next} /^# /{f=0} f&&NF{print;exit}' "$e")
+  case "$prox" in [Nn]enhum|[Nn]enhum.) continue ;; esac
+  t=$(basename "$(dirname "$e")"); p=$(basename "$(dirname "$(dirname "$e")")")
+  [ -n "$prox" ] || prox="sem próximo passo anotado"
+  [ ${#prox} -gt 80 ] && prox="${prox:0:80}..."
+  rotulo=""; case "$ids_branch" in *" ${t#tarefa@} "*) rotulo=" (branch atual)" ;; esac
+  linhas+="- $t ($p)$rotulo: $prox"$'\n'; n=$((n+1)); [ $n -ge 8 ] && break
+done < <(ls -t "$HOME"/vault/tarefas/*/tarefa@*/estado.md 2>/dev/null)
+if [ -n "$linhas" ]; then
+  echo "Tarefas abertas. Estado só é lido quando o usuário disser a tarefa:"
+  printf '%s' "$linhas"
 fi
 echo "Atalhos: tarefa@<id> carrega o estado de uma tarefa; harness@ carrega o README do harness."
 exit 0

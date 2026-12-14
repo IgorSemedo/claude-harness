@@ -179,7 +179,8 @@ sessões do Claude não são necessários.
     nada. Ao carregar um estado, imprime também a instrução de briefing (análise final, mudança aprovada em 13/12). Harness fica fora da lista de início. Testes com HOME falso antes de registrar.
     Escrito e testado no scratchpad (11 casos: resume, branch com e sem estado, subpasta, worktree, HEAD destacado,
     compact com tarefa, com harness e sem ativo, sem tarefas, entrada inválida). Instalado; ao vivo, sessão nova no `~` recebeu a linha dos atalhos e o `CLAUDE.md` novo.
-    Branch com tarefa e compact só são conferidos ao vivo quando existir tarefa com `estado.md`
+    Branch com tarefa e compact conferidos ao vivo em 13/12. Substituído no mesmo dia: o início não carrega mais estado
+    pela branch, só lista as tarefas abertas (ver Decisões e o item do `estado-inicio.sh` abaixo)
   - [x] Redesenho da skill `sdd`: pesquisar metodologias (Spec Kit, requisitos/desenho/tarefas, superpowers),
     comparar com a antiga (`~/.claude-config/skills/sdd`) e propor a nova, enxuta, com `spec.md` e `estado.md`,
     subagentes por fase e o aprendizado da antiga (teste de escopo, chamadores, sinais de desvio)
@@ -269,8 +270,8 @@ sessões do Claude não são necessários.
     - [x] T4 - `diff -r` entre origem e vault; `~/projetos/claude/tasks` fica como backup e só é apagado, com o meu ok,
       depois que a 165702 terminar. Conferido em 13/12: origem no mesmo HEAD (`18e30cf`), árvore limpa, sem diferença
       fora dos arquivos convertidos. Apagar o backup virou passo do fim da 165702 (ver item abaixo)
-    - [ ] Apagar `~/projetos/claude/tasks` com o meu ok, depois que a 165702 terminar
     - [x] T5 - sessão nova na branch da 165702, sem gatilho (confere o `SessionStart` pela branch e o commit do vault)
+    - [ ] Apagar `~/projetos/claude/tasks` com o meu ok, depois que a 165702 terminar
   - [x] Teste com sessão nova numa tarefa real, sem usar gatilho: em 13/12, sessão aberta em `~/projetos/nexus/nexus`
     (branch da 165702) carregou o `estado.md` pelo `SessionStart` e respondeu com o briefing (T5 da mudança dos dossiês)
   - [x] Sessão aberta no `~` continua funcionando (Decisões de 13/12): em 13/12, o hook com origem `startup` no `~` listou as

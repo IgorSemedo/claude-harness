@@ -27,8 +27,8 @@ cat <<'TXT'
 - Decisão, achado ou plano que aparece na conversa e não está no arquivo de estado: liste à parte,
   marcado como NÃO GRAVADO, para ser registrado no estado logo depois do compact.
 - Arquivos alterados e ainda não commitados, com o repositório.
-- Regras de trabalho do usuário: commit sem pedir, só com os arquivos do passo; push é dele; uma
-  pergunta por vez; sem travessão.
+- Regras de trabalho do usuário: stage só dos arquivos da mudança; push é dele; uma pergunta por vez;
+  sem travessão. O resto do processo vem do fluxo da sessão.
 TXT
 if [ -n "$fluxo" ]; then
   echo "- Fluxo desta sessão: $fluxo (regras em ~/.claude/fluxos/$fluxo/fluxo.md, reinjetadas depois do compact)."

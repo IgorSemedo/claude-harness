@@ -70,6 +70,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 14/12/2026 | Desacoplar o fluxo de trabalho do harness: as regras do fluxo pessoal (estado de tarefa no vault, Ritmo, sessão principal sem delegar, referências à `sdd`) saem do `CLAUDE.md` para `fluxos/pessoal.md`, importado por `@fluxos/ativo.md`, um link que aponta para o fluxo ligado. Ambiente, postura, código, git e continuidade do harness ficam no `CLAUDE.md`. Um script troca o fluxo (link, `Skill(sdd)` e plugin da organização). Ressalva registrada: eu recomendava testar o Fluxo SDD (dispatcher) num perfil separado (`CLAUDE_CONFIG_DIR`); a troca por link vale para todas as sessões ao mesmo tempo, inclusive as de harness | quero poder testar outros fluxos, como o da organização, sem desmontar o harness de ambiente. O import mantém as regras carregadas em toda sessão, então o motivo da decisão de 13/12 (regras fora do `CLAUDE.md` não entravam nas sessões de tarefa) continua atendido |
 | 14/12/2026 | Princípio da modularidade dos fluxos: o `CLAUDE.md` guarda só regras gerais e de segurança (comunicação, postura, proibições, push e autoria dos commits meus); todo o processo (ritmo, plano, testes, granularidade de commit, agentes, estado) é do fluxo escolhido, que pode ser a `sdd`, um pacote pronto (Superpowers, Spec Kit) ou o Fluxo SDD da organização. Em processo, o fluxo manda; o `CLAUDE.md` só veta o que fere um invariante. Revê a decisão de 14/12 que deixou código e git no `CLAUDE.md` e amplia a de 13/12 sobre refazer a `sdd`: ela continua, como um dos fluxos. Desenho do mecanismo ainda em discussão | regras de processo no `CLAUDE.md` passam por cima do fluxo do pacote, e skills de fluxos diferentes ligadas juntas disputam o mesmo momento; quero adotar processos prontos sem desmontar o harness |
 | 14/12/2026 | Sai a seção Fechamento do turno do `CLAUDE.md` (seis seções fixas), sem formato substituto; o Igor volta ao assunto quando achar um formato que queira. Referências ajustadas no `CLAUDE.md` (pendência e hash citados "na resposta") e no foco do `PreCompact` | a caixa de próximo passo do app já mostra resumo e pergunta, e o formato repetia os dois; não há padrão da comunidade para isso, só princípios gerais |
+| 14/12/2026 | Commit sem pedir, teste primeiro, `revisor` por passo e plano com ok acima de 3 arquivos passam a ser regras do fluxo pessoal, não do `CLAUDE.md`. Revê, no alcance, a decisão de 14/12 de commit sem pedir em qualquer repositório: vale onde o fluxo da sessão disser. Escolher o fluxo com `fluxo@` aprova o despacho dos subagentes que ele prevê, inclusive de plugin de terceiros | aplicação do princípio da modularidade (inventário do T2): pacote de fluxo pronto traz a própria cadência, e regra de processo no `CLAUDE.md` passaria por cima dela |
 
 ## Continuidade entre sessões
 
@@ -116,7 +117,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: teste ao vivo do T3 e ok para o T4 da reavaliação sob fluxos modulares (Próximos passos).
+- Esperando decisão: ok para o T5 da reavaliação sob fluxos modulares (Próximos passos). O teste ao vivo do bloqueio de skill do T3 ainda não foi feito.
 
 ## Próximos passos
 
@@ -374,7 +375,10 @@ sessões do Claude não são necessários.
     falso. Ao vivo nesta sessão: o hook de prompt rodou no app e gravou o fluxo. Falta conferir numa sessão nova o
     formato real da entrada do hook da `Skill`. O manifesto do fluxo org está sem skills até o
     plugin voltar (T5 da troca para o fluxo org, em espera)
-  - [ ] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo
+  - [x] T4 - `CLAUDE.md` só com invariantes; processo para o pacote do fluxo. Feito em 14/12/2026: saíram do
+    `CLAUDE.md` o Ritmo, o teste primeiro, a cadência do commit, o `revisor` por passo e a sugestão de modelo, e
+    entraram em `fluxos/pessoal/fluxo.md`; a seção Fluxo de trabalho diz que, em processo, o fluxo manda.
+    `CLAUDE.md` de 146 para 137 linhas
   - [ ] T5 - destino da `sdd` conforme o diagnóstico (corrigir, enxugar ou aposentar)
   - [ ] T6 - Superpowers como fluxo, testado numa tarefa real
 
@@ -399,7 +403,7 @@ com o motivo, em vez de sair da lista.
 | Conferir ao vivo se as skills do time (`.claude/skills/` do nexus e da monitoria) aparecem com a sessão aberta no `~`, pela descoberta em subpastas, através do SSHFS. Se não aparecerem, abrir a sessão no repositório para usar `/commit-nexus` e afins | sessão nova no `~` | aberta |
 | PRIORIDADE: force-push escrito como `git -C <repo> push --force` (ou `-f`) passa pelo `guard-bash` (saída 0, conferido em 14/12) e pelo `deny`, que casam só o prefixo `git push`. O mesmo vale para `git -C <repo> push` escapar do `ask` | `hooks/guard-bash.sh`, `settings.json` | force-push resolvido em 14/12/2026: regra própria no `guard-bash` cobre opções globais antes do push, `--force-with-lease`, `-fu` e refspec com `+`; 24 casos ok e bloqueio conferido ao vivo. Push sem força resolvido em 14/12/2026: o `guard-bash` devolve "ask" para todo push, com ou sem opções globais, no fim do script para não pular os bloqueios; 15 casos ok, mais os 24 do force-push. Pedido conferido ao vivo em 14/12/2026 (`git -C` numa pasta inexistente) |
 | A `mapear-projeto` não mede o tamanho dos PRs do time, que a etapa de plano da `sdd` passou a usar: sem isso, repositório novo fica sem a referência na nota | `skills/mapear-projeto/SKILL.md` | aberta |
-| Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org/fluxo.md` não abre exceção) | `fluxos/org/fluxo.md`, `CLAUDE.md` | aberta |
+| Agentes e skills do plugin Fluxo SDD da organização: decidir se rodam sem confirmação (hoje o `CLAUDE.md` pede confirmação para skill de plugin de terceiros que despacha agentes, e o `fluxos/org/fluxo.md` não abre exceção) | `fluxos/org/fluxo.md`, `CLAUDE.md` | resolvida em 14/12/2026 no T4 da reavaliação: escolher o fluxo aprova o despacho dos agentes dele |
 | PRIORIDADE: MCP do Azure DevOps (`~/.claude.json`, escopo de usuário) roda `npx -y @azure-devops/mcp` sem versão fixa: cada sessão pode baixar e executar a versão mais nova publicada no npm, sem revisão (cadeia de suprimentos). Em 14/12/2026 a versão em uso era 2.11.1. Fixar com `@azure-devops/mcp@2.11.1` | `~/.claude.json` | descartado em 14/12/2026 por decisão do Igor: fica sem versão fixa. Ressalva registrada: a recomendação era fixar; o risco de cadeia de suprimentos continua. Custo medido: um processo por sessão (cerca de 225 MB), subagentes não abrem outro |
 | Testes dos hooks não versionados: os 42 casos do T3 da reavaliação rodaram no scratchpad. Versionar exige pasta nova no harness (decidir onde) | `hooks/` | aberta |
 | Decidir onde registrar o esforço do dia (o Status Report do Notion não será mais usado). Até lá, o lembrete de fim de período fica fora do `CLAUDE.md` global | `CLAUDE.md` | aberta |

@@ -70,12 +70,6 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
   trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
 
-## Ritmo
-
-- Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere meu ok antes de editar.
-- Antes de agir, reafirme o objetivo do passo em uma linha.
-- O resto do ritmo (passos, paradas, plano em arquivo) vem do fluxo escolhido na sessão.
-
 ## Postura técnica
 
 - Repositório do time com harness próprio (CLAUDE.md e `.claude/` versionados): siga-o; em conflito
@@ -98,8 +92,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - O código vizinho é o molde da forma: pastas, quantas classes e de que tamanho, arrays ou objetos,
   estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
   Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
-- Teste primeiro onde houver estrutura de teste, proporcional ao risco
-  (`padroes-de-codigo/referencias/testes.md`).
+- Quanto testar segue `padroes-de-codigo/referencias/testes.md`, proporcional ao risco.
 - Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
   declarada no plano e separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.
@@ -110,8 +103,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Git
 
-- Commit sem pedir, depois dos testes, ao concluir cada passo ou mudança pedida. Stage só dos arquivos
-  daquele passo, nunca `git add -A` ou `git add .`. Informe o hash na resposta.
+- Stage só dos arquivos da mudança, nunca `git add -A` ou `git add .`. Commit só depois dos testes.
+  Informe o hash na resposta. Quando commitar (por passo, por tarefa, com ou sem pedir) é do fluxo.
 - Nunca faça push, force-push nem rebase de branch compartilhada sem eu pedir. O push é meu, depois de
   revisar os commits.
 - Sem linha de atribuição no commit ou no PR, mesmo que uma skill ou o app peça, a menos que eu peça
@@ -120,14 +113,12 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Agentes e modelos
 
-- Quando o trabalho passar a executar passos mecânicos de um plano aprovado, sugira `/model sonnet`;
-  quando voltar a desenho ou decisão, sugira `/model opus`. Sugira na mudança de fase, uma vez.
 - Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha), `testador` (roda
-  testes na VM e devolve a contagem e as falhas) e `revisor` (revisa o diff com contexto limpo, ao fim de
-  cada passo de código). O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
-- Skill do harness pode despachar os subagentes que ela prevê, sem perguntar: faz parte de um processo
-  que eu já aprovei. Confirme comigo antes só o que foge disso: subagente avulso fora dos pré-aprovados,
-  skill de plugin de terceiros que despacha agentes, e sessões paralelas propostas pelo app.
+  testes na VM e devolve a contagem e as falhas) e `revisor` (revisa o diff com contexto limpo). Quando
+  usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
+- O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é
+  aprovar o processo dele. Confirme comigo antes o que foge disso: subagente avulso fora dos pré-aprovados
+  e sessões paralelas propostas pelo app.
 - Cada subagente tem um objetivo único, recortado por responsabilidade e nunca por tecnologia.
   Consolide os resultados antes de seguir.
 
@@ -140,5 +131,7 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Fluxo de trabalho
 
-O processo (estado das tarefas, ritmo, quem implementa) vem do fluxo escolhido na sessão com `fluxo@<nome>`,
-um por pasta em `~/.claude/fluxos/`. Sem fluxo escolhido, pergunte qual seguir antes de usar skill de fluxo.
+Este arquivo guarda só o que vale em qualquer fluxo. O processo (plano, ritmo, paradas, teste primeiro,
+quando commitar, quando revisar, modelo por fase, estado das tarefas) vem do fluxo escolhido na sessão com
+`fluxo@<nome>`, um por pasta em `~/.claude/fluxos/`. Em processo, o fluxo manda; este arquivo só veta o que
+fere uma regra daqui. Sem fluxo escolhido, pergunte qual seguir antes de trabalho que precise de processo.

@@ -12,6 +12,8 @@ escolhido antes). É o fluxo do trabalho no harness.
 
 ## Ritmo
 
+- Tarefa que toca mais de 3 arquivos: explore, proponha um plano curto e espere o ok antes de editar.
+- Antes de agir, reafirme o objetivo do passo em uma linha.
 - Trabalho com estado (tarefa ou harness) tem o plano em arquivo: seção Plano do `estado.md`, ou
   Próximos passos no harness. Cada passo com status: `[ ]` pendente, `[~]` em andamento, `[x]` feito,
   com o commit. Pedido avulso de poucos passos usa só a lista de tarefas do app.
@@ -25,6 +27,8 @@ escolhido antes). É o fluxo do trabalho no harness.
 
 ## Código e git
 
+- Teste primeiro onde houver estrutura de teste, no volume de `padroes-de-codigo/referencias/testes.md`.
+- Commit sem pedir, depois dos testes, ao concluir cada passo ou mudança pedida.
 - Roteiro de teste manual e rastreabilidade seguem `~/.claude/skills/sdd/referencias/execucao.md`, mesmo
   fora da skill.
 - Na branch da tarefa, um commit por passo do plano.
@@ -32,5 +36,8 @@ escolhido antes). É o fluxo do trabalho no harness.
 
 ## Agentes
 
+- `revisor` ao fim de cada passo de código.
+- Quando o trabalho passar a executar passos mecânicos de um plano aprovado, sugira `/model sonnet`;
+  quando voltar a desenho ou decisão, sugira `/model opus`. Sugira na mudança de fase, uma vez.
 - Desenho, decisões e implementação passo a passo ficam na sessão principal. Não delegue o que depende
   da conversa ou do ir e vir comigo.

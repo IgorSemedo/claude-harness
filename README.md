@@ -115,7 +115,7 @@ sessões do Claude não são necessários.
   20137939), já no modelo novo.
 - Próximo passo: seguir os Próximos passos abaixo na ordem. A revisão da `comentario-card` ficou para depois
   (Pendências), com a análise do modelo de entrega já escrita.
-- Esperando decisão: ok do plano da reavaliação do harness sob fluxos modulares (Próximos passos).
+- Esperando decisão: ok para o T2 da reavaliação sob fluxos modulares (Próximos passos).
 
 ## Próximos passos
 
@@ -316,8 +316,21 @@ sessões do Claude não são necessários.
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness
 - [ ] Reavaliação do harness sob fluxos modulares (Decisões de 14/12, princípio da modularidade). Escopo: todas as
   configurações, inclusive a `sdd`, que o Igor avalia ter problemas sérios (ainda sem registro com evidência).
-  Plano proposto em 14/12/2026, esperando ok; cada passo para no fim:
-  - [ ] T1 - diagnóstico da `sdd` com evidência (estados e transcrições das tarefas 165702, 167250, 167307)
+  Plano aprovado em 14/12/2026; cada passo para no fim:
+  - [x] T1 - diagnóstico da `sdd` com evidência (14/12/2026). Veredito: os problemas sérios são medidos nos resultados
+    do fluxo antigo; a `sdd` nova nunca rodou, então não há evidência a favor nem contra ela, só o peso no papel:
+    - Tamanho fora do time: 167250 com 137 arquivos (129 novos) e 20.729 linhas; 165702 com 80 (51 novos) e 12.203;
+      time com mediana 2 arquivos e 23 linhas, p90 9 e 544. Causa: regras de desenho e de teste, corrigidas no papel
+      em 14/12 (`cf959c2`, `e492c12`) e nunca exercitadas
+    - Plano sem freio: 165702 foi de 14 passos (03/12) para 49 (11/12) e 52 na entrega; 17 commits de reabertura ou
+      reescrita no dossiê antigo
+    - `sdd` nova sem uso: nenhuma chamada da skill nas 4 transcrições que existem (12/12 a 14/12); a 165702 só foi
+      migrada no fim. Transcrições antes de 12/12 não existem mais; a evidência do fluxo antigo vem do git
+    - Peso: 9 subpassos com ok antes do código, parada por passo, 3 subagentes por passo e 4 arquivos por tarefa,
+      contra a direção de 13/12 (menos paradas, mais loop). Custo por passo não medido (Pendências)
+    - Acoplamento: repete regras do `CLAUDE.md` (retomada, briefing, commit do vault, escrita) e fixa o vault no
+      `allowed-tools`; como um fluxo entre outros, isso tem de sair
+    - Consequência para o T5: decidir o destino da `sdd` comparando com outro fluxo numa tarefa real, não no papel
   - [ ] T2 - inventário: cada regra do `CLAUDE.md`, `settings.json`, hooks, agentes e skills classificada em
     invariante, processo de um fluxo ou descarte
   - [ ] T3 - mecanismo: `fluxo@<nome>` por sessão, manifesto por fluxo e hook `PreToolUse` na `Skill`

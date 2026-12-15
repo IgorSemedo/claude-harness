@@ -161,7 +161,7 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   `hooks/esforco-registro.sh` estava sem permissão de execução (modo 644; os testes o chamavam por `bash`, o app
   não consegue). Corrigido (modo 755, teste novo que exige execução de todo hook do `settings.json`). A hipótese
   anterior, "o app só carrega hooks no início da sessão", era errada: o lembrete do diário disparou na sessão em
-  que foi registrado. Falta ver o hook gravando sozinho. Primeiro teste real para 14/12: `~/vault/50-Diario/2026-12-14.md`
+  que foi registrado. Confirmado em 15/12 16:10, em sessão nova: o hook gravou sozinho 15 linhas desde 15:53:41, inclusive `task`, `stop` e `prompt` da sessão do teste. Primeiro teste real para 14/12: `~/vault/50-Diario/2026-12-14.md`
   (sem commit).
 - Vault do Windows clonado em `~/vault-windows` (só leitura, nada executado). Análise feita: aproveitar as
   regras do vault (AGENTS.md), pastas numeradas e Modelos, formato do status report, notas de módulo que crescem,
@@ -176,7 +176,7 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   método manual; hoje o equivalente são as mensagens de commit do vault em `tarefas/` (22 commits da 165702 em
   14/12, com PR, 6.3 e retorno no card). A skill os subaproveitou no teste.
 - Diário central construído em 15/12 (ver Decisões e O que existe), passos 1 a 5 feitos. Achado: as transcrições NÃO são fonte confiável nem no dia seguinte (a janela da 168914 de 14/12 achada de manhã sumiu à tarde; o arquivo da sessão hoje só tem 15/12), então hook e diário são as fontes; a transcrição é só último recurso. No teste de 14/12 o agente trouxe a 168914 como card, enquanto o Igor a contou como harness: a pergunta card ou harness passou a ser fixa no Fechamento do `relator`.
-- Depois, numa sessão NOVA: confirmar o hook gravando e rodar o primeiro `/esforco-do-dia` real com o `relator`; em seguida o plano
+- Depois, na sessão nova de 15/12 (hook e lembrete de início já confirmados): rodar o primeiro `/esforco-do-dia` real com o `relator`; em seguida o plano
   da estrutura final do vault (etapa 3 do item Vault como cérebro).
 
 ## Próximos passos
@@ -215,7 +215,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   que já estão nos repositórios do time.
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness.
 - [ ] Vault como cérebro (Decisões de 15/12/2026), em etapas, cada uma com ok:
-  - [~] Esforço e diário: construído em 15/12 (script `diario`, regra no `CLAUDE.md` e no pocock, hooks de lembrete, `relatorio.py`, agente `relator`, skill reescrita). Provado ao vivo: lembretes de início e pós-commit chegaram à sessão; outra sessão escreveu no próprio bloco do diário. Teste com 14/12 (agente geral seguindo o `relator.md`): bullets de 165702 e do harness bateram com o registro manual do Igor; sem tempo nelas, porque 14/12 é anterior ao hook (`HH:MM (a informar)`). Falta: (a) numa sessão NOVA, ver o hook `esforco-registro.sh` gravar sozinho (estava sem permissão de execução até 15/12 15:53) e o `relator` de verdade rodar (esta sessão não o enxerga); (b) um dia inteiro com hook e notas, comparando com o registro manual; (c) medir a adesão (blocos com nota) e só então decidir o hook `Stop`; (d) o intervalo de 60 min e o de 20 min dos lembretes são palpites; (e) dia de transição (hoje): sessão com hook só da tarde perde a manhã, porque `janelas.py` só usa transcrição para sessão sem nenhum evento do hook; (f) o `2026-12-14.md` antigo (saída do teste, formato anterior) foi apagado a pedido do Igor; o status de 14/12 é `2026-12-14-status.md`, sem commit.
+  - [~] Esforço e diário: construído em 15/12 (script `diario`, regra no `CLAUDE.md` e no pocock, hooks de lembrete, `relatorio.py`, agente `relator`, skill reescrita). Provado ao vivo: lembretes de início e pós-commit chegaram à sessão; outra sessão escreveu no próprio bloco do diário. Teste com 14/12 (agente geral seguindo o `relator.md`): bullets de 165702 e do harness bateram com o registro manual do Igor; sem tempo nelas, porque 14/12 é anterior ao hook (`HH:MM (a informar)`). Falta: (a) rodar o `relator` de verdade pela `/esforco-do-dia` (ele já aparece entre os agentes da sessão nova; o hook de tempo gravando sozinho e o lembrete de início chegando foram confirmados em 15/12 16:10; falta ver o lembrete pós-commit nessa sessão); (b) um dia inteiro com hook e notas, comparando com o registro manual; (c) medir a adesão (blocos com nota) e só então decidir o hook `Stop`; (d) o intervalo de 60 min e o de 20 min dos lembretes são palpites; (e) dia de transição (hoje): sessão com hook só da tarde perde a manhã, porque `janelas.py` só usa transcrição para sessão sem nenhum evento do hook; (f) o `2026-12-14.md` antigo (saída do teste, formato anterior) foi apagado a pedido do Igor; o status de 14/12 é `2026-12-14-status.md`, sem commit.
   - [ ] Baixar o vault do Windows e analisar (só leitura, sem executar nada de lá): o que vale aproveitar e o que descartar.
   - [ ] Desenhar a estrutura final e as regras de leitura e escrita (onde escrevo sozinho, onde só a pedido, o que leio), com tag de rollback no `~/vault`.
   - [ ] Migrar `tarefas/`, `projetos/` e `ambientes/` e atualizar as 34 referências (CLAUDE.md, README, fluxo pocock, ambiente, `Explore`, skills), preservando a 168914.

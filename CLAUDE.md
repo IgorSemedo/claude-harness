@@ -120,8 +120,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 
 ## Agentes e modelos
 
-- Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha) e `testador` (roda
-  testes na VM e devolve a contagem e as falhas). Quando usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
+- Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha), `testador` (roda
+  testes na VM e devolve a contagem e as falhas) e `relator` (gera o status report do dia; só pela `/esforco-do-dia`).
+  Quando usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
 - O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é
   aprovar o processo dele. Confirme comigo antes o que foge disso: subagente avulso fora dos pré-aprovados
   e sessões paralelas propostas pelo app.

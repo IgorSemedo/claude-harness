@@ -18,7 +18,7 @@ O `.gitignore` funciona como lista de permissões: ignora tudo e libera só o ha
 | `commands/` | comandos de barra |
 
 Fica **fora** do git: estado da ferramenta (`projects/`, `sessions/`, `cache/`,
-histórico, credenciais) e `notas/`, que guarda detalhes de projetos da empresa.
+histórico, credenciais). Detalhes de projetos da empresa ficam no vault (`~/vault/projetos/`), não aqui.
 
 ## Repositório
 
@@ -81,6 +81,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 14/12/2026 | Na `sdd`, teste e revisão proporcionais ao risco: teste só em item com regra de ramo, cálculo, dinheiro, permissão, segurança ou banco, escrito na sessão principal; `revisor` no passo de risco e na branch inteira antes do PR; suíte completa só no fim. Sai o subagente `escritor-testes` | custo medido de uma revisão (cerca de 732 mil tokens) multiplicado por todo passo, suítes do nexus acima de 20 min, e percepção do Igor de processo lento e caro; a independência do teste fica coberta pela ordem (vermelho antes do código) e pelo `revisor` nos passos de risco |
 | 14/12/2026 | Purga do fluxo de trabalho: sai a `sdd` e tudo que serve só a ela (fluxo pessoal, `tarefa@`, lista de tarefas no início, permissões do vault de tarefas); fica só o harness de ambiente, e um fluxo novo começa do zero. Substitui a decisão de 13/12 de refazer a `sdd` e encerra o T5 e o T6 da reavaliação. Os dados em `~/vault/tarefas/` ficam como histórico | a `sdd` nunca rodou numa tarefa real e o fluxo antigo gerou PRs fora do padrão do time; o Igor prefere desenhar o fluxo novo sem herdar as regras dele |
 | 14/12/2026 | Harness como instalação nova que conhece a máquina: saem também o agente `revisor` e as skills `comentario-card` e `mapear-projeto`; a `padroes-de-codigo` fica desativada (`SKILL.md` renomeado para `SKILL.md.desativada`) até o Igor refazê-la. Na base ficam o `CLAUDE.md`, as regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@` e o mecanismo `fluxo@`. Recuperação pela tag `antes-da-purga` | o Igor quer começar o fluxo de trabalho do zero, testando pacotes da comunidade e fluxos próprios com rollback, sem peças antigas disputando com eles. Ressalva registrada: a recomendação era manter `revisor` e `comentario-card` com ajustes, e as regras de tamanho e molde continuam no `CLAUDE.md` |
+| 15/12/2026 | `notas/` extinta: conhecimento de projeto fica só no vault (`~/vault/projetos/<repo>/`), e o `CLAUDE.md` manda lê-lo em repositório sem harness | a pasta tinha um arquivo, de um repositório que tem harness próprio (nunca lido pela regra), e o dono dela (`mapear-projeto`) saiu na purga; manter criaria terceira raiz de conhecimento de projeto, vetada pela decisão de 12/12 |
 
 ## Continuidade entre sessões
 
@@ -128,7 +129,7 @@ Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 - Obsidian 1.15.1 instalado para ler `~/.claude` e `~/vault`.
 - Próximo passo: avaliar o resultado do teste do `pocock` (seguir até `/to-spec` e `/to-tickets` na 168914, ou
   fixar agente e modelo da `code-review` antes do `/implement`) e decidir se ele vira o fluxo padrão ou se testa o
-  Superpowers em seguida. Pendências abertas: 9, na seção Pendências.
+  Superpowers em seguida. Pendências abertas: 8 mais uma parcial, na seção Pendências.
 - Esperando decisão: nada.
 
 ## Próximos passos
@@ -495,7 +496,7 @@ com o motivo, em vez de sair da lista.
 | `git-vm` guarda o token do Azure DevOps no host (`~/.config/azure-devops/pat`), contra a regra de não centralizar credenciais no host | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Conferir se o `admNcall bd` (CLAUDE.md do nexus) e a sequência manual do `diffBD.php` (ambiente) são o mesmo fluxo | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Decidir se o harness terá o MCP do Playwright para teste em tela | `settings.json` | aberta |
-| `notas/` sem dono depois da purga: a `mapear-projeto`, que escrevia lá, saiu; o `CLAUDE.md` ainda manda ler `notas/<repo>.md` e só existe `notas/nexus.md` (tamanho dos PRs do time, fora do git). Decidir junto: se `notas/` continua (e quem a atualiza) ou vira parte do `vault/projetos/`, e se entra no git. Junta as pendências antigas "notas/ no git" e "fronteira entre notas/ e vault/projetos/". Revisada em 14/12/2026 | `.gitignore`, `CLAUDE.md`, `notas/`, `~/vault/projetos/` | aberta |
+| `notas/` sem dono depois da purga: a `mapear-projeto`, que escrevia lá, saiu; o `CLAUDE.md` ainda manda ler `notas/<repo>.md` e só existe `notas/nexus.md` (tamanho dos PRs do time, fora do git). Decidir junto: se `notas/` continua (e quem a atualiza) ou vira parte do `vault/projetos/`, e se entra no git. Junta as pendências antigas "notas/ no git" e "fronteira entre notas/ e vault/projetos/". Revisada em 14/12/2026 | `.gitignore`, `CLAUDE.md`, `notas/`, `~/vault/projetos/` | resolvida em 15/12/2026: `notas/` extinta; `nexus.md` virou `~/vault/projetos/nexus/tamanho-dos-prs.md` (vault `5f50dcc`) e o `CLAUDE.md` manda ler `~/vault/projetos/<repo>/` em repositório sem harness (`19ef375`). Motivo: o único arquivo era do nexus, que tem harness próprio, então a regra nunca o lia |
 | Criar o remoto do vault (privado, HTTPS com PAT, SHA-1) | `~/vault` | aberta |
 | Bloqueio garantido (`guard-bash` ou `permissions.deny`) para a suíte `testes/phpunit.xml` da nexus, a fila `default` da monitoria e religar cron e worker: hoje só o prompt do `testador` e o `autoMode.environment` protegem, e o `testador` em Haiku ignorou uma instrução de formato no teste | `hooks/guard-bash.sh` | resolvido em 13/12/2026: três regras no `guard-bash`, 24 casos testados e bloqueio conferido ao vivo |
 | Dar ao `Explore` o Bash para buscar com `rg` via ssh na VM: no teste da tarefa 165702 o Grep pelo SSHFS estourou o tempo limite e a busca deixou de provar ausência. Custo: modelo de subagente com terminal (o `guard-bash` vale para ele). Decidir junto com o `testador` | `agents/Explore.md` | resolvido em 13/12/2026: `tools` ganhou só o Bash (sem Edit/Write), com `rg` via ssh na VM e Bash restrito a busca e leitura no prompt; o `guard-bash` vale para ele. Testado na nexus: busca via ssh sem estouro de tempo, os mesmos 4 arquivos de produção do teste anterior; a VM não tem `rg`, o prompt manda cair no `grep -rnI` |

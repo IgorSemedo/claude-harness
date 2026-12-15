@@ -139,3 +139,10 @@ Este arquivo guarda só o que vale em qualquer fluxo. O processo (plano, ritmo, 
 quando commitar, quando revisar, modelo por fase, estado das tarefas) vem do fluxo escolhido na sessão com
 `fluxo@<nome>`, um por pasta em `~/.claude/fluxos/`. Em processo, o fluxo manda; este arquivo só veta o que
 fere uma regra daqui. Sem fluxo escolhido, pergunte qual seguir antes de trabalho que precise de processo.
+
+Protocolo comum a todo fluxo, para iniciar e retomar uma tarefa: `/task [card] - título`, depois
+`fluxo@<nome>`, depois o card (em retomada, "retomar tarefa@card"). Falta algum dos três: diga qual numa linha
+e não comece. O primeiro turno de uma retomada é só o briefing do estado que o fluxo define, e o "Próximo
+passo" desse estado traz o comando seguinte; não crie arquivo de prompt de retomada. Ao fim de cada fase, diga o
+próximo comando. Ao entregar, lembre `/esforco-do-dia` e `/task-end`. O fluxo só acrescenta o que é dele (onde
+mora o estado, quais comandos).

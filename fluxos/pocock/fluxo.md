@@ -21,6 +21,18 @@ consegue chamá-los. Ao fim de cada fase, diga em uma linha qual é o próximo c
 Tarefa pequena (cabe numa sessão, um PR): pode pular `/to-spec` e `/to-tickets` e ir de `/grill-with-docs`
 direto a `/implement`, como a `ask-matt` prevê. Diga quando recomendar isso.
 
+## Iniciar e retomar
+
+Depois do protocolo comum (`/task`, `fluxo@pocock`, card):
+
+- Iniciar: leia o card (só leitura), dê `git fetch` na VM, leia a área do código, crie
+  `~/vault/tarefas/<repo>/tarefa@<card>/estado.md` e proponha o primeiro comando, `/grill-with-docs`. Sugira o
+  Opus para a entrevista, a `/to-spec` e os spikes; o `/implement` roda no modelo padrão.
+- Retomar (inclusive depois de `/clear` entre tickets): leia o `estado.md` e só os arquivos que ele cita
+  (`spec.md`, `issues/`, glossário, ADR). Briefing sem alterar nada: onde parou, o que mudou no repositório desde
+  então e o próximo comando, que vem do "Próximo passo" do estado.
+- Sem card na mensagem, pergunte qual.
+
 ## Agent skills
 
 Configuração que o `/setup-matt-pocock-skills` gravaria no repositório. Não rode o setup: os repositórios do
@@ -56,7 +68,7 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
 - Estado: `estado.md` na pasta da tarefa, no formato da seção "Continuidade entre sessões" do README do
   harness, atualizado no mesmo turno ao fim de cada fase e de cada ticket (decisões com o porquê, onde parou,
   próximo comando). Na entrevista, antes do `/to-spec`, é ele que guarda os fatos e as decisões.
-- Retomada: depois de `fluxo@pocock`, pergunte o card se eu não disser e leia o `estado.md` dele antes de agir.
+- Retomada: ver Iniciar e retomar.
 - Antes de ler o código da área, `git fetch` no repositório (via ssh na VM).
 - Vault: ao fim de cada fase, commit no `~/vault` só dos arquivos da tarefa.
 - Tamanho: ticket que passar do tamanho de PR do time volta para o `/to-tickets` dividir.
@@ -76,3 +88,8 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   com a pergunta e o critério de resposta escritos antes. O resultado entra na spec como decisão.
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
+
+## Fim
+
+Ticket pronto: `/pr` para o texto e, ao fechar a tarefa, `/retro`. Lembre `/esforco-do-dia` (Time Log do card) e
+`/task-end`. Marque o `estado.md` como encerrado (Próximo passo "Nenhum").

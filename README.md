@@ -44,6 +44,20 @@ Uma falha do agente, a menor mudança no lugar certo, um commit sem pedir. O pus
   uma linha em O que existe, com onde mora e o que faz; o detalhe de como foi feito fica no git. Passo que só
   corrigiu texto ou defeito não entra. Os Próximos passos guardam só o que está aberto.
 
+## Contrato de um fluxo
+
+Todo `fluxos/<nome>/fluxo.md` segue as mesmas seções, para os fluxos ficarem iguais de usar. O protocolo de
+iniciar e retomar (`/task`, `fluxo@<nome>`, card) é global, está no `CLAUDE.md` e não se repete aqui.
+
+1. Fases: cada uma com o comando que a roda; ao fim, a sessão diz o próximo comando.
+2. Iniciar e retomar: só o que é do fluxo (o que ler primeiro, onde mora o estado, quando sugerir o Opus).
+3. Estado: arquivo, pasta e formato (seção Continuidade entre sessões), atualizado no mesmo turno de cada fase.
+4. Reforços: regras que o pacote não traz, uma linha cada, com o comando onde atuam.
+5. Adaptações ao `CLAUDE.md`: onde o pacote conflita com as regras gerais; vale o `CLAUDE.md`.
+6. Fim: entrega, retro e o lembrete do esforço.
+
+Mais o `manifesto.json` com as skills do fluxo (prefixo de plugin aceito). O `fluxo.md` do `pocock` é o exemplo.
+
 ## Instalar em outra máquina
 
 Não substitua a pasta `~/.claude` de lá, porque ela tem o estado daquela instalação.
@@ -76,6 +90,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 15/12/2026 | Sem script nem token no host para git nas VMs: `~/projetos/ferramentas/git-vm` e o arquivo do PAT saem; a primeira operação com o remoto no dia é o `git fetch` que o Igor roda num terminal, e o cache de 10 h da VM serve ao ssh do Claude depois. Regra registrada em `ambientes/selbetti-desenvolvimento.md` (`410b112`) | o script só existia para o Claude autenticar sem o cache; o cache já cobre o uso (conferido com `git ls-remote` por ssh na nexus), e o token em texto puro no host ia contra a regra de não centralizar credenciais. Ressalva: monitoria não conferida (VM sem rota) |
 | 15/12/2026 | O modelo padrão das sessões novas é definido pela organização e não é o Opus; o harness não o altera (nem `settings.json`, nem troca de modelo da sessão). Em tarefa que exige raciocínio, o agente sugere o Opus com `/model` e a troca é minha. Regra no `CLAUDE.md` (`ded30c9`). A chave `model: opus` do `settings.json` e a decisão de 13/12 sobre modelos (Opus na sessão, `CLAUDE_CODE_SUBAGENT_MODEL`) ficam desatualizadas e entram na classificação das Decisões | a organização fixou o padrão e eu não quero brigar com ele; o Opus continua valendo onde o raciocínio compensa o custo. Evidência local: esta sessão rodou em Sonnet com `model: opus` no `settings.json`; o mecanismo da organização não aparece em `policy-limits.json` |
 | 15/12/2026 | Seção Reforços no `fluxos/pocock/fluxo.md`, com 5 regras que o plugin não traz: critério de aceite com exemplo concreto, tabela de cobertura decisão para ticket (com escopo congelado depois do ok), premissa não validada marcada na spec e nos tickets, spike para risco que só se resolve rodando, e condições de parada no `/implement`. Descartado: mais fases ou paradas | o `ask-matt` e as skills deixam de fora o critério verificável e a rastreabilidade (práticas de Specification by Example e do `/analyze` do Spec Kit); evidência de plano sem freio na 165702 (14 para 52 passos) e do risco da voz aberto na 168914. A `sdd` antiga falhou por excesso de cerimônia, então cada regra é de uma linha. Ainda não exercitadas: medir no primeiro ticket real |
+| 15/12/2026 | Protocolo global de iniciar e retomar tarefa no `CLAUDE.md` (`/task`, `fluxo@<nome>`, card; briefing sem alterar nada na retomada; sem arquivo de prompt de retomada; próximo comando ao fim de cada fase; lembrete de `/esforco-do-dia` e `/task-end` ao entregar) e contrato de fluxo no README (6 seções iguais em todo `fluxo.md`). O `pocock` ganhou Iniciar e retomar e Fim. Descartado: arquivo modelo em `fluxos/`, porque o contrato só interessa a quem cria fluxo, que está em sessão de harness e já lê o README | padronizar o início e a retomada para eu não lembrar sequência diferente por fluxo; o `proxima-sessao.md` da 168914 era escrito à mão e repetia o `estado.md`. Não verificado: se `/task` e `fluxo@` sobrevivem a um `/clear` (assumo que precisam ser repetidos) |
 
 ## Continuidade entre sessões
 

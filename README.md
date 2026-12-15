@@ -148,19 +148,28 @@ guarda este README antes do enxugamento de 15/12/2026).
 
 ## Onde parou
 
-Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
+Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
 - O que o harness já tem está na seção O que existe.
-- Fluxos: `org` (manifesto vazio, esperando o plugin da organização) e `pocock` (plugin `mattpocock-skills` 1.3.2,
-  instalado pelo marketplace do autor). Ver Próximos passos, "Primeiro fluxo da comunidade".
-- Teste do `pocock` na tarefa 168914 feito até a entrevista (`/grill-with-docs`); estado da tarefa em
-  `~/vault/tarefas/nexus/tarefa@168914/estado.md`, parada antes do `/to-spec`. O `fluxo.md` já recebeu as
-  correções do teste. A cópia 1.2.3 do plugin instalada pelo app deve ter sido removida pelo Igor (conferir).
-- Obsidian 1.15.1 instalado para ler `~/.claude` e `~/vault`.
-- Próximo passo: avaliar o resultado do teste do `pocock` (seguir até `/to-spec` e `/to-tickets` na 168914, ou
-  fixar agente e modelo da `code-review` antes do `/implement`) e decidir se ele vira o fluxo padrão ou se testa o
-  Superpowers em seguida. Pendências abertas: 7 mais uma parcial, na seção Pendências.
-- Esperando decisão: nada.
+- Sessão de 15/12 (tarefa `[000] - analise e melhoria de harness`): README enxugado de 68,7 para cerca de 28 KB
+  (tag `readme-completo` guarda o original), `notas/` e `git-vm` extintos, modelo padrão da organização
+  registrado, 5 Reforços no fluxo `pocock`, protocolo global de iniciar e retomar, vault como cérebro (sem
+  remoto) e o registro de tempo (ver Decisões de 15/12 e o item Esforço em Próximos passos).
+- Registro de tempo: hook, `janelas.py` (9 testes) e skill prontos e commitados. O hook NÃO foi visto gravando:
+  a sessão foi aberta antes de ele ser registrado, e o app parece carregar hooks só no início da sessão
+  (hipótese não confirmada; `~/.local/state/claude-esforco/` não existia). Compact não recarrega hooks: só uma
+  sessão nova confirma. Primeiro teste real feito para 14/12: `~/vault/50-Diario/2026-12-14.md` (sem commit).
+- Vault do Windows clonado em `~/vault-windows` (só leitura, nada executado). Análise feita: aproveitar as
+  regras do vault (AGENTS.md), pastas numeradas e Modelos, formato do status report, notas de módulo que crescem,
+  checklist de impacto de legado e testes de hook versionados; descartar a skill `demanda` (é a `sdd` de novo),
+  instaladores, hook de push em perl, `ai-config/` dentro do vault e o ambiente de casa.
+- Fluxos: `org` (manifesto vazio, esperando o plugin da organização) e `pocock` (plugin `mattpocock-skills` 1.3.2).
+  Tarefa 168914 parada antes do `/to-spec`, esperando a resposta da Julia (comentário 20144628); o estado está em
+  `~/vault/tarefas/nexus/tarefa@168914/estado.md`.
+- Próximo passo: o Igor decide se a `esforco-do-dia` passa a ler `git -C ~/.claude log` como fonte do bloco
+  "Sem card: Harness" (recomendado: sim). Depois, numa sessão NOVA, confirmar o hook gravando e o primeiro
+  `/esforco-do-dia` real; em seguida o plano da estrutura final do vault (etapa 3 do item Vault como cérebro).
+- Esperando decisão: incluir o git do harness como fonte da `esforco-do-dia`.
 
 ## Próximos passos
 
@@ -198,7 +207,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   que já estão nos repositórios do time.
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness.
 - [ ] Vault como cérebro (Decisões de 15/12/2026), em etapas, cada uma com ok:
-  - [~] Esforço: pronto e testado em teste unitário; falta ver o hook gravar ao vivo e o primeiro `/esforco-do-dia` real (ver Decisões de 15/12).
+  - [~] Esforço: pronto e testado em teste unitário; falta, numa sessão nova, ver o hook gravar ao vivo e rodar o primeiro `/esforco-do-dia` de um dia com hook. Teste de 14/12 feito sem hook (só transcrição): dia com pouco tempo registrado, porque as transcrições da manhã não existem mais. Lacuna: a skill não lê o git do harness; incluir `git -C ~/.claude log` para o bloco "Sem card: Harness" (aguarda o ok do Igor).
   - [ ] Baixar o vault do Windows e analisar (só leitura, sem executar nada de lá): o que vale aproveitar e o que descartar.
   - [ ] Desenhar a estrutura final e as regras de leitura e escrita (onde escrevo sozinho, onde só a pedido, o que leio), com tag de rollback no `~/vault`.
   - [ ] Migrar `tarefas/`, `projetos/` e `ambientes/` e atualizar as 34 referências (CLAUDE.md, README, fluxo pocock, ambiente, `Explore`, skills), preservando a 168914.

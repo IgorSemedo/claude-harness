@@ -177,8 +177,9 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   método manual; hoje o equivalente são as mensagens de commit do vault em `tarefas/` (22 commits da 165702 em
   14/12, com PR, 6.3 e retorno no card). A skill os subaproveitou no teste.
 - Diário central construído em 15/12 (ver Decisões e O que existe), passos 1 a 5 feitos. Achado: as transcrições NÃO são fonte confiável nem no dia seguinte (a janela da 168914 de 14/12 achada de manhã sumiu à tarde; o arquivo da sessão hoje só tem 15/12), então hook e diário são as fontes; a transcrição é só último recurso. No teste de 14/12 o agente trouxe a 168914 como card, enquanto o Igor a contou como harness: a pergunta card ou harness passou a ser fixa no Fechamento do `relator`.
-- Depois, na sessão nova de 15/12 (hook e lembrete de início já confirmados): rodar o primeiro `/esforco-do-dia` real com o `relator`; em seguida o plano
-  da estrutura final do vault (etapa 3 do item Vault como cérebro).
+- Fim do dia 15/12: feitos hoje, com commit: testes do `guard-bash.sh` em `hooks/testes/` (89 comandos), revisores da `code-review` do pocock fixados em `general-purpose` e `sonnet`, Decisão do glossário e ADR no nível do repo (no vault), hook de tempo e lembrete de início confirmados ao vivo. Item 3 e 4 fechados, menos o que depende de ticket real.
+- Desenho da estrutura do vault: PROPOSTO e aguardando o ok do Igor (resumo no item Vault como cérebro, em Próximos passos). Não migrar nada antes do ok. A migração exige a sessão da 168914 parada: ela escreve em `~/vault/tarefas/nexus/tarefa@168914/`. A tarefa teve a Julia respondendo as 8 dúvidas em 15/12 (pelo diário); conferir no `estado.md` onde ela está.
+- Para amanhã, nesta ordem: (1) briefing com `harness@`; (2) o Igor aprova ou ajusta o desenho do vault (a objeção provável é `10-Tarefas` no lugar de `10-Projetos`); (3) com o ok, tag `antes-da-reorganizacao`, migração e troca das referências (refazer a contagem: medi 16 ocorrências em 10 arquivos, não 34); (4) ver o lembrete pós-commit do diário chegar (não chegou hoje, possível supressão pela regra de 20 minutos); (5) o `/esforco-do-dia` de hoje foi rodado ao fim do dia, conferir `~/vault/50-Diario/2026-12-15-status.md`. Pendentes de prioridade baixa: testes dos outros 6 hooks.
 
 ## Próximos passos
 

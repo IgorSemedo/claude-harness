@@ -122,6 +122,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   e sessões paralelas propostas pelo app.
 - Cada subagente tem um objetivo único, recortado por responsabilidade e nunca por tecnologia.
   Consolide os resultados antes de seguir.
+- O modelo padrão das sessões é definido pela organização e não é o Opus. Não o altere (nem `settings.json`,
+  nem troca de modelo da sessão). Em tarefa que exige raciocínio (desenho, decisão, análise, depuração difícil),
+  sugira numa linha trocar para o Opus com `/model`; a troca é minha.
 
 ## Proibições
 

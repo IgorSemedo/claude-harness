@@ -91,5 +91,9 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
 
 ## Fim
 
+Diário: uma nota ao fim de cada fase (`/grill-with-docs`, `/to-spec`, `/to-tickets`), de cada ticket do `/implement`
+e do `/pr`, no mesmo turno em que atualiza o `estado.md`. O estado guarda só o progresso da tarefa; o registro do que
+foi feito e quando vai para o diário.
+
 Ticket pronto: `/pr` para o texto e, ao fechar a tarefa, `/retro`. Lembre `/esforco-do-dia` (Time Log do card) e
 `/task-end`. Marque o `estado.md` como encerrado (Próximo passo "Nenhum").

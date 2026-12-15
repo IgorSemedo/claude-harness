@@ -67,9 +67,13 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   nova (o hook recarrega o estado), ou o `/compact` se eu preferir continuar aqui; o foco do resumo vem
   do hook `PreCompact`.
 - `harness@` carrega o estado do harness na hora. É atalho, não obrigação.
-- O tempo de cada sessão é gravado por hook, sem eu pedir. Quando eu avisar que vou parar (almoço, fim do dia) ou
-  uma tarefa for entregue, lembre numa linha de rodar `/esforco-do-dia`, que grava o registro do dia em
-  `~/vault/50-Diario/` para eu copiar para o Time Log do card. Não rode sem eu pedir.
+- Cada sessão anota o que faz no diário do dia, sem eu pedir: ao fim de cada fase, ticket ou entrega, no mesmo turno
+  em que atualiza o estado, rode `python3 ~/.claude/skills/esforco-do-dia/diario.py "<bullet>"`. O bullet é uma frase, em
+  primeira pessoa e no passado, com o resultado primeiro (e o motivo, se houver), no vocabulário do produto, sem hash,
+  arquivo, número de passo, ticket nem ADR (o script recusa e diz por quê). Análise e decisão sem commit também entram.
+  O tempo é gravado por hook. Quando eu avisar que vou parar (almoço, fim do dia) ou uma tarefa for entregue, lembre
+  numa linha de rodar `/esforco-do-dia`, que valida o diário e grava o status report para eu copiar para o Time Log
+  do card. Não rode sem eu pedir.
 - A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
   trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
 
@@ -145,5 +149,5 @@ Protocolo comum a todo fluxo, para iniciar e retomar uma tarefa: `/task [card] -
 `fluxo@<nome>`, depois o card (em retomada, "retomar tarefa@card"). Falta algum dos três: diga qual numa linha
 e não comece. O primeiro turno de uma retomada é só o briefing do estado que o fluxo define, e o "Próximo
 passo" desse estado traz o comando seguinte; não crie arquivo de prompt de retomada. Ao fim de cada fase, diga o
-próximo comando. Ao entregar, lembre `/esforco-do-dia` e `/task-end`. O fluxo só acrescenta o que é dele (onde
+próximo comando. Ao entregar, anote no diário e lembre `/esforco-do-dia` e `/task-end`. O fluxo só acrescenta o que é dele (onde
 mora o estado, quais comandos).

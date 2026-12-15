@@ -54,7 +54,7 @@ iniciar e retomar (`/task`, `fluxo@<nome>`, card) é global, está no `CLAUDE.md
 3. Estado: arquivo, pasta e formato (seção Continuidade entre sessões), atualizado no mesmo turno de cada fase.
 4. Reforços: regras que o pacote não traz, uma linha cada, com o comando onde atuam.
 5. Adaptações ao `CLAUDE.md`: onde o pacote conflita com as regras gerais; vale o `CLAUDE.md`.
-6. Fim: entrega, retro e o lembrete do esforço.
+6. Fim: quando anotar no diário, entrega, retro e o lembrete do esforço.
 
 Mais o `manifesto.json` com as skills do fluxo (prefixo de plugin aceito). O `fluxo.md` do `pocock` é o exemplo.
 
@@ -172,7 +172,7 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   O `andamento.md` antigo (diário com hora por passo, `~/projetos/claude/tasks/nexus/task@*`) era a fonte do
   método manual; hoje o equivalente são as mensagens de commit do vault em `tarefas/` (22 commits da 165702 em
   14/12, com PR, 6.3 e retorno no card). A skill os subaproveitou no teste.
-- Diário central aprovado pelo Igor em 15/12 (ver Decisões): sessões escrevem o próprio bloco, o `relator` valida e gera o status report; os 4 ajustes antigos da `esforco-do-dia` entram nele. Passo 2 feito (script `diario`). Próximo passo: o passo 3 do item Esforço e diário (regra no `CLAUDE.md` e no `Fim` do pocock).
+- Diário central aprovado pelo Igor em 15/12 (ver Decisões): sessões escrevem o próprio bloco, o `relator` valida e gera o status report; os 4 ajustes antigos da `esforco-do-dia` entram nele. Passos 2 e 3 feitos (script `diario`; regra no `CLAUDE.md` e no `Fim` do pocock). Próximo passo: o passo 4 do item Esforço e diário (hooks de lembrete, no início da sessão e após `git commit`).
 - Depois, numa sessão NOVA: confirmar o hook gravando e o primeiro `/esforco-do-dia` real; em seguida o plano
   da estrutura final do vault (etapa 3 do item Vault como cérebro).
 
@@ -212,7 +212,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   que já estão nos repositórios do time.
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness.
 - [ ] Vault como cérebro (Decisões de 15/12/2026), em etapas, cada uma com ok:
-  - [~] Esforço e diário: hook, `janelas.py` e skill prontos, mas o hook nunca foi visto gravando (sessão aberta antes do registro; só uma sessão nova prova). Decisão de 15/12 do diário central, um passo por turno, cada um com teste e commit: (1) decisão no README (feito); (2) script `diario` em `skills/esforco-do-dia/` (feito: 11 testes com HOME falso, incluindo 24 escritas simultâneas de 2 sessões, e uso real nesta sessão; permissão no `settings.json`; o cabeçalho do bloco usa a primeira mensagem do hook e, sem hook, a hora da primeira nota); (3) regra no `CLAUDE.md` e no `Fim` do pocock, uma nota por fase; (4) hooks de lembrete (início da sessão e `PostToolUse` após `git commit`); (5) agente `relator` e skill de fim de dia, com fallback, validação, medição de adesão e os 4 ajustes antigos, e inclusão do `relator` nos agentes pré-aprovados do `CLAUDE.md` (decisão do Igor); depois regravar `2026-12-14.md` para comparar com o registro manual. Hook `Stop` que cobra a nota: só se a adesão medida ficar baixa (limite de cerca de 80% é premissa).
+  - [~] Esforço e diário: hook, `janelas.py` e skill prontos, mas o hook nunca foi visto gravando (sessão aberta antes do registro; só uma sessão nova prova). Decisão de 15/12 do diário central, um passo por turno, cada um com teste e commit: (1) decisão no README (feito); (2) script `diario` em `skills/esforco-do-dia/` (feito: 11 testes com HOME falso, incluindo 24 escritas simultâneas de 2 sessões, e uso real nesta sessão; permissão no `settings.json`; o cabeçalho do bloco usa a primeira mensagem do hook e, sem hook, a hora da primeira nota); (3) regra no `CLAUDE.md` e no `Fim` do pocock, uma nota por fase (feito); (4) hooks de lembrete (início da sessão e `PostToolUse` após `git commit`); (5) agente `relator` e skill de fim de dia, com fallback, validação, medição de adesão e os 4 ajustes antigos, e inclusão do `relator` nos agentes pré-aprovados do `CLAUDE.md` (decisão do Igor); depois regravar `2026-12-14.md` para comparar com o registro manual. Hook `Stop` que cobra a nota: só se a adesão medida ficar baixa (limite de cerca de 80% é premissa).
   - [ ] Baixar o vault do Windows e analisar (só leitura, sem executar nada de lá): o que vale aproveitar e o que descartar.
   - [ ] Desenhar a estrutura final e as regras de leitura e escrita (onde escrevo sozinho, onde só a pedido, o que leio), com tag de rollback no `~/vault`.
   - [ ] Migrar `tarefas/`, `projetos/` e `ambientes/` e atualizar as 34 referências (CLAUDE.md, README, fluxo pocock, ambiente, `Explore`, skills), preservando a 168914.

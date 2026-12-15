@@ -67,8 +67,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   nova (o hook recarrega o estado), ou o `/compact` se eu preferir continuar aqui; o foco do resumo vem
   do hook `PreCompact`.
 - `harness@` carrega o estado do harness na hora. É atalho, não obrigação.
-- Quando eu avisar que vou parar (almoço, fim do dia) ou uma tarefa for entregue, lembre numa linha que o
-  esforço do período vai para o Time Log do card (`/esforco-do-dia`). Montar o texto só quando eu pedir.
+- O tempo de cada sessão é gravado por hook, sem eu pedir. Quando eu avisar que vou parar (almoço, fim do dia) ou
+  uma tarefa for entregue, lembre numa linha de rodar `/esforco-do-dia`, que grava o registro do dia em
+  `~/vault/50-Diario/` para eu copiar para o Time Log do card. Não rode sem eu pedir.
 - A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
   trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
 

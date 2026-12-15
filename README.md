@@ -187,18 +187,13 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
 - [~] Primeiro fluxo da comunidade: testar o `pocock` numa tarefa real de ponta a ponta
   - Feito: plugin instalado (1.3.2), `fluxos/pocock/` criado e testado até a entrevista na tarefa 168914; o
     `fluxo.md` já recebeu as correções do teste.
-  - [ ] Numa sessão nova com `fluxo@pocock`: conferir o nome real das skills no manifesto, o formato de
-    `tool_input.skill` no hook da `Skill` e seguir até `/to-spec` e `/to-tickets` na 168914.
+  - [~] Numa sessão nova com `fluxo@pocock`: seguir até `/to-spec` e `/to-tickets` na 168914 (a sessão da tarefa está nisso; não mexo). Conferido em 15/12: as 7 skills do `fluxo.md` existem no plugin 1.3.2 (`grill-with-docs`, `to-spec`, `to-tickets`, `implement`, `retro` com `disable-model-invocation`, só por barra; `pr`, `code-review` normais); falta ver o formato de `tool_input.skill` no hook da `Skill`.
   - [ ] Decidir se o `pocock` vira o fluxo padrão ou se o Superpowers é testado em seguida. Superpowers é o
     segundo da lista: plugin, mas injeta a `using-superpowers` em toda sessão, impõe TDD para todo código
     (contra teste proporcional ao risco) e grava planos em `docs/superpowers/`, que entrariam no PR do time.
     Spec Kit, OpenSpec e BMAD gravam pastas e skills no repositório; o GSD traz hooks que disputam com os nossos.
-  - [ ] Medir as 5 regras da seção Reforços do `fluxo.md` no primeiro ticket real: quais o agente seguiu, quais
+  - [ ] Medir as 6 regras da seção Reforços (a dos revisores da `code-review` entrou em 15/12) do `fluxo.md` no primeiro ticket real: quais o agente seguiu, quais
     geraram ruído e se alguma precisa virar mais curta ou sair.
-  - [ ] Fixar agente e modelo da `code-review` do `pocock` antes do `/implement`: ela despacha 2 subagentes sem
-    nomear o tipo (provavelmente `general-purpose`, que herda o modelo da sessão); proposta: `Explore` para fatos e
-    revisores com `sonnet`.
-  - [ ] Conferir se a cópia 1.2.3 do plugin, instalada pelo app, foi removida (duplicaria as skills).
 - [~] Fluxo da organização (`org`): em espera desde 14/12/2026 porque os devs do plugin Fluxo SDD pediram para não
   usá-lo ainda. Falta conferir numa sessão nova com `fluxo@org` (`/context`) que o `fluxo.md` entra; subagente não
   serve de prova, recebe o `CLAUDE.md` do início da sessão que o criou. O manifesto está sem skills até o plugin voltar.

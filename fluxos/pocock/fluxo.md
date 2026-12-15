@@ -86,6 +86,9 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   validada", e o ticket que depende dela leva a mesma marca e o nome da dúvida.
 - Spike (antes do `/to-tickets`): risco técnico que só se resolve rodando vira spike curto na VM com a `prototype`,
   com a pergunta e o critério de resposta escritos antes. O resultado entra na spec como decisão.
+- Revisores (`code-review`): os 2 subagentes (Standards e Spec) saem com `subagent_type` `general-purpose` e `model`
+  `sonnet`, para não herdarem o Opus quando eu troquei a sessão para ele. Cada um traz o diff e as fontes no prompt;
+  eu confiro o trecho citado antes de afirmar.
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 

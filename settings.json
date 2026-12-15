@@ -42,7 +42,6 @@
       "Bash(sudo:*)"
     ]
   },
-  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {

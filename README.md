@@ -151,7 +151,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
 - O que o harness já tem está na seção O que existe.
-- Sessão de 15/12 (tarefa `[000] - analise e melhoria de harness`): README enxugado de 68,7 para cerca de 28 KB
+- Sessão de 15/12 (tarefa `[000] - analise e melhoria de harness`): README enxugado de 68,7 para cerca de 31 KB
   (tag `readme-completo` guarda o original), `notas/` e `git-vm` extintos, modelo padrão da organização
   registrado, 5 Reforços no fluxo `pocock`, protocolo global de iniciar e retomar, vault como cérebro (sem
   remoto) e o registro de tempo (ver Decisões de 15/12 e o item Esforço em Próximos passos).

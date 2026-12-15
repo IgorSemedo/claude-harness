@@ -114,14 +114,31 @@ Hooks que mantêm isso sem depender de alguém lembrar:
 | Início da sessão e depois do compact | `SessionStart` | início: lembra `fluxo@` e `harness@`, sem carregar estado; depois do compact: reinjeta o fluxo da sessão e o README do harness, se foi o item ativo |
 | Fim do turno (adiado) | `Stop` | houve edição e o estado do item ativo não foi atualizado: impede o encerramento uma vez e manda atualizar |
 
+## O que existe
+
+O que já foi feito e está em uso, para a sessão não propor refazer. Instalação nova que conhece a máquina; o que
+saiu na purga de 14/12/2026 está na tag `antes-da-purga`. O como foi feito fica no git (tag `readme-completo`
+guarda este README antes do enxugamento de 15/12/2026).
+
+| O quê | Onde | O que faz |
+|---|---|---|
+| Regras gerais e de segurança | `CLAUDE.md` (138 linhas) | postura, comunicação, continuidade, código, git, proibições; o processo é do fluxo da sessão |
+| Proteção de comandos | `hooks/guard-bash.sh` | bloqueia force-push em qualquer forma, leitura de `.env` e do token do Azure DevOps (inclusive via ssh), a suíte `testes/phpunit.xml` da nexus e a fila `default`, o cron e o worker da monitoria; devolve "ask" para todo push |
+| Permissões | `settings.json` | `deny` de segredos e force-push, `ask` de push, instalação e `sudo`, `allow` de git de leitura, `add`, `commit` e phpunit da monitoria; atribuição de commit e PR vazia; modelo Opus |
+| Avisos de escrita | `hooks/format.sh`, `hooks/travessao.sh` | formata só onde o projeto já formata; avisa travessão gravado por Write ou Edit |
+| Escolha de fluxo | `hooks/estado-prompt.sh`, `fluxo-lib.sh`, `fluxo-skill.sh`, `fluxos/` | `fluxo@<nome>` fixa um fluxo por sessão e injeta o `fluxo.md`; skill de outro fluxo é negada; fluxos: `pocock` (plugin `mattpocock-skills`) e `org` (manifesto vazio, esperando o plugin da organização) |
+| Continuidade | `hooks/estado-prompt.sh`, `estado-inicio.sh`, `estado-compact.sh` | `harness@` carrega este README; o início lembra `fluxo@` e `harness@`; o compact reinjeta o fluxo e o README e imprime o foco do resumo |
+| Subagentes | `agents/Explore.md`, `agents/testador.md` | `Explore`: busca com `rg` e `grep` via ssh na VM (Sonnet, medium); `testador`: roda testes na VM e devolve contagem e falhas (Haiku) |
+| Regras do ambiente selbetti | `ambientes/selbetti-desenvolvimento.md` | carregadas pelo link `~/projetos/CLAUDE.md` ao ler arquivos sob `~/projetos`: VMs, git via ssh e cache de credencial, proibições de deploy e banco |
+| Vault | `~/vault` (git local, sem remoto) | infraestrutura (`ambientes/`), visão dos projetos (`projetos/`), estado das tarefas e pendências (`tarefas/`); aberto no Obsidian |
+| Skills comuns | `skills/esforco-do-dia`, `skills/padroes-de-codigo` | `esforco-do-dia` monta o texto do Time Log a partir dos commits e do vault; `padroes-de-codigo` está desativada (`SKILL.md.desativada`) até o Igor refazê-la |
+| Notificação | `settings.json` | `notify-send` quando o Claude precisa de atenção |
+
 ## Onde parou
 
 Atualizado em 14/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
-- O harness é uma instalação nova que conhece a máquina: `CLAUDE.md` só com regras gerais e de segurança,
-  regras de ambiente, `Explore`, `testador`, hooks de segurança, `harness@`, o mecanismo `fluxo@` (um fluxo por
-  sessão, skill de outro fluxo negada) e a skill comum `esforco-do-dia` (texto do Time Log). A `padroes-de-codigo`
-  está desativada (o Igor vai refazê-la). O que saiu na purga está na tag `antes-da-purga`.
+- O que o harness já tem está na seção O que existe.
 - Fluxos: `org` (manifesto vazio, esperando o plugin da organização) e `pocock` (plugin `mattpocock-skills` 1.3.2,
   instalado pelo marketplace do autor). Ver Próximos passos, "Primeiro fluxo da comunidade".
 - Teste do `pocock` na tarefa 168914 feito até a entrevista (`/grill-with-docs`); estado da tarefa em

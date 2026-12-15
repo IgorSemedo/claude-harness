@@ -226,6 +226,7 @@ histórico, e a decisão que importar vai para Decisões.
 
 | Pendência | Onde | Situação |
 |---|---|---|
+| Analisar por que o `/esforco-do-dia` vai ao Azure DevOps (passo 2 da skill: `wit_work_item` `get_batch` para o título oficial de cada card) se o diário local do vault já traz as anotações do dia e o título que a `/task` gravou no bloco. Perguntas: o título do bloco basta? o Azure serve só para conferir o título? vale tirar o passo e deixar a consulta opcional? Origem: primeiro `/esforco-do-dia` real, 15/12/2026 | `skills/esforco-do-dia/SKILL.md` | aberta, só análise (nada alterado) |
 | Conferir se o `admNcall bd` (CLAUDE.md do nexus) e a sequência manual do `diffBD.php` (ambiente) são o mesmo fluxo | `ambientes/selbetti-desenvolvimento.md` | aberta |
 | Decidir se o harness terá o MCP do Playwright para teste em tela | `settings.json` | aberta |
 | Lembrete: o vault não tem backup (sem remoto, decisão de 15/12/2026). Reavaliar quando o cérebro tiver conteúdo que não se refaz; a estratégia do `Trabalho/` está no `README.md` do vault | `~/vault/README.md` | aberta, adiada por decisão |

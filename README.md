@@ -157,10 +157,12 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   (tag `readme-completo` guarda o original), `notas/` e `git-vm` extintos, modelo padrão da organização
   registrado, 5 Reforços no fluxo `pocock`, protocolo global de iniciar e retomar, vault como cérebro (sem
   remoto) e o registro de tempo (ver Decisões de 15/12 e o item Esforço em Próximos passos).
-- Registro de tempo: hook, `janelas.py` (9 testes) e skill prontos e commitados. O hook NÃO foi visto gravando:
-  a sessão foi aberta antes de ele ser registrado, e o app parece carregar hooks só no início da sessão
-  (hipótese não confirmada; `~/.local/state/claude-esforco/` não existia). Compact não recarrega hooks: só uma
-  sessão nova confirma. Primeiro teste real feito para 14/12: `~/vault/50-Diario/2026-12-14.md` (sem commit).
+- Registro de tempo: hook, `janelas.py` (9 testes) e skill prontos. O hook nunca gravou até 15/12 15:53 porque
+  `hooks/esforco-registro.sh` estava sem permissão de execução (modo 644; os testes o chamavam por `bash`, o app
+  não consegue). Corrigido (modo 755, teste novo que exige execução de todo hook do `settings.json`). A hipótese
+  anterior, "o app só carrega hooks no início da sessão", era errada: o lembrete do diário disparou na sessão em
+  que foi registrado. Falta ver o hook gravando sozinho. Primeiro teste real para 14/12: `~/vault/50-Diario/2026-12-14.md`
+  (sem commit).
 - Vault do Windows clonado em `~/vault-windows` (só leitura, nada executado). Análise feita: aproveitar as
   regras do vault (AGENTS.md), pastas numeradas e Modelos, formato do status report, notas de módulo que crescem,
   checklist de impacto de legado e testes de hook versionados; descartar a skill `demanda` (é a `sdd` de novo),
@@ -213,7 +215,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   que já estão nos repositórios do time.
 - [ ] Corrigir no guia publicado a premissa de que os projetos não têm harness.
 - [ ] Vault como cérebro (Decisões de 15/12/2026), em etapas, cada uma com ok:
-  - [~] Esforço e diário: hook, `janelas.py` e skill prontos, mas o hook nunca foi visto gravando (sessão aberta antes do registro; só uma sessão nova prova). Decisão de 15/12 do diário central, um passo por turno, cada um com teste e commit: (1) decisão no README (feito); (2) script `diario` em `skills/esforco-do-dia/` (feito: 11 testes com HOME falso, incluindo 24 escritas simultâneas de 2 sessões, e uso real nesta sessão; permissão no `settings.json`; o cabeçalho do bloco usa a primeira mensagem do hook e, sem hook, a hora da primeira nota); (3) regra no `CLAUDE.md` e no `Fim` do pocock, uma nota por fase (feito); (4) hooks de lembrete (início da sessão e `PostToolUse` após `git commit`) (feito: `hooks/diario-lembrete.sh`, 8 testes; NÃO verificado ao vivo: o contexto do `PostToolUse` chegar à sessão, só numa sessão nova; intervalo de 20 minutos é palpite); (5) agente `relator` e skill de fim de dia, com fallback, validação, medição de adesão e os 4 ajustes antigos, e inclusão do `relator` nos agentes pré-aprovados do `CLAUDE.md` (decisão do Igor); depois regravar `2026-12-14.md` para comparar com o registro manual. Hook `Stop` que cobra a nota: só se a adesão medida ficar baixa (limite de cerca de 80% é premissa).
+  - [~] Esforço e diário: hook, `janelas.py` e skill prontos, mas o hook nunca gravou por falta de permissão de execução (corrigido em 15/12, falta vê-lo gravar sozinho). Decisão de 15/12 do diário central, um passo por turno, cada um com teste e commit: (1) decisão no README (feito); (2) script `diario` em `skills/esforco-do-dia/` (feito: 11 testes com HOME falso, incluindo 24 escritas simultâneas de 2 sessões, e uso real nesta sessão; permissão no `settings.json`; o cabeçalho do bloco usa a primeira mensagem do hook e, sem hook, a hora da primeira nota); (3) regra no `CLAUDE.md` e no `Fim` do pocock, uma nota por fase (feito); (4) hooks de lembrete (início da sessão e `PostToolUse` após `git commit`) (feito: `hooks/diario-lembrete.sh`, 8 testes; NÃO verificado ao vivo: o contexto do `PostToolUse` chegar à sessão, só numa sessão nova; intervalo de 20 minutos é palpite); (5) agente `relator` e skill de fim de dia, com fallback, validação, medição de adesão e os 4 ajustes antigos, e inclusão do `relator` nos agentes pré-aprovados do `CLAUDE.md` (decisão do Igor); depois regravar `2026-12-14.md` para comparar com o registro manual. Hook `Stop` que cobra a nota: só se a adesão medida ficar baixa (limite de cerca de 80% é premissa).
   - [ ] Baixar o vault do Windows e analisar (só leitura, sem executar nada de lá): o que vale aproveitar e o que descartar.
   - [ ] Desenhar a estrutura final e as regras de leitura e escrita (onde escrevo sozinho, onde só a pedido, o que leio), com tag de rollback no `~/vault`.
   - [ ] Migrar `tarefas/`, `projetos/` e `ambientes/` e atualizar as 34 referências (CLAUDE.md, README, fluxo pocock, ambiente, `Explore`, skills), preservando a 168914.

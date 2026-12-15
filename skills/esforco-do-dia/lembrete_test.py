@@ -104,6 +104,16 @@ def test_sessoes_nao_se_misturam():
     assert commit_gera_lembrete(h, 'git commit -m x', sessao='s2')
 
 
+def test_todo_hook_do_settings_e_executavel():
+    raiz = Path(__file__).resolve().parents[2]
+    cfg = json.loads((raiz / 'settings.json').read_text())
+    comandos = [h['command'] for grupos in cfg['hooks'].values() for g in grupos for h in g['hooks']]
+    scripts = [c.replace('~/.claude/', '') for c in comandos if c.startswith('~/.claude/hooks/')]
+    assert scripts
+    for rel in scripts:
+        assert os.access(str(raiz / rel), os.X_OK), 'sem permissão de execução: ' + rel
+
+
 if __name__ == '__main__':
     n = 0
     for nome, fn in sorted(globals().items()):

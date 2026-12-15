@@ -28,7 +28,10 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 - Sempre via ssh na VM. Pela montagem é lento e falha com "dubious ownership". Não usar `safe.directory`.
 - Remotos HTTPS no Azure DevOps. O ssh do Claude não tem terminal: se pedir senha ("could not read
   Password"), pedir que eu rode num terminal separado `ssh -t <vm> 'cd /sistema/<repo> && git fetch origin'`.
-  O cache da credencial na VM vale 10 h (`credential.helper 'cache --timeout=36000'` no `/root/.gitconfig`).
+  O cache da credencial na VM vale 10 h (`credential.helper 'cache --timeout=36000'` no `/root/.gitconfig`):
+  depois que eu digito a senha uma vez no dia, o ssh do Claude reaproveita o cache, sem terminal (conferido
+  na nexus em 15/12/2026 com `git ls-remote origin`). Não existe script com token no host: a primeira
+  operação com o remoto no dia é sempre o pedido acima.
   Não centralizar credenciais no host nem usar ForwardAgent.
 - Padrão de commit e de branch: seguir as skills do time no repositório (`commit-nexus`, `commit-monitoria`).
 - Na branch da tarefa, o squash para a branch principal é feito no PR, pela interface do Azure DevOps.

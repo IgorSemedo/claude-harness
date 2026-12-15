@@ -94,6 +94,20 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/estado-prompt.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/esforco-registro.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/esforco-registro.sh"
           }
         ]
       }

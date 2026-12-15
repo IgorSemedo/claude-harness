@@ -61,3 +61,18 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
 - Vault: ao fim de cada fase, commit no `~/vault` só dos arquivos da tarefa.
 - Tamanho: ticket que passar do tamanho de PR do time volta para o `/to-tickets` dividir.
 - Conflito entre uma skill do plugin e o `CLAUDE.md`: vale o `CLAUDE.md`; diga qual regra.
+
+## Reforços
+
+Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova nem parada extra.
+
+- Critério de aceite (`/to-tickets`): todo ticket traz critérios observáveis, cada um com um exemplo concreto
+  (dado, quando, então) tirado do card ou da spec. Descreve resultado, nunca solução.
+- Cobertura (`/to-tickets`): antes de pedir o meu ok, mostre uma tabela decisão da spec para ticket. Decisão sem
+  ticket e ticket sem decisão que o justifique voltam para ajuste. Depois da aprovação, ticket novo só com o meu ok.
+- Premissa não validada (`/to-spec` e `/to-tickets`): dúvida aberta com a PO entra na spec como "Premissa não
+  validada", e o ticket que depende dela leva a mesma marca e o nome da dúvida.
+- Spike (antes do `/to-tickets`): risco técnico que só se resolve rodando vira spike curto na VM com a `prototype`,
+  com a pergunta e o critério de resposta escritos antes. O resultado entra na spec como decisão.
+- Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
+  mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.

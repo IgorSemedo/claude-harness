@@ -166,10 +166,19 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
 - Fluxos: `org` (manifesto vazio, esperando o plugin da organização) e `pocock` (plugin `mattpocock-skills` 1.3.2).
   Tarefa 168914 parada antes do `/to-spec`, esperando a resposta da Julia (comentário 20144628); o estado está em
   `~/vault/tarefas/nexus/tarefa@168914/estado.md`.
-- Próximo passo: o Igor decide se a `esforco-do-dia` passa a ler `git -C ~/.claude log` como fonte do bloco
-  "Sem card: Harness" (recomendado: sim). Depois, numa sessão NOVA, confirmar o hook gravando e o primeiro
-  `/esforco-do-dia` real; em seguida o plano da estrutura final do vault (etapa 3 do item Vault como cérebro).
-- Esperando decisão: incluir o git do harness como fonte da `esforco-do-dia`.
+- Comparação com o registro manual de 14/12 (8h43; harness 4h51 = 55% do dia): o automático perdeu o harness,
+  os PRs e o retorno no card, fragmentou blocos e atribuiu a 168914 ao card (o Igor a contou como harness).
+  O `andamento.md` antigo (diário com hora por passo, `~/projetos/claude/tasks/nexus/task@*`) era a fonte do
+  método manual; hoje o equivalente são as mensagens de commit do vault em `tarefas/` (22 commits da 165702 em
+  14/12, com PR, 6.3 e retorno no card). A skill os subaproveitou no teste.
+- Esperando decisão do Igor, 4 ajustes na `esforco-do-dia` (recomendado: aprovar): (1) mensagens de commit do
+  vault em `tarefas/` como fonte principal dos bullets de card, com a hora; primeiro e último commit do dia como
+  pista no Fechamento, sem virar horário; (2) git do harness como fonte do bloco "Melhorias no harness do Claude
+  Code (sem card)"; (3) Fechamento pergunta por bloco de card se foi card ou harness, com reatribuição na
+  chamada; (4) intervalo padrão de 60 min em vez de 30 (palpite, só uso real calibra). Sem leitura do Azure
+  DevOps. Depois: regravar `2026-12-14.md` para comparar.
+- Depois, numa sessão NOVA: confirmar o hook gravando e o primeiro `/esforco-do-dia` real; em seguida o plano
+  da estrutura final do vault (etapa 3 do item Vault como cérebro).
 
 ## Próximos passos
 

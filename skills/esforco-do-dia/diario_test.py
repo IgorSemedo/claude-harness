@@ -163,6 +163,15 @@ def test_nao_deixa_temporario_para_tras():
     assert resto == ['2026-12-15.md'], resto
 
 
+def test_marca_a_nota_para_o_hook_de_lembrete():
+    h = novo_home()
+    tarefa(h, 's1', '[1] - A')
+    rodar(h, 's1', 'Resultado.')
+    assert (h / '.local' / 'state' / 'claude-esforco' / 'nota-s1').exists()
+    rodar(h, 's2', 'Mais um resultado com   hash f84634a2a7.')
+    assert not (h / '.local' / 'state' / 'claude-esforco' / 'nota-s2').exists()
+
+
 if __name__ == '__main__':
     n = 0
     for nome, fn in sorted(globals().items()):

@@ -77,6 +77,15 @@
             "command": "~/.claude/hooks/travessao.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/diario-lembrete.sh"
+          }
+        ]
       }
     ],
     "Notification": [
@@ -99,6 +108,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/esforco-registro.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/diario-lembrete.sh"
           }
         ]
       }

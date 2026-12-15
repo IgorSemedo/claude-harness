@@ -154,6 +154,7 @@ def main(argv):
         cabecalho = '## %s | %s %s' % (ini.strftime('%H:%M'), rot, marca)
         linhas = inserir(linhas, marca, cabecalho, bullet)
         gravar(arq, '\n'.join(linhas).rstrip('\n') + '\n')
+        (estado / ('nota-%s' % sessao)).touch()  # lido pelo hook de lembrete, para não cobrar quem acabou de anotar
     print('diario: anotado às %s no bloco "%s".' % (t.strftime('%H:%M'), rot))
     return 0
 

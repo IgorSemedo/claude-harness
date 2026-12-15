@@ -20,7 +20,8 @@
       "Bash(go test:*)",
       "Bash(ssh monitoria 'cd /sistema/monitoria && ./vendor/bin/phpunit:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(python3 ~/.claude/skills/esforco-do-dia/diario.py:*)"
     ],
     "deny": [
       "Read(./.env)",

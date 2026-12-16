@@ -9,6 +9,7 @@ sessao_valida "$sessao" || sessao=sem-sessao  # vira caminho de pasta: nunca com
 origem=$(jq -r '.source // ""' <<<"$entrada" 2>/dev/null)
 marcas="${XDG_RUNTIME_DIR:-/tmp}/claude-estado/$sessao"
 [ "$origem" = resume ] && exit 0
+"$HOME/.claude/hooks/conferir-implement-pocock.sh"  # avisa se o plugin mudou o roteiro da implement copiada
 mkdir -p "$marcas" 2>/dev/null
 
 mostrar() {  # $1 = chave, $2 = arquivo, $3 = título

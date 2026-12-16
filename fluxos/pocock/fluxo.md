@@ -12,8 +12,16 @@ consegue chamá-los. Ao fim de cada fase, diga em uma linha qual é o próximo c
 2. `/grill-with-docs`: escopo por entrevista, uma pergunta por vez, até fechar as dúvidas.
 3. `/to-spec`: a spec, a partir da conversa.
 4. `/to-tickets`: tickets verticais pequenos, cada um do tamanho de um PR do time, com as dependências.
-5. `/implement` por ticket, com `/clear` entre eles. Não usar `/implement-spec` (implementadores em paralelo,
-   custo alto) sem eu pedir. Os comandos do plugin aparecem como `/mattpocock-skills:<skill>`.
+5. `/implement` por ticket. Modo padrão (decidido em 16/12/2026): a sessão pai guarda a lógica (entrevista, spec,
+   tickets, decisões, estado, diário, revisão do relatório) e cada ticket vai para um subagente `general-purpose`
+   em sequência, com contexto limpo, que implementa, commita na branch e devolve o
+   relatório. A skill `implement` do plugin tem `disable-model-invocation` (só eu a invoco), então o subagente usa a
+   `implement-pocock`, cópia pessoal do mesmo roteiro sem a trava (`~/.claude/skills/implement-pocock`, criada por
+   decisão minha em 16/12/2026; conferir a cópia se o plugin mudar o roteiro); o pai confere o commit e atualiza estado e diário. Sem `/clear` entre tickets: a sessão única mantém
+   `/task` e `fluxo@pocock` e gera um bloco de diário por card. O gate de skills e de tarefa reconhece o
+   subagente (sonda de 16/12). Sem `/implement-spec` (implementadores em paralelo, custo alto) sem eu pedir.
+   Os comandos do plugin aparecem como `/mattpocock-skills:<skill>`. O `/clear` com redigitação manual continua
+   possível, com o alerta de "Iniciar e retomar".
 6. Revisão: o `/implement` chama a `code-review` do plugin. O Claude Code tem um `/code-review` nativo com o
    mesmo nome; ao revisar, diga qual das duas rodou.
 7. `/pr` para o texto do PR (no padrão dos PRs do time no repositório) e `/retro` quando a tarefa fechar.
@@ -32,6 +40,10 @@ Depois do protocolo comum (`/task`, `fluxo@pocock`, card):
   (`spec.md`, `issues/`, glossário, ADR). Briefing sem alterar nada: onde parou, o que mudou no repositório desde
   então e o próximo comando, que vem do "Próximo passo" do estado.
 - Sem card na mensagem, pergunte qual.
+- Alerta do `/clear`: o `/clear` abre uma sessão nova (novo `session_id`), e tanto a referência do `/task` quanto a
+  escolha do `fluxo@pocock` valem só por sessão (`fluxo-lib.sh` grava em `claude-fluxos/<session_id>`). Depois de
+  cada `/clear` é preciso redigitar `/task [card] - título`, `fluxo@pocock` e o `/implement` do próximo ticket.
+  O `SessionStart` com `source=clear` não recebe o id da sessão anterior, então um hook não restaura isso sozinho.
 
 ## Agent skills
 
@@ -93,6 +105,11 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 
 ## Fim
+
+Diário por passo de ticket (decidido em 16/12/2026, para não perder o fio da história): no `/implement`, cada passo
+(teste escrito e visto falhar, código que o faz passar, suíte rodada, commit, revisão, ajuste da revisão) ganha um
+bullet no diário, no mesmo turno em que termina. O subagente do ticket grava os bullets com o `diario.py` (o script
+usa a sessão e a tarefa do pai) e a sessão pai confere que caíram no bloco certo.
 
 Diário: uma nota ao fim de cada fase (`/grill-with-docs`, `/to-spec`, `/to-tickets`), de cada ticket do `/implement`
 e do `/pr`, no mesmo turno em que atualiza o `estado.md`. O estado guarda só o progresso da tarefa; o registro do que

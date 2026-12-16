@@ -1,0 +1,20 @@
+---
+name: implement-pocock
+description: "Implementa um ticket (ou a spec) do fluxo pocock. Mesmo roteiro da skill implement do plugin mattpocock-skills, mas invocável pelo modelo, para a sessão pai despachar um subagente por ticket."
+---
+
+Cópia do roteiro da skill `mattpocock-skills:implement` (que tem `disable-model-invocation` e só o usuário invoca),
+sem a trava, para o fluxo pocock despachar um subagente por ticket. Decidido pelo Igor em 16/12/2026. A skill original
+continua como está; o hook de início de sessão (`hooks/conferir-implement-pocock.sh`) avisa quando o roteiro do plugin mudar; depois de conferir e ajustar esta cópia, rode `conferir-implement-pocock.sh gravar`.
+
+Implemente o trabalho descrito pelo usuário na spec ou nos tickets.
+
+Se o usuário passar a referência de um ticket, busque-o (e a spec dele, se houver) no issue tracker e diga o título antes de começar. Se a referência for ambígua, pergunte.
+
+Chame a ferramenta Skill com "tdd" onde der, nos pontos de costura combinados.
+
+Rode o typecheck com frequência, testes de um arquivo com frequência, e a suíte completa uma vez no fim.
+
+Ao terminar, commite o trabalho na branch atual.
+
+Depois chame a ferramenta Skill com "code-review" (a do plugin, `mattpocock-skills:code-review`) para revisar o trabalho. Commite os ajustes por cima.

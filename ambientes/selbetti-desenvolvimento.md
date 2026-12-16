@@ -34,7 +34,17 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   operação com o remoto no dia é sempre o pedido acima.
   Não centralizar credenciais no host nem usar ForwardAgent.
 - Padrão de commit e de branch: seguir as skills do time no repositório (`commit-nexus`, `commit-monitoria`).
-- Na branch da tarefa, o squash para a branch principal é feito no PR, pela interface do Azure DevOps.
+- Entrega de uma tarefa (nexus e monitoria). O meu processo vale sobre o texto de fluxo das skills do time:
+  1. Branch da tarefa a partir da `master` atualizada (nome pela `branch-<repo>`); commits durante o desenvolvimento.
+  2. Antes do meu push: `git fetch`, `master` local atualizada e merge da `master` na branch da tarefa (merge, não
+     rebase), com os conflitos resolvidos junto comigo.
+  3. Push e PR com squash na `master`, pela interface do Azure DevOps. O título do PR é o do commit (`commit-<repo>`).
+  4. Para a versão de release: cherry-pick do commit de squash, pela interface do Azure. Pelo git só se a interface
+     falhar. A versão é a maior `origin/N.N`, confirmada comigo (hoje 6.3), nunca fixa.
+  Skills do time: valem `branch-*`, `commit-*` e `pr-*` (o texto e o modelo do PR); não rodar `squash-nexus` (ele
+  integra na `master` local e dá push direto, sem PR) e usar `cherry-pick-nexus` só como plano B do passo 4. No
+  `pr-nexus`, ignorar o trecho que chama o PR de "fora do fluxo padrão". O modelo do PR é o do repositório, porque
+  o campo Impacto muda (nexus: `admNcall bd`, `classes/local`; monitoria: `migrate`, `queue:restart`, `route:cache`).
 - Na nexus, nunca incluir em commit os arquivos do ambiente local: `nginx.conf`, `favicon.ico`,
   `logo_login.png` e `uraEdit.css`.
 

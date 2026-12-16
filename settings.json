@@ -75,6 +75,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/travessao.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/diario-lembrete.sh"
           }
         ]
       },

@@ -104,6 +104,51 @@ def test_sessoes_nao_se_misturam():
     assert commit_gera_lembrete(h, 'git commit -m x', sessao='s2')
 
 
+def edita_gera_lembrete(h, caminho, ferramenta='Edit', sessao='s1'):
+    r = hook(h, {'hook_event_name': 'PostToolUse', 'session_id': sessao, 'tool_name': ferramenta,
+                 'tool_input': {'file_path': caminho}})
+    assert r.returncode == 0
+    if not r.stdout:
+        return False
+    j = json.loads(r.stdout)['hookSpecificOutput']
+    assert j['hookEventName'] == 'PostToolUse' and 'diario.py' in j['additionalContext'] and 'Estado atualizado' in j['additionalContext']
+    return True
+
+
+def test_estado_editado_lembra_e_nao_repete_dentro_do_intervalo():
+    h = novo_home()
+    assert edita_gera_lembrete(h, '/home/x/vault/tarefas/nexus/tarefa@168914/estado.md')
+    assert not edita_gera_lembrete(h, '/home/x/vault/tarefas/nexus/tarefa@168914/estado.md', ferramenta='Write')
+
+
+def test_estado_do_harness_tambem_lembra():
+    assert edita_gera_lembrete(novo_home(), str(Path.home() / '.claude' / 'README.md'), ferramenta='Write')
+    assert edita_gera_lembrete(novo_home(), '/home/x/.claude/README.md')
+
+
+def test_outros_arquivos_nao_lembram_pelo_estado():
+    h = novo_home()
+    for c in ['/repo/src/estado.md', '/repo/README.md', '/x/tarefa@1/spec.md', '/x/vault/50-Diario/2026-12-16.md',
+              '/x/tarefa@1/estado.md.bak', '/x/outro/.claude/README.md.old', '']:
+        assert not edita_gera_lembrete(h, c), c
+
+
+def test_estado_e_commit_dividem_o_mesmo_intervalo():
+    h = novo_home()
+    assert edita_gera_lembrete(h, '/x/vault/tarefas/n/tarefa@1/estado.md')
+    assert not commit_gera_lembrete(h, 'git commit -m x')
+    h2 = novo_home()
+    assert commit_gera_lembrete(h2, 'git commit -m x')
+    assert not edita_gera_lembrete(h2, '/x/vault/tarefas/n/tarefa@1/estado.md')
+
+
+def test_estado_com_nota_recente_silencia():
+    h = novo_home()
+    estado(h).mkdir(parents=True)
+    (estado(h) / 'nota-s1').touch()
+    assert not edita_gera_lembrete(h, '/x/vault/tarefas/n/tarefa@1/estado.md')
+
+
 def test_todo_hook_do_settings_e_executavel():
     raiz = Path(__file__).resolve().parents[2]
     cfg = json.loads((raiz / 'settings.json').read_text())

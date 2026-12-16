@@ -50,6 +50,18 @@ def titulo_da_label(label):
     return label.strip()
 
 
+def juntar_blocos(blocos):
+    """Ordena os blocos [ini, fim] e funde os que se tocam, para o mesmo card com títulos de /task diferentes somar o tempo."""
+    juntos = []
+    for ini, fim in sorted(blocos, key=lambda b: minutos(b[0])):
+        if juntos and minutos(ini) <= minutos(juntos[-1][1]):
+            if minutos(fim) > minutos(juntos[-1][1]):
+                juntos[-1][1] = fim
+        else:
+            juntos.append([ini, fim])
+    return juntos
+
+
 def ler_diario(caminho):
     """Blocos do diário: lista de {sessao, chave, label, inicio, bullets[{hora,texto}]}."""
     blocos = []
@@ -159,7 +171,7 @@ def main(argv):
 
     for task, v in jan.get('tarefas', {}).items():
         it = item(chave_da_label(task), titulo_da_label(task))
-        it['janelas'] = v['blocos']
+        it['janelas'] = juntar_blocos(it['janelas'] + v['blocos'])
     for j in jan.get('janelas', []):
         it = item(chave_da_label(j['task']), titulo_da_label(j['task']))
         it['sessoes'].add(j['sessao'])

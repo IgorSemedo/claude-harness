@@ -118,6 +118,15 @@ def test_duas_sessoes_da_mesma_tarefa_viram_uma_tarefa():
     assert t['sessoes'] == ['s1', 's3'] and len(t['bullets']) == 3 and t['tempo']['duracao'] == '0h32', t
 
 
+def test_sessoes_do_mesmo_card_com_titulos_diferentes_somam_o_tempo():
+    h = novo_home()
+    hook(h, [('09:00', 's1', 'task', '[165702] - ajustes da manha'), ('09:30', 's1', 'stop', None),
+             ('14:00', 's2', 'task', '[165702] - ajustes da tarde'), ('14:20', 's2', 'stop', None)])
+    diario(h, BLOCO)
+    t = tarefa(rodar(h), '165702')
+    assert t['tempo']['duracao'] == '0h50' and t['tempo']['janelas'] == [['09:00', '09:30'], ['14:00', '14:20']], t
+
+
 def test_sem_task_e_sem_card():
     h = novo_home()
     diario(h, '## 09:00 | Sem task <!-- sessao:sx -->\n- 09:01 Fiz algo.\n\n## 10:00 | Sem card: harness <!-- sessao:sy -->\n- 10:01 Mexi no harness.')

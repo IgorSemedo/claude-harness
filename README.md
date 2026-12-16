@@ -159,7 +159,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 
 ## Onde parou
 
-Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
+Atualizado em 16/12/2026. Para retomar: diga `harness@` e peça o briefing.
 
 - O que o harness já tem está na seção O que existe.
 - Sessão de 15/12 (tarefa `[000] - analise e melhoria de harness`): README enxugado de 68,7 para cerca de 31 KB
@@ -186,7 +186,8 @@ Atualizado em 15/12/2026. Para retomar: diga `harness@` e peça o briefing.
   14/12, com PR, 6.3 e retorno no card). A skill os subaproveitou no teste.
 - Diário central construído em 15/12 (ver Decisões e O que existe), passos 1 a 5 feitos. Achado: as transcrições NÃO são fonte confiável nem no dia seguinte (a janela da 168914 de 14/12 achada de manhã sumiu à tarde; o arquivo da sessão hoje só tem 15/12), então hook e diário são as fontes; a transcrição é só último recurso. No teste de 14/12 o agente trouxe a 168914 como card, enquanto o Igor a contou como harness: a pergunta card ou harness passou a ser fixa no Fechamento do `relator`.
 - Feito em 15/12 e 16/12, com commit: testes do `guard-bash.sh` (89 comandos), revisores da `code-review` do pocock em `general-purpose` e `sonnet`, hook de tempo e lembrete de início confirmados, lembrete do diário também depois de gravar `estado.md` ou este README (Edit/Write), link do ambiente corrigido, `~/projetos` reduzido às montagens e ao link `CLAUDE.md` (`referencias` excluído, `claude/tasks` apagado, `atualizar-clientes` no vault), processo de entrega do nexus e da monitoria documentado no ambiente, e o desenho do vault aprovado (Decisões de 15/12 e 16/12).
-- Para amanhã cedo, nesta ordem: (1) briefing com `harness@`; (2) o Igor encerra as sessões da 165702 (cwd em `tarefas/nexus/tarefa@165702`) e da 168914, e eu confiro pelo `~/.local/state/claude-esforco/` que não há atividade; (3) migrar o vault pelo roteiro do item Vault como cérebro, com o ok do Igor na hora; (4) provar ao vivo o lembrete de Edit/Write (primeiro Edit ou Write em `estado.md` ou neste README com a janela de 20 minutos livre) e ver o lembrete pós-commit; (5) depois, as pendências 4 a 9. Decidido em 16/12: os 13 min da 165702 no status de 15/12 não são divididos (ficam todos na 165702).
+- Feito em 16/12 (tarde): leva do `implement-pocock` commitada, 42 testes novos dos hooks (9 mutantes detectados), `~/.claude-config` avaliado e apagado (nada migrou), guia corrigido, decisões do Igor registradas (pocock em teste, Superpowers depois, Playwright em aberto, 13 min sem dividir). O status de 16/12 foi gerado pela sessão da 165702.
+- Para 17/12, nesta ordem: (1) briefing com `harness@`; (2) o Igor encerra as sessões da 165702 e da 168914 e eu confiro pelo `~/.local/state/claude-esforco/` que não há atividade; (3) migrar o vault pelo roteiro do item Vault como cérebro, começando por esta sessão, com o ok do Igor na hora; (4) provar ao vivo o lembrete de Edit/Write (acontece na própria migração); (5) depois, a análise do `/esforco-do-dia` no Azure DevOps e o resto da lista. Aberto: `settings.json` com `theme: auto` escrito pelo app, sem commit (recomendo descartar com `git checkout`, falta o ok do Igor).
 
 ## Próximos passos
 

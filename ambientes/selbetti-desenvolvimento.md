@@ -9,7 +9,8 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 - `~/projetos/claude` (dossiês) e `~/projetos/ferramentas` (scripts) são pastas locais do host.
 - Como testar cada repositório: o CLAUDE.md do próprio repositório, mantido pelo time.
 - O que é cada projeto e seus satélites: `~/vault/projetos/<projeto>/visao-geral.md`.
-- Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/ambientes/selbetti-desenvolvimento.md`.
+- Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/ambientes/selbetti-infraestrutura.md`.
+- Atualizar a VM nexus por inteiro (código, banco, processos e módulos): `~/vault/projetos/nexus/atualizacao-da-vm.md`.
 - Se a montagem não responder, a VM está desligada: avisar e parar, sem tentar religar.
 
 ## Como trabalhar

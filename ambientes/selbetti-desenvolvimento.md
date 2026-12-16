@@ -6,7 +6,7 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 ## Onde está cada coisa
 - `~/projetos/<vm>` é a montagem SSHFS de `<vm>:/sistema` (VMs `nexus` e `monitoria`).
   Exceção: `~/projetos/nexus-nexomni` é `nexus:/usr/src/nexomni`.
-- `~/projetos/claude` (dossiês) e `~/projetos/ferramentas` (scripts) são pastas locais do host.
+- `~/projetos/claude/tasks` (dossiês antigos, saem quando a tarefa 165702 terminar) é a única pasta local do host.
 - Como testar cada repositório: o CLAUDE.md do próprio repositório, mantido pelo time.
 - O que é cada projeto e seus satélites: `~/vault/projetos/<projeto>/visao-geral.md`.
 - Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/ambientes/selbetti-infraestrutura.md`.
@@ -40,7 +40,7 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   `logo_login.png` e `uraEdit.css`.
 
 ## Nunca
-- Executar `~/projetos/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
+- Executar `~/vault/ambientes/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
 - Na nexus: rodar a suíte principal `testes/phpunit.xml`, que faz ligações reais pela rede telefônica. Rodar só
   o teste do passo (`--filter`) ou as suítes que o CLAUDE.md do repositório indica.
 - Na monitoria: o banco da VM é backup de produção do Boticário (19/10/2026). Cron e worker estão

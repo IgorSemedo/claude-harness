@@ -202,10 +202,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
 - [~] Autonomia de permissões: repetir o `fewer-permission-prompts` depois de umas duas semanas de tarefas reais
   nas VMs. A primeira varredura (12 transcrições, quase só harness) não liberou nada: os comandos frequentes já
   passam, e `ssh` não entra em regra com curinga porque executa qualquer coisa na VM.
-- [ ] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md` (Decisões de 12/12 e 13/12): o que sobra em
-  `~/projetos/claude/` (`referencias/`, avaliada arquivo por arquivo; `tasks/`) vai para o vault ou o harness, ou
-  é descartado; `ferramentas/` hoje só tem o `atualizar-clientes` (deploy, o agente nunca executa) e o destino segue
-  aberto.
+- [~] `~/projetos` só com montagens SSHFS e o link `CLAUDE.md` (Decisões de 12/12 e 13/12): feito em 16/12/2026 o `referencias/` excluído (decisão do Igor, sem destino no vault) e o `ferramentas/atualizar-clientes` movido para `~/vault/ambientes/ferramentas/`. Falta só `claude/tasks`:
   - [ ] Apagar `~/projetos/claude/tasks` com o meu ok depois que a tarefa 165702 terminar (os dossiês já estão em
     `~/vault/tarefas/`, sem o histórico git de 532 commits).
 - [ ] Migrar do `~/.claude-config` o que ainda vale (preferências, agentes, hooks, skills), sem duplicar as skills

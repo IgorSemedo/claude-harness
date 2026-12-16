@@ -43,7 +43,9 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
      falhar. A versão é a maior `origin/N.N`, confirmada comigo (hoje 6.3), nunca fixa.
   Skills do time: valem `branch-*`, `commit-*` e `pr-*` (o texto e o modelo do PR); não rodar `squash-nexus` (ele
   integra na `master` local e dá push direto, sem PR) e usar `cherry-pick-nexus` só como plano B do passo 4. No
-  `pr-nexus`, ignorar o trecho que chama o PR de "fora do fluxo padrão". O modelo do PR é o do repositório, porque
+  `pr-nexus`, ignorar o trecho que chama o PR de "fora do fluxo padrão". Na monitoria, com uma branch só por
+  tarefa, o PR é sempre para a `master`: ignorar nas `pr-monitoria` e `commit-monitoria` a branch `-master`/`-<NN>`
+  e o PR para a versão. O modelo do PR é o do repositório, porque
   o campo Impacto muda (nexus: `admNcall bd`, `classes/local`; monitoria: `migrate`, `queue:restart`, `route:cache`).
 - Na nexus, nunca incluir em commit os arquivos do ambiente local: `nginx.conf`, `favicon.ico`,
   `logo_login.png` e `uraEdit.css`.

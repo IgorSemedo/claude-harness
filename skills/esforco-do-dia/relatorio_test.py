@@ -15,7 +15,7 @@ def novo_home():
     h = Path(tempfile.mkdtemp(prefix='relatorio-test-'))
     (h / '.claude' / 'session').mkdir(parents=True)
     (h / '.local' / 'state' / 'claude-esforco').mkdir(parents=True)
-    (h / 'vault' / '50-Diario').mkdir(parents=True)
+    (h / 'vault' / 'Trabalho' / '50-Diario').mkdir(parents=True)
     return h
 
 
@@ -30,7 +30,7 @@ def hook(h, linhas):
 
 
 def diario(h, texto):
-    (h / 'vault' / '50-Diario' / ('%s.md' % DIA)).write_text('---\ntipo: diario\n---\n\n# %s\n\n%s\n' % (DIA, texto))
+    (h / 'vault' / 'Trabalho' / '50-Diario' / ('%s.md' % DIA)).write_text('---\ntipo: diario\n---\n\n# %s\n\n%s\n' % (DIA, texto))
 
 
 def git_commit(repo, hhmm, msg):
@@ -139,8 +139,8 @@ def test_commits_do_vault_e_do_harness_por_card():
     h = novo_home()
     hook(h, [('09:00', 's1', 'task', '[165702] - A'), ('09:12', 's1', 'stop', None)])
     diario(h, BLOCO)
-    git_commit(h / 'vault', '09:30', 'tarefa@165702: T52 feita, PR na master')
-    git_commit(h / 'vault', '09:40', 'README: ajuste sem card')
+    git_commit(h / 'vault' / 'Trabalho', '09:30', 'tarefa@165702: T52 feita, PR na master')
+    git_commit(h / 'vault' / 'Trabalho', '09:40', 'README: ajuste sem card')
     git_commit(h / '.claude', '10:00', 'diário: regra nova')
     d = rodar(h)
     assert [c['msg'] for c in tarefa(d, '165702')['commits']['vault']] == ['T52 feita, PR na master']

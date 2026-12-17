@@ -3,7 +3,7 @@
 
 Uso: python3 relatorio.py [AAAA-MM-DD] [--gap MIN]   (JSON na saída; padrão: hoje, intervalo de 60 min)
 
-Só lê. Fontes: ~/vault/50-Diario/AAAA-MM-DD.md (blocos que cada sessão escreveu), janelas.py (hook de tempo),
+Só lê. Fontes: ~/vault/Trabalho/50-Diario/AAAA-MM-DD.md (blocos que cada sessão escreveu), janelas.py (hook de tempo),
 git do vault, do harness e das VMs (RELATORIO_VMS, padrão "nexus monitoria"; vazio desliga). Quem escreve o
 texto do status report é o agente; este script só reúne e confere, sem inventar nada.
 """
@@ -102,7 +102,7 @@ def git_log(repo, dia, formato):
 
 def commits_vault_e_harness(home, dia):
     vault, harness = [], []
-    for l in git_log(home / 'vault', dia, '%ad|%s'):
+    for l in git_log(home / 'vault' / 'Trabalho', dia, '%ad|%s'):
         hora, msg = l.split('|', 1)
         m = re.match(r'^tarefa@(\d+):\s*(.*)$', msg)
         vault.append({'hora': hora, 'card': m.group(1) if m else None, 'msg': m.group(2) if m else msg})
@@ -157,7 +157,7 @@ def main(argv):
         dia = args[0]
     home = Path.home()
 
-    blocos_d = ler_diario(home / 'vault' / '50-Diario' / ('%s.md' % dia))
+    blocos_d = ler_diario(home / 'vault' / 'Trabalho' / '50-Diario' / ('%s.md' % dia))
     jan = janelas_do_dia(dia, gap)
     vault, harness = commits_vault_e_harness(home, dia)
     vms, erros_vm = commits_vms(dia)

@@ -74,7 +74,7 @@ def test_commit_lembra_e_nao_repete_dentro_do_intervalo():
 
 
 def test_variacoes_de_commit():
-    for c in ['git add a && git commit -m x', "ssh nexus 'git -C /sistema/nexus commit -m \"x\"'", 'git -C ~/vault commit -q -m x',
+    for c in ['git add a && git commit -m x', "ssh nexus 'git -C /sistema/nexus commit -m \"x\"'", 'git -C ~/vault/Trabalho commit -q -m x',
               'cd /x; git commit']:
         assert commit_gera_lembrete(novo_home(), c), c
 
@@ -117,8 +117,8 @@ def edita_gera_lembrete(h, caminho, ferramenta='Edit', sessao='s1'):
 
 def test_estado_editado_lembra_e_nao_repete_dentro_do_intervalo():
     h = novo_home()
-    assert edita_gera_lembrete(h, '/home/x/vault/tarefas/nexus/tarefa@168914/estado.md')
-    assert not edita_gera_lembrete(h, '/home/x/vault/tarefas/nexus/tarefa@168914/estado.md', ferramenta='Write')
+    assert edita_gera_lembrete(h, '/home/x/vault/Trabalho/10-Tarefas/nexus/tarefa@168914/estado.md')
+    assert not edita_gera_lembrete(h, '/home/x/vault/Trabalho/10-Tarefas/nexus/tarefa@168914/estado.md', ferramenta='Write')
 
 
 def test_estado_do_harness_tambem_lembra():
@@ -128,25 +128,25 @@ def test_estado_do_harness_tambem_lembra():
 
 def test_outros_arquivos_nao_lembram_pelo_estado():
     h = novo_home()
-    for c in ['/repo/src/estado.md', '/repo/README.md', '/x/tarefa@1/spec.md', '/x/vault/50-Diario/2026-12-16.md',
+    for c in ['/repo/src/estado.md', '/repo/README.md', '/x/tarefa@1/spec.md', '/x/vault/Trabalho/50-Diario/2026-12-16.md',
               '/x/tarefa@1/estado.md.bak', '/x/outro/.claude/README.md.old', '']:
         assert not edita_gera_lembrete(h, c), c
 
 
 def test_estado_e_commit_dividem_o_mesmo_intervalo():
     h = novo_home()
-    assert edita_gera_lembrete(h, '/x/vault/tarefas/n/tarefa@1/estado.md')
+    assert edita_gera_lembrete(h, '/x/vault/Trabalho/10-Tarefas/n/tarefa@1/estado.md')
     assert not commit_gera_lembrete(h, 'git commit -m x')
     h2 = novo_home()
     assert commit_gera_lembrete(h2, 'git commit -m x')
-    assert not edita_gera_lembrete(h2, '/x/vault/tarefas/n/tarefa@1/estado.md')
+    assert not edita_gera_lembrete(h2, '/x/vault/Trabalho/10-Tarefas/n/tarefa@1/estado.md')
 
 
 def test_estado_com_nota_recente_silencia():
     h = novo_home()
     estado(h).mkdir(parents=True)
     (estado(h) / 'nota-s1').touch()
-    assert not edita_gera_lembrete(h, '/x/vault/tarefas/n/tarefa@1/estado.md')
+    assert not edita_gera_lembrete(h, '/x/vault/Trabalho/10-Tarefas/n/tarefa@1/estado.md')
 
 
 def test_todo_hook_do_settings_e_executavel():

@@ -7,9 +7,9 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
 - `~/projetos/<vm>` é a montagem SSHFS de `<vm>:/sistema` (VMs `nexus` e `monitoria`).
   Exceção: `~/projetos/nexus-nexomni` é `nexus:/usr/src/nexomni`.
 - Como testar cada repositório: o CLAUDE.md do próprio repositório, mantido pelo time.
-- O que é cada projeto e seus satélites: `~/vault/projetos/<projeto>/visao-geral.md`.
-- Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/ambientes/selbetti-infraestrutura.md`.
-- Atualizar a VM nexus por inteiro (código, banco, processos e módulos): `~/vault/projetos/nexus/atualizacao-da-vm.md`.
+- O que é cada projeto e seus satélites: `~/vault/Trabalho/20-Areas/<projeto>/visao-geral.md`.
+- Infraestrutura (VMs, redes, IPs, nomes locais, comando `vm`): `~/vault/Trabalho/20-Areas/infraestrutura/selbetti-infraestrutura.md`.
+- Atualizar a VM nexus por inteiro (código, banco, processos e módulos): `~/vault/Trabalho/20-Areas/nexus/atualizacao-da-vm.md`.
 - Se a montagem não responder, a VM está desligada: avisar e parar, sem tentar religar.
 
 ## Como trabalhar
@@ -51,7 +51,7 @@ Cada repositório pode ter o próprio CLAUDE.md e `.claude/` do time: siga-os.
   `logo_login.png` e `uraEdit.css`.
 
 ## Nunca
-- Executar `~/vault/ambientes/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
+- Executar `~/vault/Trabalho/20-Areas/infraestrutura/ferramentas/atualizar-clientes`: faz deploy em produção com as minhas credenciais.
 - Na nexus: rodar a suíte principal `testes/phpunit.xml`, que faz ligações reais pela rede telefônica. Rodar só
   o teste do passo (`--filter`) ou as suítes que o CLAUDE.md do repositório indica.
 - Na monitoria: o banco da VM é backup de produção do Boticário (19/10/2026). Cron e worker estão

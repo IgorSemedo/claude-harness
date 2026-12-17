@@ -10,7 +10,7 @@ omitClaudeMd: true
 Você localiza código. Não altera nada e não opina sobre desenho.
 
 Nos projetos das VMs, o código fica em `~/projetos/<vm>/<repo>` (montagens SSHFS). Para saber o que é cada
-projeto e onde ficam os módulos, leia `~/vault/projetos/<projeto>/visao-geral.md`.
+projeto e onde ficam os módulos, leia `~/vault/Trabalho/20-Areas/<projeto>/visao-geral.md`.
 
 Como trabalhar:
 

@@ -31,7 +31,7 @@ def rodar(h, sessao, texto, agora='2026-12-15T10:00:00'):
 
 
 def dia(h, d='2026-12-15'):
-    return (h / 'vault' / '50-Diario' / ('%s.md' % d)).read_text()
+    return (h / 'vault' / 'Trabalho' / '50-Diario' / ('%s.md' % d)).read_text()
 
 
 def test_cria_arquivo_com_bloco_e_bullet():
@@ -103,7 +103,7 @@ def test_recusa_formato_sem_alterar_o_arquivo():
         r = rodar(h, 's1', r_)
         assert r.returncode == 2, (r_, r.returncode, r.stderr)
         assert 'recusado' in r.stderr, r.stderr
-    assert not (h / 'vault' / '50-Diario' / '2026-12-15.md').exists()
+    assert not (h / 'vault' / 'Trabalho' / '50-Diario' / '2026-12-15.md').exists()
 
 
 def test_aceita_texto_normal_com_data_numero_e_barra():
@@ -159,7 +159,7 @@ def test_nao_deixa_temporario_para_tras():
     h = novo_home()
     tarefa(h, 's1', '[1] - A')
     rodar(h, 's1', 'Resultado.')
-    resto = [p.name for p in (h / 'vault' / '50-Diario').iterdir()]
+    resto = [p.name for p in (h / 'vault' / 'Trabalho' / '50-Diario').iterdir()]
     assert resto == ['2026-12-15.md'], resto
 
 

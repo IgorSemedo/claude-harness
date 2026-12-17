@@ -38,7 +38,7 @@ código não consegue dizer sozinho.
 - Em arquivo que comenta menos que este padrão, seguir a densidade do arquivo. Em arquivo que comenta mais,
   não imitar: o padrão vale para o código novo.
 - Nunca citar a tarefa no código: nada de `tarefa@165702`, `T3` ou "ver estado.md". Os arquivos da tarefa
-  ficam em `~/vault/tarefas/`, fora dos repositórios, e quem lê o código não tem acesso a eles. O comentário
+  ficam em `~/vault/Trabalho/10-Tarefas/`, fora dos repositórios, e quem lê o código não tem acesso a eles. O comentário
   carrega o motivo por inteiro: em vez de "invertido, ver decisão", escrever "significava permitir e foi
   invertido: ativo significa bloquear". Vale para comentário, docblock, mensagem de log, `.env.example` e
   qualquer arquivo versionado.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anota um bullet no bloco desta sessão do diário do dia (~/vault/50-Diario/AAAA-MM-DD.md).
+"""Anota um bullet no bloco desta sessão do diário do dia (~/vault/Trabalho/50-Diario/AAAA-MM-DD.md).
 
 Uso: python3 diario.py "Resultado em uma frase, primeira pessoa, passado"
 
@@ -135,7 +135,7 @@ def main(argv):
     home = Path.home()
     t = agora()
     dia = t.strftime('%Y-%m-%d')
-    pasta = home / 'vault' / '50-Diario'
+    pasta = home / 'vault' / 'Trabalho' / '50-Diario'
     estado = home / '.local' / 'state' / 'claude-esforco'
     pasta.mkdir(parents=True, exist_ok=True)
     estado.mkdir(parents=True, exist_ok=True)

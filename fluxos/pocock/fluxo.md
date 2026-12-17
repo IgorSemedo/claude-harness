@@ -35,7 +35,7 @@ direto a `/implement`, como a `ask-matt` prevê. Diga quando recomendar isso.
 Depois do protocolo comum (`/task`, `fluxo@pocock`, card):
 
 - Iniciar: leia o card (só leitura), dê `git fetch` na VM, leia a área do código, crie
-  `~/vault/tarefas/<repo>/tarefa@<card>/estado.md` e proponha o primeiro comando, `/grill-with-docs`. Sugira o
+  `~/vault/Trabalho/10-Tarefas/<repo>/tarefa@<card>/estado.md` e proponha o primeiro comando, `/grill-with-docs`. Sugira o
   Opus para a entrevista, a `/to-spec` e os spikes; o `/implement` roda no modelo padrão.
 - Retomar (inclusive depois de `/clear` entre tickets): leia o `estado.md` e só os arquivos que ele cita
   (`spec.md`, `issues/`, glossário, ADR). Briefing sem alterar nada: onde parou, o que mudou no repositório desde
@@ -53,7 +53,7 @@ time não recebem arquivo de harness, e esta seção substitui o que ele gravari
 
 ### Issue tracker
 
-Markdown local, fora do repositório, no vault: `~/vault/tarefas/<repo>/tarefa@<card>/`, com todos os arquivos da tarefa dentro dela.
+Markdown local, fora do repositório, no vault: `~/vault/Trabalho/10-Tarefas/<repo>/tarefa@<card>/`, com todos os arquivos da tarefa dentro dela.
 
 - A spec é `spec.md` nessa pasta.
 - Um arquivo por ticket em `issues/<NN>-<slug>.md`, numerados a partir de `01` na ordem de dependência, com
@@ -69,7 +69,7 @@ Não configurado: o `/triage` não é usado neste fluxo.
 
 ### Domain docs
 
-Single-context, fora do repositório: `~/vault/tarefas/<repo>/GLOSSARY.md` e `~/vault/tarefas/<repo>/adr/`.
+Single-context, fora do repositório: `~/vault/Trabalho/20-Areas/<repo>/GLOSSARY.md` e `~/vault/Trabalho/20-Areas/<repo>/adr/`.
 Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os também, mas grave só no vault.
 
 ## Adaptações ao CLAUDE.md
@@ -83,7 +83,7 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
   próximo comando). Na entrevista, antes do `/to-spec`, é ele que guarda os fatos e as decisões.
 - Retomada: ver Iniciar e retomar.
 - Antes de ler o código da área, `git fetch` no repositório (via ssh na VM).
-- Vault: ao fim de cada fase, commit no `~/vault` só dos arquivos da tarefa.
+- Vault: ao fim de cada fase, commit no `~/vault/Trabalho` só dos arquivos da tarefa.
 - Tamanho: ticket que passar do tamanho de PR do time volta para o `/to-tickets` dividir.
 - Conflito entre uma skill do plugin e o `CLAUDE.md`: vale o `CLAUDE.md`; diga qual regra.
 

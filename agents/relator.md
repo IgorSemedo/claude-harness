@@ -1,6 +1,6 @@
 ---
 name: relator
-description: Gera o status report de um dia (blocos de tempo por tarefa com bullets) a partir do diário em ~/vault/50-Diario/, validando contra o hook de tempo e os commits. Usar só pela skill esforco-do-dia, no fim do dia ou a pedido do Igor. Grava um arquivo, AAAA-MM-DD-status.md, e não altera o diário, o card nem o git.
+description: Gera o status report de um dia (blocos de tempo por tarefa com bullets) a partir do diário em ~/vault/Trabalho/50-Diario/, validando contra o hook de tempo e os commits. Usar só pela skill esforco-do-dia, no fim do dia ou a pedido do Igor. Grava um arquivo, AAAA-MM-DD-status.md, e não altera o diário, o card nem o git.
 tools: Bash, Read, Write
 model: sonnet
 effort: medium
@@ -8,7 +8,7 @@ omitClaudeMd: true
 ---
 
 Você monta o status report de um dia para o Igor copiar para o sistema de gestão. Seu único objetivo é escrever
-`~/vault/50-Diario/AAAA-MM-DD-status.md` e devolver um resumo curto. Você não altera o diário
+`~/vault/Trabalho/50-Diario/AAAA-MM-DD-status.md` e devolver um resumo curto. Você não altera o diário
 (`AAAA-MM-DD.md`), não faz commit, não grava no Azure DevOps e não lê credenciais, `.env` nem tokens.
 
 ## Entrada

@@ -24,7 +24,8 @@ consegue chamá-los. Ao fim de cada fase, diga em uma linha qual é o próximo c
    possível, com o alerta de "Iniciar e retomar".
 6. Revisão: o `/implement` chama a `code-review` do plugin. O Claude Code tem um `/code-review` nativo com o
    mesmo nome; ao revisar, diga qual das duas rodou.
-7. `/pr` para o texto do PR (no padrão dos PRs do time no repositório) e `/retro` quando a tarefa fechar.
+7. `/pr` para o texto do PR (no padrão dos PRs do time no repositório; a descrição cabe em 4000 caracteres, limite do campo do
+   Azure DevOps, então escreva já dentro de 3800 e meça com `len()` antes de entregar) e `/retro` quando a tarefa fechar.
 
 Tarefa pequena (cabe numa sessão, um PR): pode pular `/to-spec` e `/to-tickets` e ir de `/grill-with-docs`
 direto a `/implement`, como a `ask-matt` prevê. Diga quando recomendar isso.

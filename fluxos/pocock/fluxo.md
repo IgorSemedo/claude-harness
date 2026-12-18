@@ -85,6 +85,11 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
   devolve os passos manuais no relatório; o pai os acrescenta, no mesmo turno em que fecha o ticket, a
   `roteiro-manual.md` na pasta da tarefa (uma seção por ticket: ambiente, perfis, cada passo com o resultado esperado
   e caixa de status). O roteiro é executado no gate de testes manuais (fase 7).
+- Checagem de tela por ticket (decidido em 18/12/2026): ao fechar um ticket que mexe em tela, o pai faz uma checagem
+  rápida pelo Playwright MCP (`mcp__playwright__*`, perfil próprio, só as origens `local.cloudnexcore.com.br` e
+  `local-N`), com login no dev pelo valor descartável que o modo dev aceita (nunca senha real), e marca no
+  `roteiro-manual.md` os itens que conferiu. O subagente do ticket não usa o navegador. O gate da fase 7 segue, só com o
+  que ficou sem marca. O navegador do app não serve para isso: pede permissão a cada clique, só com a opção "uma vez".
 - Commit: o `/implement` commita na branch atual ao fim do ticket; vale, com stage só dos arquivos da mudança.
   Push e PR são meus.
 - Estado: `estado.md` na pasta da tarefa, no formato da seção "Continuidade entre sessões" do README do

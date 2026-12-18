@@ -24,7 +24,12 @@ consegue chamá-los. Ao fim de cada fase, diga em uma linha qual é o próximo c
    possível, com o alerta de "Iniciar e retomar".
 6. Revisão: o `/implement` chama a `code-review` do plugin. O Claude Code tem um `/code-review` nativo com o
    mesmo nome; ao revisar, diga qual das duas rodou.
-7. `/pr` para o texto do PR (no padrão dos PRs do time no repositório; a descrição cabe em 4000 caracteres, limite do campo do
+7. Gate de testes manuais (decidido em 18/12/2026): depois do último ticket e antes do `/pr`, o `roteiro-manual.md` da
+   tarefa é executado inteiro, item por item, com o status anotado (aprovado, ou falhou com o que se viu). Quem executa:
+   eu, ou o Claude pelo navegador do app, conferindo pela imagem. Item que falha vira correção (no ticket de origem ou
+   num ticket novo, com o meu ok) e o item é refeito. O desenvolvimento só é marcado como concluído com todos os itens
+   aprovados. Proponha o gate sem eu pedir quando o último ticket fechar.
+8. `/pr` para o texto do PR (no padrão dos PRs do time no repositório; a descrição cabe em 4000 caracteres, limite do campo do
    Azure DevOps, então escreva já dentro de 3800 e meça com `len()` antes de entregar) e `/retro` quando a tarefa fechar.
 
 Tarefa pequena (cabe numa sessão, um PR): pode pular `/to-spec` e `/to-tickets` e ir de `/grill-with-docs`
@@ -76,6 +81,10 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
 
 - Teste: a `tdd` vale onde a regra tem ramo, cálculo, dinheiro, permissão, segurança ou banco. Tela, texto e
   ligação entre camadas ficam no roteiro manual. Teste na estrutura que o repositório já tem.
+- Roteiro manual: não é executado ticket a ticket. O ticket fecha com código e testes automatizados, e o subagente
+  devolve os passos manuais no relatório; o pai os acrescenta, no mesmo turno em que fecha o ticket, a
+  `roteiro-manual.md` na pasta da tarefa (uma seção por ticket: ambiente, perfis, cada passo com o resultado esperado
+  e caixa de status). O roteiro é executado no gate de testes manuais (fase 7).
 - Commit: o `/implement` commita na branch atual ao fim do ticket; vale, com stage só dos arquivos da mudança.
   Push e PR são meus.
 - Estado: `estado.md` na pasta da tarefa, no formato da seção "Continuidade entre sessões" do README do

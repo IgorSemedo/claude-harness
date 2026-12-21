@@ -127,10 +127,11 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
 - Destino dos achados (`code-review`): depois de conferir o trecho citado, o pai grava no arquivo do ticket a seção
   `## Achados da revisão`, com um destino por achado: corrigido (virou ajuste commitado), descartado (real, fora do
   escopo; vira pendência com o motivo) ou falso alarme (o trecho não confirma, ou não é defeito). Ao fechar a
-  tarefa, o pai grava no `estado.md` uma linha com o total e a divisão (ex.: 12 achados: 7 corrigidos, 2 descartados,
-  3 falsos alarmes).
-- Registro de confiabilidade (todas as fases): o pai mantém no `estado.md` a tabela `## Registro de confiabilidade`
-  (quando, ticket, tipo, etapa que pegou, lente, commit), com uma linha no mesmo turno de cada evento. Tipo: decisão
+  tarefa, o pai grava no `confiabilidade.md` uma linha com o total e a divisão (ex.: 12 achados: 7 corrigidos, 2
+  descartados, 3 falsos alarmes).
+- Registro de confiabilidade (todas as fases): o pai mantém `confiabilidade.md` na pasta da tarefa, no molde do
+  `roteiro-manual.md` e fora do `estado.md` (que guarda só o progresso), com a tabela (quando, ticket, tipo, etapa que
+  pegou, lente, commit) e uma linha no mesmo turno de cada evento. Tipo: decisão
   (eu decidi algo que só eu podia), mecânica (eu fiz algo que o harness poderia ter feito) ou defeito (algo errado
   achado depois que o subagente deu o ticket por pronto). Etapa: testes do subagente, revisão, aceite pelo diff,
   checagem de tela, gate manual, Igor, PR do time ou depois do merge. Lente, só para defeito: integridade funcional,

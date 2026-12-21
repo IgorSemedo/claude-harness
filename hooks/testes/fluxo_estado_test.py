@@ -195,6 +195,21 @@ def test_inicio_chama_a_conferencia_da_implement(a):
     assert 'AVISO' in r.stdout and 'implement-pocock' in r.stdout, r.stdout
 
 
+@com_ambiente
+def test_inicio_startup_mostra_divergencia_do_readme_e_compact_nao(a):
+    shutil.copy2(HOOKS / 'harness-check.py', a.home / '.claude' / 'hooks' / 'harness-check.py')
+    r = a.roda('estado-inicio.sh', {'session_id': SESSAO, 'source': 'startup'})
+    assert 'README do harness diverge' in r.stdout and 'estado-prompt' in r.stdout, r.stdout
+    assert 'diverge' not in a.roda('estado-inicio.sh', {'session_id': SESSAO, 'source': 'compact'}).stdout
+    assert a.roda('estado-inicio.sh', {'session_id': SESSAO, 'source': 'resume'}).stdout == ''
+
+
+@com_ambiente
+def test_inicio_sem_o_verificador_segue_normal(a):
+    r = a.roda('estado-inicio.sh', {'session_id': SESSAO, 'source': 'startup'})
+    assert r.returncode == 0 and 'fluxo@' in r.stdout and 'diverge' not in r.stdout, r.stdout
+
+
 # estado-compact.sh
 
 @com_ambiente

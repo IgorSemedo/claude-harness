@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SessionStart: lembra os gatilhos no início e recarrega o fluxo e o estado ativo depois do compact.
 # compact: reinjeta o fluxo da sessão e recarrega o README do harness, se foi o item ativo (estado-prompt.sh).
-# startup/clear: só os gatilhos, sem carregar estado. resume: nada. Nunca bloqueia: sai com 0.
+# startup/clear: só os gatilhos, sem carregar estado, mais as divergências do README (harness-check.py). resume: nada. Nunca bloqueia: sai com 0.
 entrada=$(cat)
 . "$HOME/.claude/hooks/fluxo-lib.sh"
 sessao=$(jq -r '.session_id // "sem-sessao"' <<<"$entrada" 2>/dev/null)
@@ -36,4 +36,5 @@ fi
 # startup/clear: nunca carrega estado; só lembra os gatilhos.
 echo "Nenhum fluxo de trabalho escolhido. fluxo@<nome> escolhe o desta sessão (disponíveis: $(fluxos_disponiveis))."
 echo "Sem fluxo, as skills de fluxo ficam bloqueadas: pergunte qual seguir. harness@ carrega o README do harness."
+[ -f "$HOME/.claude/hooks/harness-check.py" ] && python3 -I "$HOME/.claude/hooks/harness-check.py" 2>/dev/null  # README x disco
 exit 0

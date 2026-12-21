@@ -88,6 +88,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/diario-lembrete.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/readme-lembrete.sh"
           }
         ]
       }

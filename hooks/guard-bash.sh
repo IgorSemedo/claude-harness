@@ -17,9 +17,15 @@ tem "$perigo" && bloqueia ""
 
 # force-push em qualquer forma: opções globais antes do push (-C, -c, --git-dir), --force-with-lease,
 # flags curtas juntas (-fu) e refspec com +. As regras deny do settings.json só casam o prefixo "git push".
-git_push="git( +(-c|--git-dir|--work-tree|--namespace)( +|=)(\"[^\"]*\"|'[^']*'|[^ ;&|]+)| +-[a-z-]+(=[^ ;&|]*)?)* +push"
+git_pre="git( +(-c|-C|--git-dir|--work-tree|--namespace)( +|=)(\"[^\"]*\"|'[^']*'|[^ ;&|]+)| +-[a-z-]+(=[^ ;&|]*)?)*"
+git_push="${git_pre} +push"
 forca="${git_push}( [^;&|]*)? (-[a-z]*f[a-z]*|--force(-with-lease|-if-includes)?(=[^ ;&|]*)?|\\+[^ ;&|]+)( |\$|[;&|])"
 tem "$forca" && bloqueia "Force-push é do usuário."
+
+# stage de tudo (-A, --all, ., *): o stage é só dos arquivos da mudança (CLAUDE.md, seção Git). Casa com
+# maiúsculas e minúsculas de verdade: com -i, o "-add" de "--intent-to-add" casaria como "-a".
+add_tudo="${git_pre} +add( [^;&|]*)? (-[a-zA-Z]*A[a-zA-Z]*|--all|\\./?|\\*)( |\$|[;&|])"
+printf '%s' "$cmd" | grep -Eq -- "$add_tudo" && bloqueia "O stage é só dos arquivos da mudança: git add <arquivo>..., nunca -A, --all, . ou *."
 
 # segredos: nunca ler .env nem o token do Azure DevOps, nem dentro de ssh (as regras deny do
 # settings.json só cobrem a ferramenta Read). Modelos de exemplo (.env.example/.dist/.sample) passam.
@@ -53,9 +59,13 @@ fi
 
 # push em qualquer forma pede aprovação, também no modo automático. O ask do settings.json só casa o
 # prefixo "git push"; esta regra cobre as opções globais antes do push. Fica no fim para não pular os
-# bloqueios acima.
+# bloqueios acima. Rebase reescreve histórico: também pede (--abort/--continue/--skip/--quit seguem um
+# rebase já aprovado e passam).
 if tem "${git_push}( |\$|[;&|])"; then
   jq -n '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"ask",
     permissionDecisionReason:"Push é do usuário (hook guard-bash.sh do harness)."}}'
+elif tem "${git_pre} +rebase( |\$|[;&|])" && ! tem "${git_pre} +rebase +--(abort|continue|skip|quit)"; then
+  jq -n '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"ask",
+    permissionDecisionReason:"Rebase reescreve histórico: só com o ok do usuário (hook guard-bash.sh do harness)."}}'
 fi
 exit 0

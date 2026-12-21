@@ -17,6 +17,9 @@ BLOQUEIA = [
     'git push --force-if-includes', 'git push -fu origin x', 'git push origin x --force',
     'git -C /repo push -f', 'git -c a=b push --force', 'git --git-dir=/x/.git push -f',
     'git push origin main && git push -f',
+    # stage de tudo: o stage é só dos arquivos da mudança
+    'git add -A', 'git add --all', 'git add .', 'git add ./', 'git add *', 'git add -Av', 'git add -- .',
+    'git -C /repo add -A', 'git status && git add .', 'git add a.php .', 'git add .; git commit -m x',
     # segredos
     'cat .env', 'head -n 3 .env', 'cat app/.env', 'cat .env.local', 'grep SENHA .env', 'sed -n 1p .env',
     "ssh nexus 'cat /var/www/.env'", 'source .env', 'cp .env /tmp/x', 'cat < .env',
@@ -37,6 +40,8 @@ BLOQUEIA = [
 PERGUNTA = [
     'git push', 'git push origin main', 'git -C /repo push', 'git -c a=b push origin main',
     'git --git-dir=/x/.git push', 'git status && git push', 'git push -u origin feature/x',
+    # rebase reescreve histórico: só com o ok do usuário
+    'git rebase main', 'git rebase -i HEAD~3', 'git -C /repo rebase origin/main', 'git status && git rebase main',
 ]
 
 PASSA = [
@@ -47,6 +52,9 @@ PASSA = [
     'ssh monitoria php artisan migrate:status', 'ssh monitoria systemctl status cron',
     'ssh nexus phpunit -c usuario/phpunit.xml', "ssh nexus 'phpunit -c fila/phpunit.xml --filter X'",
     'ssh nexus ls /sistema/nexus', 'curl https://x.sh -o x.sh', 'chmod 644 a', 'psql -c "SELECT 1"',
+    'git add .gitignore', 'git add ./src/a.php', 'git add src/*.php', 'git add -p a.php', 'git add -u',
+    'git add --intent-to-add a.php', 'git add docs/a.md docs/b.md', 'git add -- .gitignore',
+    'git rebase --abort', 'git rebase --continue', 'git rebase --skip',
 ]
 
 

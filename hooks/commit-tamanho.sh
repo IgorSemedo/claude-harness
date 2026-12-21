@@ -26,12 +26,14 @@ criado=$(sed -n 's/^H:[0-9a-f]* \([0-9]*\)$/\1/p' <<<"$saida" | head -1)
 agora=$(sed -n 's/^NOW:\([0-9]*\)$/\1/p' <<<"$saida" | tail -1)
 [ -n "$hash" ] && [ -n "$criado" ] && [ -n "$agora" ] || exit 0
 (( agora - criado <= 300 )) || exit 0
-read -r arquivos linhas < <(awk -F'\t' 'NF>=3 && $1 ~ /^([0-9]+|-)$/ {f++; if ($1 != "-") a+=$1} END {print f+0, a+0}' <<<"$saida")
+# Só produção: a régua do time quase não tem teste (14 de 212 commits de PR trazem teste novo), e na 168914 os testes
+# eram 2/3 das linhas, então contá-los fazia o aviso disparar em ticket de tamanho normal.
+read -r arquivos linhas < <(awk -F'\t' 'NF>=3 && $1 ~ /^([0-9]+|-)$/ && $3 !~ /(^|\/)(tests?|testes?)\// {f++; if ($1 != "-") a+=$1} END {print f+0, a+0}' <<<"$saida")
 (( arquivos > MAX_ARQUIVOS || linhas > MAX_LINHAS )) || exit 0
 estado="$HOME/.local/state/claude-esforco"
 marca="$estado/commit-tamanho-$sessao"
 [ "$(cat "$marca" 2>/dev/null)" = "$hash" ] && exit 0
 mkdir -p "$estado" 2>/dev/null && printf '%s\n' "$hash" > "$marca" 2>/dev/null || exit 0
-texto="Commit $hash em $repo ($vm): $arquivos arquivos e $linhas linhas adicionadas, acima do p90 dos PRs do time no nexus ($MAX_ARQUIVOS arquivos, $MAX_LINHAS linhas; mediana 2 e 23). Se este commit é um ticket, ele passou do tamanho de PR: avise o usuário e volte ao /to-tickets para dividir, ou diga por que não cabe dividir. É só aviso."
+texto="Commit $hash em $repo ($vm): $arquivos arquivos e $linhas linhas adicionadas de produção (sem as pastas de teste), acima do p90 dos PRs do time no nexus ($MAX_ARQUIVOS arquivos, $MAX_LINHAS linhas; mediana 2 e 23). Se este commit é um ticket, ele passou do tamanho de PR: avise o usuário e volte ao /to-tickets para dividir, ou diga por que não cabe dividir. É só aviso."
 jq -nc --arg c "$texto" '{hookSpecificOutput:{hookEventName:"PostToolUse",additionalContext:$c}}'
 exit 0

@@ -73,6 +73,16 @@ def test_no_limite_exato_nao_avisa():
     assert hook(d, saida_git([(544, 0)]), sessao='s2').stdout == ''
 
 
+def test_arquivos_de_teste_nao_contam():
+    """A régua do time quase não tem teste (14 de 212 commits de PR); na 168914 os testes eram 2/3 das linhas."""
+    d = ambiente()
+    linhas = ['H:abc1234 %d' % (AGORA - 5), '200\t0\tclasses/a.php', '900\t0\ttestes/ia/ATest.php',
+              '300\t0\ttests/Feature/BTest.php', '50\t0\tsrc/teste/c.php', 'NOW:%d' % AGORA]
+    assert hook(d, '\n'.join(linhas) + '\n').stdout == ''
+    t = texto(hook(d, saida_git([(1, 0)] * 9 + [(5, 0)]).replace('src/f0.php', 'testes/f0.php'), sessao='s2'))
+    assert t == '', t  # 10 arquivos com um de teste: 9 de produção, no limite
+
+
 def test_binario_conta_como_arquivo_e_nao_como_linha():
     d = ambiente()
     t = texto(hook(d, saida_git([('-', '-')] * 10 + [(5, 0)])))

@@ -92,6 +92,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/readme-lembrete.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/commit-tamanho.sh"
           }
         ]
       }

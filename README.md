@@ -106,6 +106,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 16/12/2026 | Os 13 min da 165702 no status de 15/12 não são divididos com outra tarefa | decisão do Igor; fecha o ponto que estava em aberto |
 | 18/12/2026 | Fluxo pocock: roteiro manual acumulado por tarefa em `roteiro-manual.md` (o pai acrescenta a seção de cada ticket ao fechá-lo) e executado inteiro num gate de testes manuais, fase nova entre o `/implement` e o `/pr`; o desenvolvimento só é concluído com todos os itens aprovados (`fluxos/pocock/fluxo.md`, fase 7 e Adaptações) | pedido do Igor na 168914: conferir tela a cada ticket interrompe o ritmo e ele não quer pedir o gate em toda tarefa. Só no fluxo pocock; o fluxo `org` não foi alterado |
 | 18/12/2026 | Playwright MCP no escopo do usuário (`claude mcp add playwright -s user`, `@playwright/mcp@0.0.88` fixado, Chrome do sistema, perfil em `~/.cache/playwright-mcp-perfil`, saída em `~/.cache/playwright-mcp-saida`, `--allowed-origins` só `local`, `local-1` e `local-2.cloudnexcore.com.br`), para a checagem de tela por ticket do fluxo pocock (Adaptações do `fluxo.md`) | pedido do Igor na 168914: o navegador do app pede permissão a cada clique, sem opção de liberar de vez. Login no dev pelo valor descartável que o modo dev aceita, nunca senha real. A liberação das ferramentas `mcp__playwright__*` nas permissões é do Igor |
+| 21/12/2026 | MCP `claude-academy` (`https://academy.claude.com/mcp`, HTTP, sem login, só leitura) adicionado no escopo do usuário com `claude mcp add --transport http -s user`, para ler o curso The AI-Native SDLC Playbook numa sessão nova | o Igor apontou o conector do diretório (Anthropic); o registro de MCPs não o achava por busca. Fica em `~/.claude.json`, fora do git. Ferramentas só carregam numa sessão nova; remover com `claude mcp remove claude-academy -s user` |
 
 ## Continuidade entre sessões
 
@@ -160,7 +161,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 | Regras do ambiente selbetti | `ambientes/selbetti-desenvolvimento.md` | carregadas pelo link `~/projetos/CLAUDE.md` ao ler arquivos sob `~/projetos`: VMs, git via ssh e cache de credencial, proibições de deploy e banco |
 | Vault | `~/vault` (raiz com git próprio, sem o conteúdo da empresa) e `~/vault/Trabalho` (git próprio, histórico antigo; tag `antes-da-reorganizacao`), sem remoto | `Trabalho/` tem `00-Inbox`, `10-Tarefas` (estado e pendências), `20-Areas` (`<repo>/` e `infraestrutura/`), `50-Diario` e `90-Arquivo`; a raiz tem README, `Modelos/` e `.obsidian`; aberto no Obsidian |
 | Skills comuns | `skills/esforco-do-dia`, `skills/padroes-de-codigo`, `skills/implement-pocock` | `implement-pocock` é a cópia pessoal da `implement` do plugin sem a trava `disable-model-invocation`, para o subagente de ticket (`hooks/conferir-implement-pocock.sh`, chamado pelo `estado-inicio.sh`, avisa quando o plugin muda o roteiro); `esforco-do-dia` grava o registro do dia em `~/vault/Trabalho/50-Diario/` (tempo pelas janelas do hook `esforco-registro.sh`, atividades pelos commits e pelo vault; o cálculo está em `janelas.py`, com testes em `janelas_test.py`); `padroes-de-codigo` está desativada (`SKILL.md.desativada`) até o Igor refazê-la |
-| MCPs do usuário | `~/.claude.json` (fora do git: não vem na instalação em outra máquina) | `playwright` (decisão de 18/12/2026) e `azure-devops` (leitura de cards); recriar com `claude mcp add -s user`, sem token no comando |
+| MCPs do usuário | `~/.claude.json` (fora do git: não vem na instalação em outra máquina) | `playwright` (decisão de 18/12/2026), `azure-devops` (`npx -y @azure-devops/mcp selbettidev`, leitura de cards) e `claude-academy` (decisão de 21/12/2026); recriar com `claude mcp add -s user`, sem token no comando |
 | Notificação | `settings.json` | `notify-send` quando o Claude precisa de atenção |
 
 ## Onde parou
@@ -215,9 +216,11 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
       rodar o mesmo revisor nos tickets sem defeito (01, 02, 04, 05, 07) para medir o ruído (achado falso por ticket);
       sem isso, o acerto de 2 em 3 não diz quanto custa de falso alarme.
 - [ ] Curso "The AI-Native SDLC Playbook" (Claude Academy) como fonte de contexto para o harness e o loop de agentes
-  (pedido do Igor, 21/12/2026). Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. Nenhum MCP de
-  cursos aparece no registro nem nos conectores desta máquina (busca por academy, course e training deu vazio), então o
-  caminho é o navegador do app ou o Chrome com o login do Igor, ou ele colar o conteúdo; confirmar antes de assumir.
+  (pedido do Igor, 21/12/2026). Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
+  (`https://academy.claude.com/mcp`, sem login, 4 ferramentas de leitura: `search_academy`, `list_content`,
+  `get_content`, `show_content`; lição de quiz ou só para membros não devolve o texto) foi adicionado em 21/12/2026 e
+  só carrega numa sessão nova. Começar por `list_content` ou `search_academy` pelo índice do curso e pedir ao Igor
+  quais módulos ler, por causa do limite de uso.
   (2) Extrair, com a fonte de cada ponto, o que o curso recomenda para um SDLC com agentes: paradas e portões humanos,
   revisão, testes, estado entre sessões, medição. (3) Cruzar com o que o harness já tem (O que existe) e separar lacuna
   real de coisa resolvida. Lacunas já medidas em 21/12 para o curso confirmar ou contrariar: `code-review` sem registro

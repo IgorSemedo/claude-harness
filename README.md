@@ -107,6 +107,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 18/12/2026 | Fluxo pocock: roteiro manual acumulado por tarefa em `roteiro-manual.md` (o pai acrescenta a seção de cada ticket ao fechá-lo) e executado inteiro num gate de testes manuais, fase nova entre o `/implement` e o `/pr`; o desenvolvimento só é concluído com todos os itens aprovados (`fluxos/pocock/fluxo.md`, fase 7 e Adaptações) | pedido do Igor na 168914: conferir tela a cada ticket interrompe o ritmo e ele não quer pedir o gate em toda tarefa. Só no fluxo pocock; o fluxo `org` não foi alterado |
 | 18/12/2026 | Playwright MCP no escopo do usuário (`claude mcp add playwright -s user`, `@playwright/mcp@0.0.88` fixado, Chrome do sistema, perfil em `~/.cache/playwright-mcp-perfil`, saída em `~/.cache/playwright-mcp-saida`, `--allowed-origins` só `local`, `local-1` e `local-2.cloudnexcore.com.br`), para a checagem de tela por ticket do fluxo pocock (Adaptações do `fluxo.md`) | pedido do Igor na 168914: o navegador do app pede permissão a cada clique, sem opção de liberar de vez. Login no dev pelo valor descartável que o modo dev aceita, nunca senha real. A liberação das ferramentas `mcp__playwright__*` nas permissões é do Igor |
 | 21/12/2026 | MCP `claude-academy` (`https://academy.claude.com/mcp`, HTTP, sem login, só leitura) adicionado no escopo do usuário com `claude mcp add --transport http -s user`, para ler o curso The AI-Native SDLC Playbook numa sessão nova | o Igor apontou o conector do diretório (Anthropic); o registro de MCPs não o achava por busca. Fica em `~/.claude.json`, fora do git. Ferramentas só carregam numa sessão nova; remover com `claude mcp remove claude-academy -s user` |
+| 21/12/2026 | O curso The AI-Native SDLC Playbook (Claude Academy, 14 lições) é fonte contínua de contexto para o harness inteiro, não só para o controle do revisor: serve ao `CLAUDE.md`, hooks, skills, agentes, ao fluxo `pocock` de hoje e a um futuro fluxo Superpowers/Anthropic. Cada lição lida gera achados com a fonte (lição e trecho), cruzados com O que existe; lacuna real vira passo ou pendência, resolvido sai. Nada é copiado para o harness sem evidência local e ok meu | pedido do Igor em 21/12/2026: evoluir o harness continuamente com o que o curso recomenda, para todos os fluxos, não só para a pendência do controle. Premissa: o curso é material da Anthropic para organizações, parte dele (CI, evals em pipeline) pode não caber nos repositórios do time, onde o harness não cria arquivos |
 
 ## Continuidade entre sessões
 
@@ -216,7 +217,12 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
       rodar o mesmo revisor nos tickets sem defeito (01, 02, 04, 05, 07) para medir o ruído (achado falso por ticket);
       sem isso, o acerto de 2 em 3 não diz quanto custa de falso alarme.
 - [ ] Curso "The AI-Native SDLC Playbook" (Claude Academy) como fonte de contexto para o harness e o loop de agentes
-  (pedido do Igor, 21/12/2026). Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
+  (pedido do Igor, 21/12/2026).
+  Escopo ampliado em 21/12/2026 (ver Decisões): o curso alimenta o harness todo, o `pocock` e o futuro fluxo
+  Superpowers/Anthropic. Lições (`/courses/ai-native-sdlc-playbook/<slug>`): introduction, capture-intent,
+  requirements-and-design, plan-mode, claude-md, skills-as-institutional-knowledge, parallel-sessions-and-subagents,
+  give-claude-a-feedback-loop, continuous-evals-in-ci, ai-in-the-pr-review-loop, hooks-as-approval-gates,
+  ci-cd-integration-and-deployment, closing-the-loop-on-metrics, closing-thoughts-and-resources. Lidas: nenhuma ainda. Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
   (`https://academy.claude.com/mcp`, sem login, 4 ferramentas de leitura: `search_academy`, `list_content`,
   `get_content`, `show_content`; lição de quiz ou só para membros não devolve o texto) foi adicionado em 21/12/2026 e
   só carrega numa sessão nova. Começar por `list_content` ou `search_academy` pelo índice do curso e pedir ao Igor

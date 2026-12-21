@@ -152,6 +152,40 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 
+### Escada de confiança
+
+Quanto o pai faz sem mim depende da categoria do ticket, e cada categoria sobe ou desce um degrau só com a evidência
+do `confiabilidade.md`. Categorias: regra (lógica e banco), tela, implantação (script, migração, cron, `diffBD`) e
+relatório. No `/to-tickets`, cada ticket ganha `Categoria:` no topo, ao lado de `Status:`, com uma ou mais; ticket
+criado antes desta regra recebe a dele no aceite. Vale o degrau mais baixo entre as categorias do ticket.
+
+| Degrau | O pai faz sem mim | Eu ainda faço |
+|---|---|---|
+| 0 | implementa, testa, revisa e aceita o ticket que eu disparo, ou o intervalo que eu peço (regra Lote) | disparo cada fase e cada ticket, aprovo spec e tickets, executo o gate manual inteiro, reviso antes do PR |
+| 1 | encadeia os tickets desbloqueados da categoria sem eu pedir o intervalo, com as travas da regra Lote | aprovo spec e tickets, gate manual inteiro |
+| 2 | tira do gate manual o que a checagem de tela e os testes já conferiram | aprovo spec e tickets, o resto do gate |
+| 3 | segue do `/to-tickets` ao `/implement` se a tabela de Cobertura fechar sem lacuna | aprovo a spec, reviso o PR |
+
+Degrau atual de cada categoria (mudar exige o meu ok, registrado nas Decisões do README do harness):
+
+| Categoria | Degrau | Desde |
+|---|---|---|
+| regra | 0 | 21/12/2026 |
+| tela | 0 | 21/12/2026 |
+| implantação | 0 | 21/12/2026 |
+| relatório | 0 | 21/12/2026 |
+
+- Ticket limpo: nenhum defeito dele no `confiabilidade.md` com etapa gate manual, Igor, PR do time ou depois do
+  merge. Defeito pego pelos testes do subagente, pela revisão, pelo aceite pelo diff ou pela checagem de tela não conta
+  contra: é o harness contendo.
+- Subida: 5 tickets limpos seguidos na categoria desde a última mudança de degrau (ponto de partida, sem medição). Na
+  soma do fim da tarefa, o pai conta por categoria, lendo o `confiabilidade.md` e a `Categoria:` dos tickets das
+  tarefas desde a data da tabela, e propõe a subida.
+- Descida: defeito pego no gate manual, por mim ou depois zera a contagem e desce a categoria um degrau. Vale na hora
+  na tarefa em andamento; o pai avisa e propõe a mudança da tabela.
+- Teto: degrau 2 em diante só com o verificador de contexto limpo, ou outra checagem que pegue defeito de implantação
+  e de tela antes de mim. Até lá, o máximo é o 1.
+
 ## Fim
 
 Diário por passo de ticket (decidido em 16/12/2026, para não perder o fio da história): no `/implement`, cada passo

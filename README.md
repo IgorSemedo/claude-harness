@@ -204,8 +204,14 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
       repositório só pela revisão, via `git show`). Achou o do 03 e o do 06, com arquivo e linha, e errou o do 08 (o
       "×" coberto pelo painel de filtros), embora tenha achado dois outros problemas de CSS que existem no código. Viés
       meu: os prompts do 03 e do 06 citavam deploy e "sequência de mudanças de limite", pistas para o defeito; o
-      resultado vale como teto, não como taxa. Falta repetir com prompt idêntico e neutro nos três antes de tirar a
-      conferência do pai de qualquer tipo de ticket.
+      resultado vale como teto, não como taxa.
+    - Repetição neutra em 21/12/2026 (prompt idêntico nos três, sem pista de área, revisores novos): mesmo resultado.
+      03 e 06 achados de novo (sequência rebobinada pelo `diffBD`; rearme por valor de limite), 08 errado de novo (o
+      "×" coberto pelo painel). Os achados extras também se repetiram nas duas rodadas (`dashboard.tpl` sem o CSS do
+      banner, `diffBD instala` em base existente suprimindo a carga da voz, pool de e-mail por `microtime`, guarda de
+      esquema da rodada), o que os torna candidatos sérios, ainda não conferidos na tela ou no banco. Falta o controle:
+      rodar o mesmo revisor nos tickets sem defeito (01, 02, 04, 05, 07) para medir o ruído (achado falso por ticket);
+      sem isso, o acerto de 2 em 3 não diz quanto custa de falso alarme.
 - [~] Fluxo da organização (`org`): em espera desde 14/12/2026 porque os devs do plugin Fluxo SDD pediram para não
   usá-lo ainda. Falta conferir numa sessão nova com `fluxo@org` (`/context`) que o `fluxo.md` entra; subagente não
   serve de prova, recebe o `CLAUDE.md` do início da sessão que o criou. O manifesto está sem skills até o plugin voltar.

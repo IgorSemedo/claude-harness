@@ -148,7 +148,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 | O quê | Onde | O que faz |
 |---|---|---|
 | Regras gerais e de segurança | `CLAUDE.md` | postura, comunicação, continuidade, código, git, proibições; o processo é do fluxo da sessão |
-| Proteção de comandos | `hooks/guard-bash.sh`, `hooks/testes/guard_bash_test.py` | testes (bloqueios, push que pergunta e comandos que passam; um mutante sem a regra de force-push é detectado; editar o teste só por Write/Edit, o heredoc cai no próprio guard); bloqueia force-push em qualquer forma, leitura de `.env` e do token do Azure DevOps (inclusive via ssh), a suíte `testes/phpunit.xml` da nexus e a fila `default`, o cron e o worker da monitoria; devolve "ask" para todo push |
+| Proteção de comandos | `hooks/guard-bash.sh`, `hooks/testes/guard_bash_test.py` | testes (bloqueios, push que pergunta e comandos que passam; um mutante sem a regra de force-push é detectado; editar o teste só por Write/Edit, o heredoc cai no próprio guard); bloqueia force-push em qualquer forma, leitura de `.env` e do token do Azure DevOps (inclusive via ssh), a suíte `testes/phpunit.xml` da nexus e a fila `default`, o cron e o worker da monitoria; devolve "ask" para todo push; falha fechada: se o `jq` falhar ou faltar, bloqueia (21/12/2026, achado do curso) |
 | Permissões | `settings.json` | `deny` de segredos e force-push, `ask` de push, instalação e `sudo`, `allow` de git de leitura, `add`, `commit` e phpunit da monitoria; atribuição de commit e PR vazia (o modelo padrão é da organização, ver Decisões de 15/12) |
 | Avisos de escrita | `hooks/format.sh`, `hooks/travessao.sh` | formata só onde o projeto já formata; avisa travessão gravado por Write ou Edit |
 | Escolha de fluxo | `hooks/estado-prompt.sh`, `fluxo-lib.sh`, `fluxo-skill.sh`, `fluxos/` | `fluxo@<nome>` fixa um fluxo por sessão e injeta o `fluxo.md`; skill de outro fluxo é negada; fluxos: `pocock` (plugin `mattpocock-skills`) e `org` (manifesto vazio, esperando o plugin da organização) |
@@ -223,8 +223,7 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   requirements-and-design, plan-mode, claude-md, skills-as-institutional-knowledge, parallel-sessions-and-subagents,
   give-claude-a-feedback-loop, continuous-evals-in-ci, ai-in-the-pr-review-loop, hooks-as-approval-gates,
   ci-cd-integration-and-deployment, closing-the-loop-on-metrics, closing-thoughts-and-resources. Lidas: as 14 em 21/12/2026. Achados, lacunas por prioridade e candidatos a mudança (cada um pede ok) em
-  `~/vault/Trabalho/00-Inbox/curso-ai-native-sdlc-achados-2026-12-21.md`. Achado de prioridade A confirmado no código:
-  `hooks/guard-bash.sh:4` falha aberta quando o `jq` falha (sai 0 e libera). Próximo: ok do Igor para os candidatos
+  `~/vault/Trabalho/00-Inbox/curso-ai-native-sdlc-achados-2026-12-21.md`. Achado de prioridade A (guard falhando aberto sem o `jq`) corrigido em 21/12/2026, com teste. Próximo: ok do Igor para os candidatos
   e escolha dos próximos cursos (ordem sugerida no arquivo: subagents, agent skills, Claude Code in action). Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
   (`https://academy.claude.com/mcp`, sem login, 4 ferramentas de leitura: `search_academy`, `list_content`,
   `get_content`, `show_content`; lição de quiz ou só para membros não devolve o texto) foi adicionado em 21/12/2026 e

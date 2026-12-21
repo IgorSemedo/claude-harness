@@ -84,6 +84,16 @@ def test_entrada_sem_comando_nao_quebra():
     assert r.returncode == 0 and r.stdout == ''
 
 
+def test_falha_fechada_sem_jq_ou_com_entrada_invalida():
+    # entrada que o jq não lê: o hook não pode liberar o comando por não conseguir olhá-lo
+    r = subprocess.run([HOOK], input='isto nao e json', capture_output=True, text=True)
+    assert r.returncode == 2 and 'Bloqueado pelo harness' in r.stderr
+    # jq ausente do PATH (bash por caminho absoluto, PATH vazio de jq)
+    r = subprocess.run(['/bin/bash', HOOK], input=json.dumps({'tool_input': {'command': 'git reset --hard'}}),
+                       capture_output=True, text=True, env={'PATH': '/nonexistent'})
+    assert r.returncode == 2 and 'Bloqueado pelo harness' in r.stderr
+
+
 if __name__ == '__main__':
     n = 0
     for nome, fn in sorted(globals().items()):

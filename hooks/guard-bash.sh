@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # PreToolUse/Bash: bloqueia comandos destrutivos antes de rodar.
 # Sair com código 2 bloqueia a ação; o texto em stderr volta ao modelo.
-cmd=$(jq -r '.tool_input.command // ""')
+cmd=$(jq -r '.tool_input.command // ""') || {
+  echo "Bloqueado pelo harness (~/.claude/hooks/guard-bash.sh): o jq falhou ou não está instalado, então o comando não pôde ser conferido. Avise o usuário." >&2
+  exit 2
+}
 perigo='rm -rf? +(/|~|\*|\$HOME)( |$)|git reset --hard|git clean -[a-z]*f|DROP +(TABLE|DATABASE)|TRUNCATE +TABLE|chmod -R 777|(curl|wget)[^|]*\| *(sudo +)?(ba)?sh|(cat|less|head|tail|more) +[^|;]*\.env( |$)'
 
 bloqueia() {

@@ -106,9 +106,14 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
 Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova nem parada extra.
 
 - Critério de aceite (`/to-tickets`): todo ticket traz critérios observáveis, cada um com um exemplo concreto
-  (dado, quando, então) tirado do card ou da spec. Descreve resultado, nunca solução.
-- Cobertura (`/to-tickets`): antes de pedir o meu ok, mostre uma tabela decisão da spec para ticket. Decisão sem
-  ticket e ticket sem decisão que o justifique voltam para ajuste. Depois da aprovação, ticket novo só com o meu ok.
+  (dado, quando, então) tirado do card ou da spec. Descreve resultado, nunca solução. Ticket que toca banco,
+  implantação ou tela traz também critério de prontidão de produção (implantação pelo `diffBD` ou `migrate` numa
+  instalação existente, volume, falha, réplica) e de experiência (a tela usada de verdade), porque 3 dos 4 defeitos
+  que escaparam na 168914 estavam aí sem critério. Cada critério diz como será conferido (nome do teste automatizado,
+  item do roteiro manual ou checagem de tela), e a caixa só é marcada com essa evidência.
+- Cobertura (`/to-tickets`): antes de pedir o meu ok, mostre uma tabela decisão da spec para ticket, com a
+  verificação de cada critério. Decisão sem ticket, ticket sem decisão que o justifique e critério sem verificação
+  voltam para ajuste. Depois da aprovação, ticket novo só com o meu ok.
 - Premissa não validada (`/to-spec` e `/to-tickets`): dúvida aberta com a PO entra na spec como "Premissa não
   validada", e o ticket que depende dela leva a mesma marca e o nome da dúvida.
 - Spike (antes do `/to-tickets`): risco técnico que só se resolve rodando vira spike curto na VM com a `prototype`,
@@ -124,10 +129,19 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   escopo; vira pendência com o motivo) ou falso alarme (o trecho não confirma, ou não é defeito). Ao fechar a
   tarefa, o pai grava no `estado.md` uma linha com o total e a divisão (ex.: 12 achados: 7 corrigidos, 2 descartados,
   3 falsos alarmes).
+- Registro de confiabilidade (todas as fases): o pai mantém no `estado.md` a tabela `## Registro de confiabilidade`
+  (quando, ticket, tipo, etapa que pegou, lente, commit), com uma linha no mesmo turno de cada evento. Tipo: decisão
+  (eu decidi algo que só eu podia), mecânica (eu fiz algo que o harness poderia ter feito) ou defeito (algo errado
+  achado depois que o subagente deu o ticket por pronto). Etapa: testes do subagente, revisão, aceite pelo diff,
+  checagem de tela, gate manual, Igor, PR do time ou depois do merge. Lente, só para defeito: integridade funcional,
+  prontidão de produção, adequação ao problema ou experiência. Ao fechar a tarefa, o pai soma a tabela numa linha e
+  eu confiro a classificação. Intervenção mecânica que aparecer duas vezes vira proposta de automação.
 - Aceite do ticket (`/implement`): antes de dar o ticket por fechado, o pai lê o diff, não só o relatório. Ele anota
   o hash do HEAD antes de despachar o subagente e, na VM, roda `git diff --stat <base>..HEAD` e `git status`; confere
-  que só há arquivos do ticket (inclusive os novos e os sem commit), que nenhum teste foi enfraquecido e que o relatório
-  não omite nada. Diff acima de 544 linhas: `--stat` primeiro e leitura só do que o relatório não explica.
+  que só há arquivos do ticket (inclusive os novos e os sem commit), que nenhum teste foi enfraquecido, que o relatório
+  não omite nada e que todo critério tem a verificação marcada. Diff acima de 544 linhas de produção: `--stat` primeiro
+  e leitura só do que o relatório não explica. Ao aceitar, grava no `Status:` do ticket os hashes de todos os commits
+  dele, inclusive os de ajuste; correção posterior entra na mesma linha e no registro como defeito.
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 

@@ -18,7 +18,8 @@ O `.gitignore` funciona como lista de permissões: ignora tudo e libera só o ha
 | `commands/` | comandos de barra (ainda sem nenhum) |
 
 Fica **fora** do git: estado da ferramenta (`projects/`, `sessions/`, `cache/`,
-histórico, credenciais). Detalhes de projetos da empresa ficam no vault (`~/vault/Trabalho/20-Areas/`), não aqui.
+histórico, credenciais) e `skills/synced/`, que o app cria para sincronizar as skills da conta do claude.ai
+(ignorada no `.gitignore` em 21/12/2026; as skills do harness ficam em `skills/<nome>`). Detalhes de projetos da empresa ficam no vault (`~/vault/Trabalho/20-Areas/`), não aqui.
 
 ## Repositório
 

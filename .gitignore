@@ -12,6 +12,8 @@
 !hooks/**
 !skills/
 !skills/**
+# skills/synced é do app (sincronismo de skills da conta do claude.ai), não do harness
+skills/synced/
 !agents/
 !agents/**
 !commands/

@@ -124,6 +124,10 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   escopo; vira pendência com o motivo) ou falso alarme (o trecho não confirma, ou não é defeito). Ao fechar a
   tarefa, o pai grava no `estado.md` uma linha com o total e a divisão (ex.: 12 achados: 7 corrigidos, 2 descartados,
   3 falsos alarmes).
+- Aceite do ticket (`/implement`): antes de dar o ticket por fechado, o pai lê o diff, não só o relatório. Ele anota
+  o hash do HEAD antes de despachar o subagente e, na VM, roda `git diff --stat <base>..HEAD` e `git status`; confere
+  que só há arquivos do ticket (inclusive os novos e os sem commit), que nenhum teste foi enfraquecido e que o relatório
+  não omite nada. Diff acima de 544 linhas: `--stat` primeiro e leitura só do que o relatório não explica.
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 

@@ -116,6 +116,14 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
 - Revisores (`code-review`): os 2 subagentes (Standards e Spec) saem com `subagent_type` `general-purpose` e `model`
   `sonnet`, para não herdarem o Opus quando eu troquei a sessão para ele. Cada um traz o diff e as fontes no prompt;
   eu confiro o trecho citado antes de afirmar.
+- Relatório do ticket (`/implement`): o subagente devolve, nesta ordem: hash do commit, contagem dos testes, passos
+  manuais, achados da `code-review` (cada um com a fonte, Standards ou Spec, e o tratamento) e obstáculos: o que o
+  bloqueou, o que contornou, o que não fez e por quê, e todo arquivo fora do ticket que tocou.
+- Destino dos achados (`code-review`): depois de conferir o trecho citado, o pai grava no arquivo do ticket a seção
+  `## Achados da revisão`, com um destino por achado: corrigido (virou ajuste commitado), descartado (real, fora do
+  escopo; vira pendência com o motivo) ou falso alarme (o trecho não confirma, ou não é defeito). Ao fechar a
+  tarefa, o pai grava no `estado.md` uma linha com o total e a divisão (ex.: 12 achados: 7 corrigidos, 2 descartados,
+  3 falsos alarmes).
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 

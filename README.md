@@ -193,6 +193,14 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
     Spec Kit, OpenSpec e BMAD gravam pastas e skills no repositório; o GSD traz hooks que disputam com os nossos.
   - [ ] Medir as 6 regras da seção Reforços (a dos revisores da `code-review` entrou em 15/12) do `fluxo.md` no primeiro ticket real: quais o agente seguiu, quais
     geraram ruído e se alguma precisa virar mais curta ou sair.
+    - Medição parcial em 21/12/2026 (tickets 01 a 08 da 168914, pelo registro do vault): 3 defeitos passaram pelos
+      testes do subagente e pelo `code-review` e foram pegos por humano (03 sequência do `diffBD` baixando abaixo da
+      marca, pelo pai; 06 regra de rearme, pelo Igor; 08 "×" coberto pelo painel, pelo pai na tela); 1 pego pela
+      parada do subagente (06, e-mail real no dev); 1 pego pela suíte (06, dono das views); 5 tickets sem defeito
+      (01, 02, 04, 05, 07). O `code-review` só tem achado registrado no 09 (4 correções); no 03 a 08 o registro não diz
+      se rodou. Limite: n=8, uma tarefa, e só conta o que alguém viu (o escape real aparece no gate manual e no PR).
+      Falta: o subagente registrar a revisão em cada ticket (achados, corrigidos, descartados) e um backtest dos 3
+      defeitos contra um revisor independente antes de tirar qualquer parada do pai.
 - [~] Fluxo da organização (`org`): em espera desde 14/12/2026 porque os devs do plugin Fluxo SDD pediram para não
   usá-lo ainda. Falta conferir numa sessão nova com `fluxo@org` (`/context`) que o `fluxo.md` entra; subagente não
   serve de prova, recebe o `CLAUDE.md` do início da sessão que o criou. O manifesto está sem skills até o plugin voltar.

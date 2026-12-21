@@ -222,7 +222,10 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   Superpowers/Anthropic. Lições (`/courses/ai-native-sdlc-playbook/<slug>`): introduction, capture-intent,
   requirements-and-design, plan-mode, claude-md, skills-as-institutional-knowledge, parallel-sessions-and-subagents,
   give-claude-a-feedback-loop, continuous-evals-in-ci, ai-in-the-pr-review-loop, hooks-as-approval-gates,
-  ci-cd-integration-and-deployment, closing-the-loop-on-metrics, closing-thoughts-and-resources. Lidas: nenhuma ainda. Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
+  ci-cd-integration-and-deployment, closing-the-loop-on-metrics, closing-thoughts-and-resources. Lidas: as 14 em 21/12/2026. Achados, lacunas por prioridade e candidatos a mudança (cada um pede ok) em
+  `~/vault/Trabalho/00-Inbox/curso-ai-native-sdlc-achados-2026-12-21.md`. Achado de prioridade A confirmado no código:
+  `hooks/guard-bash.sh:4` falha aberta quando o `jq` falha (sai 0 e libera). Próximo: ok do Igor para os candidatos
+  e escolha dos próximos cursos (ordem sugerida no arquivo: subagents, agent skills, Claude Code in action). Retomada em sessão nova (`harness@`, pedir o briefing): (1) ler o curso. O MCP `claude-academy`
   (`https://academy.claude.com/mcp`, sem login, 4 ferramentas de leitura: `search_academy`, `list_content`,
   `get_content`, `show_content`; lição de quiz ou só para membros não devolve o texto) foi adicionado em 21/12/2026 e
   só carrega numa sessão nova. Começar por `list_content` ou `search_academy` pelo índice do curso e pedir ao Igor

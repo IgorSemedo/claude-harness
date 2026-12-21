@@ -199,8 +199,13 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
       parada do subagente (06, e-mail real no dev); 1 pego pela suíte (06, dono das views); 5 tickets sem defeito
       (01, 02, 04, 05, 07). O `code-review` só tem achado registrado no 09 (4 correções); no 03 a 08 o registro não diz
       se rodou. Limite: n=8, uma tarefa, e só conta o que alguém viu (o escape real aparece no gate manual e no PR).
-      Falta: o subagente registrar a revisão em cada ticket (achados, corrigidos, descartados) e um backtest dos 3
-      defeitos contra um revisor independente antes de tirar qualquer parada do pai.
+      Falta: o subagente registrar a revisão em cada ticket (achados, corrigidos, descartados).
+    - Backtest em 21/12/2026: um revisor Opus independente por defeito (diff, spec, ticket sem comentários e o
+      repositório só pela revisão, via `git show`). Achou o do 03 e o do 06, com arquivo e linha, e errou o do 08 (o
+      "×" coberto pelo painel de filtros), embora tenha achado dois outros problemas de CSS que existem no código. Viés
+      meu: os prompts do 03 e do 06 citavam deploy e "sequência de mudanças de limite", pistas para o defeito; o
+      resultado vale como teto, não como taxa. Falta repetir com prompt idêntico e neutro nos três antes de tirar a
+      conferência do pai de qualquer tipo de ticket.
 - [~] Fluxo da organização (`org`): em espera desde 14/12/2026 porque os devs do plugin Fluxo SDD pediram para não
   usá-lo ainda. Falta conferir numa sessão nova com `fluxo@org` (`/context`) que o `fluxo.md` entra; subagente não
   serve de prova, recebe o `CLAUDE.md` do início da sessão que o criou. O manifesto está sem skills até o plugin voltar.

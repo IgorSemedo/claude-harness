@@ -182,9 +182,22 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
 - Fluxo `pocock`: usado na tarefa 168914 (16 tickets publicados; pelos commits do vault, o 08 concluído e o 09 em andamento),
   com subagente por ticket e gate de testes manuais. Reforços ainda não medidos. O `org` segue em espera.
 - Backtest dos revisores independentes feito (resultado em Próximos passos); o controle nos tickets limpos ficou
-  adiado por limite de uso (Pendências). Próxima entrada de contexto: o curso The AI-Native SDLC Playbook, que o Igor vai ler.
-- Abertos de hoje: lembrete depois de commit no harness sem atualizar o README; o "Onde parou" e o plano da 168914 estão
-  atrás do que foi feito (do vault, não mexo sem pedido); diários de 17 a 21/12 sem commit no vault, que não tem backup.
+  adiado por limite de uso (Pendências).
+- 21/12, cursos da Academy (SDLC playbook, subagents, agent skills, Claude Code in action, equipes humano-agente, AI
+  Fluency for builders) cruzados com o harness; achados no `00-Inbox/curso-ai-native-sdlc-achados-2026-12-21.md` e
+  desenho no `00-Inbox/desenho-confiabilidade-autonomia-2026-12-21.md`. Feito e commitado: guard falhando fechado,
+  trava do stage de tudo, pergunta em rebase, `onFailure: block` medido com `claude -p`; aviso de tamanho do commit
+  (só produção); no `pocock`, relatório do ticket, destino dos achados, aceite pelo diff, registro de confiabilidade em
+  `confiabilidade.md`, critérios por lente com verificação nomeada e lote com teto de uso (80% da janela de 5 h, 70% da
+  semanal). Avaliados e não feitos: agente de ticket próprio; auditoria dos hooks dos plugins (só o `mattpocock-skills`
+  é auditável).
+- Próximo: medir as regras novas na continuação da 168914 (tickets 12 a 16, primeiro uso do lote; a sessão dessa
+  tarefa precisa redigitar `fluxo@pocock` para pegar o fluxo novo). Depois, com os dados: escada de confiança (parte 3
+  do desenho) e verificador de contexto limpo. Pendentes menores: pergunta de premissas e trade-offs no relatório do
+  ticket, tabela de limites por agente, rotina local. Decisões do Igor em aberto: PR por incremento (mexe no processo
+  de entrega de 16/12) e backup do vault.
+- Abertos: o plano da 168914 está atrás do que foi feito (do vault, não mexo sem pedido); diários de 17 a 21/12 sem
+  commit no vault, que não tem backup.
 
 
 ## Próximos passos

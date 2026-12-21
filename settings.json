@@ -50,7 +50,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.claude/hooks/guard-bash.sh"
+            "command": "~/.claude/hooks/guard-bash.sh",
+            "onFailure": "block"
           }
         ]
       },

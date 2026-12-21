@@ -102,6 +102,14 @@ def test_falha_fechada_sem_jq_ou_com_entrada_invalida():
     assert r.returncode == 2 and 'Bloqueado pelo harness' in r.stderr
 
 
+def test_settings_bloqueia_se_o_guard_falhar():
+    """Sem onFailure=block, um guard que some ou sai com 1 libera o comando (medido em 21/12/2026 com claude -p)."""
+    settings = json.loads((Path(HOOK).resolve().parents[1] / 'settings.json').read_text())
+    hooks = [h for g in settings['hooks']['PreToolUse'] if g['matcher'] == 'Bash' for h in g['hooks']
+             if h['command'].endswith('guard-bash.sh')]
+    assert len(hooks) == 1 and hooks[0].get('onFailure') == 'block', hooks
+
+
 if __name__ == '__main__':
     n = 0
     for nome, fn in sorted(globals().items()):

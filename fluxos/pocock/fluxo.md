@@ -143,6 +143,12 @@ Regras que o plugin não traz. Cada uma entra no comando indicado, sem fase nova
   não omite nada e que todo critério tem a verificação marcada. Diff acima de 544 linhas de produção: `--stat` primeiro
   e leitura só do que o relatório não explica. Ao aceitar, grava no `Status:` do ticket os hashes de todos os commits
   dele, inclusive os de ajuste; correção posterior entra na mesma linha e no registro como defeito.
+- Lote (`/implement`, só quando eu pedir um intervalo, como "do 12 ao 16"): o pai despacha um ticket por vez, em
+  ordem de dependência, com o aceite pelo diff e o registro de cada um, sem esperar meu pedido entre eles. Antes de
+  cada despacho lê os limites do plano com `mcp__ccd_session_mgmt__get_usage` e não despacha se o uso mais o custo do
+  último ticket passar de 80% da janela de 5 h ou de 70% da semanal; o custo de cada ticket (percentual antes e depois)
+  vai para o `confiabilidade.md`. Para também numa parada do subagente, numa regra de Parada ou num defeito achado no
+  aceite (sem seguir para quem depende dele). Sem a ferramenta, sem lote. No fim, um resumo por ticket.
 - Parada (`/implement`): pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora do ticket, se o
   mesmo teste falhar duas vezes pelo mesmo motivo ou se o ticket passar do tamanho de PR do time.
 

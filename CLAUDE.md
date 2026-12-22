@@ -143,6 +143,11 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   em correção pequena. A sessão principal não faz nenhum dos três: define o que mudar, despacha, confere o resultado e
   leva a decisão para mim. Com a mudança aprovada por mim, esses três não pedem outro ok. Achado da revisão volta para quem
   é dono: teste para quem testa, código para quem altera; quem revisou só confere de novo.
+- **EXTREMA IMPORTÂNCIA: o teste nunca é alterado para que código ruim passe.** Teste falhando, quem muda é o código. É proibido trocar
+  o valor esperado pelo que o código devolve, afrouxar, pular ou apagar teste, esconder o erro, mexer em massa, configuração ou filtro
+  para o caso não rodar, ou fazer o código reconhecer que está em teste. Teste só muda quando o ticket, a spec ou eu mostrar que ele
+  está errado, só por quem escreve teste e com o motivo citado; teste que já existia pede o meu ok, a menos que o ticket diga a mudança
+  com todas as letras. Quem altera o código e acha o teste errado para e explica. Teste enfraquecido achado na revisão barra o aceite.
 - Cada subagente tem um objetivo único, recortado por responsabilidade e nunca por tecnologia.
   Consolide os resultados antes de seguir.
 - O modelo padrão das sessões é definido pela organização e não é o Opus. Não o altere (nem `settings.json`,

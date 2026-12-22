@@ -124,6 +124,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 22/12/2026 | O gate manual do `pocock` executa o roteiro inteiro nos degraus 0 e 1, mesmo os itens que a checagem de tela já marcou. Tirar esses itens do gate é o degrau 2 | o fluxo dizia as duas coisas (fase 7 e escada contra a regra da checagem de tela); o `pocock-tela` é novo e ainda não provou que pega os defeitos conhecidos |
 | 22/12/2026 | Isolamento dos agentes por fluxo: hook `PreToolUse` de `Agent` (`hooks/fluxo-agente.sh`) nega agente de outro fluxo ou em sessão sem fluxo, pela lista `agentes` do manifesto. O `pocock` usa `pocock-*`, então agente novo com o prefixo já nasce preso. Falha fechado: sem `jq` ou com a lista inválida, nega todo agente. Para desligar, tirar a entrada `Agent` do `settings.json` | a pasta em `agents/` não isola: o Claude Code identifica pelo `name`. Mesmo molde do `fluxo-skill.sh` |
 | 22/12/2026 | `pocock-regressao` entra no fluxo novo: em ticket que altera código existente, depois do revisor, e na branch inteira antes do PR. Sem as regras candidatas, a retestar num ticket que altere ou remova código | achou às cegas o defeito conhecido do ticket 11 nas duas rodadas, sem achado falso; a diferença entre elas foi um achado de gravidade baixa |
+| 22/12/2026 | `pocock-implantacao` entra no fluxo novo: em ticket com banco, `diffBD`, `migrate`, cron ou daemon, e na branch inteira antes do PR se algum ticket teve esse gatilho. O roteiro que ele devolve é a base do campo Impacto. Sem as regras candidatas, que saíram | achou às cegas os dois defeitos conhecidos do ticket 03 da 168914 e dois novos, sem achado falso; as candidatas não trouxeram nada a mais |
 
 ## Continuidade entre sessões
 
@@ -219,8 +220,8 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   tinha linha removida (785 inclusões, 5 remoções). Agente criado ou alterado no meio do turno só aparece para o app no turno seguinte.
   `agents/pocock/implantacao.md` (Sonnet com high) criado e **aprovado no teste** em 22/12: achou às cegas a sequência baixada pelo
   `diffBD` e o daemon que a atualização não reinicia (ticket 03 da 168914), nas duas rodadas (186 e 184 mil tokens), sem achado falso, e
-  dois defeitos novos da 168914 (em `10-Tarefas/pendencias.md`). As candidatas não acrescentaram nada e saíram. **Ainda fora do
-  rascunho do fluxo**, esperando o ok do Igor.
+  dois defeitos novos da 168914 (em `10-Tarefas/pendencias.md`). As candidatas não acrescentaram nada e saíram. Com ok do Igor,
+  também está no rascunho do fluxo novo; o fluxo em uso não o chama até a troca.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

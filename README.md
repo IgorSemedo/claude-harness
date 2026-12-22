@@ -173,7 +173,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 
 ## Onde parou
 
-Atualizado em 21/12/2026. Para retomar: diga `harness@` e peça o briefing. O histórico das sessões anteriores está
+Atualizado em 22/12/2026. Para retomar: diga `harness@` e peça o briefing. O histórico das sessões anteriores está
 no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões, na seção Decisões.
 
 - O harness está descrito em O que existe; o `harness-check.py` confere este README contra o disco no início de cada sessão.
@@ -193,10 +193,14 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   semanal). Avaliados e não feitos: agente de ticket próprio; auditoria dos hooks dos plugins (só o `mattpocock-skills`
   é auditável).
 - Escada de confiança aplicada ao `pocock` em 21/12 (Decisões), todas as categorias no degrau 0.
-- Próximo: medir as regras novas na continuação da 168914, tickets 13 a 16 (o 12 fechou às 15:20, antes das regras,
-  e não conta; até 21/12 não havia `confiabilidade.md`, `## Achados da revisão` nem hash no `Status:`, sinal de que a
-  sessão da tarefa ainda roda o `fluxo.md` antigo e precisa redigitar `fluxo@pocock`). Depois, com os dados:
-  verificador de contexto limpo, que libera o degrau 2. Pendentes menores: pergunta de premissas e trade-offs no relatório do
+- 22/12: pesquisa de agentes especializados feita, nada criado nem aprovado; o Igor segue estudando as melhorias. Achados,
+  fontes e desenho em `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`.
+- Próximo: o Igor vai pedir a lista das pendências para decidir o que fazer. Liste a seção Pendências e os itens abertos de
+  Próximos passos, com a recomendação de ordem, e não comece nenhum antes da escolha dele.
+- Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem
+  `## Achados da revisão`; o `confiabilidade.md` da tarefa existe desde 21/12 e tem dois defeitos, ambos do ticket 03. A
+  tarefa espera, na sessão dela, a decisão do Igor sobre corrigir a marca d'água.
+- Pendentes menores: pergunta de premissas e trade-offs no relatório do
   ticket, tabela de limites por agente, rotina local. Decisões do Igor em aberto: PR por incremento (mexe no processo
   de entrega de 16/12) e backup do vault.
 - Abertos: o plano da 168914 está atrás do que foi feito (do vault, não mexo sem pedido); diários de 17 a 21/12 sem
@@ -283,3 +287,8 @@ histórico, e a decisão que importar vai para Decisões.
 | Separar `~/vault/Trabalho/50-Diario/` em duas subpastas: uma para o diário do dia (`AAAA-MM-DD.md`, gravado pelo `diario.py` ao longo do dia) e outra para os status reports (`AAAA-MM-DD-status.md`, gravados pelo `relator`). Hoje os dois ficam misturados na mesma pasta. Ao mexer: ajustar os caminhos no `diario.py`, no `relatorio.py`, na skill `esforco-do-dia` e no agente `relator`, e decidir se os arquivos já existentes são movidos. Origem: fim do dia da tarefa 168914, 17/12/2026 | `skills/esforco-do-dia/`, `agents/relator.md`, `~/vault/Trabalho/50-Diario/` | aberta, só registrada |
 | Padrão global para dúvidas de produto: registro das dúvidas que surgem durante uma tarefa (por card) e modelo de como montar e enviar a mensagem ao PO no card do Azure DevOps. Vale para qualquer fluxo. Relacionado à `comentario-card` (purgada em 14/12). Até decidir, a lista provisória da 168914 fica em `~/vault/Trabalho/10-Tarefas/nexus/tarefa@168914/duvidas-po.md`. Origem: tarefa 168914 (fluxo pocock), 14/12/2026 | `CLAUDE.md` ou skill global | aberta |
 | Controle do revisor independente: rodar o mesmo revisor Opus, com o mesmo prompt neutro, nos tickets sem defeito da 168914 (01, 02, 04, 05, 07) e contar achado falso por ticket. Sem isso o acerto de 2 em 3 não mede o custo de falso alarme e nenhuma parada do pai pode sair. Cerca de 130 mil tokens por execução, só leitura (material, prompts e como refazer em `~/vault/Trabalho/00-Inbox/backtest-revisor-independente-2026-12-21.md`). Adiado por limite de uso; antes, o Igor vai ler o curso "The AI-Native SDLC Playbook" (Claude Academy) para decidir o que o harness precisa. Origem: backtest de 21/12/2026 | `fluxos/pocock/fluxo.md`, `skills/implement-pocock` | aberta, adiada por decisão do Igor (21/12/2026) |
+| Crítico de spec: agente que questiona se a solução é a melhor para o código atual, com alternativa ou contraexemplo, uma vez dentro do `/to-spec`. Antes de adotar, testar contra a spec de 17/12 da 168914 (gabarito de 7 itens, estimativa de 120 a 190 mil tokens). Origem: pedido do Igor, 22/12/2026 | `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md` | aberta, em estudo; é a primeira recomendação do Claude e espera o ok do Igor (agente novo, depois da purga de 14/12) |
+| Verificador de ticket com contexto limpo: confere cada critério com prova. Proposta de 22/12: um revisor com dois vereditos no lugar dos dois da `code-review`, sem somar custo. Libera o degrau 2 da escada | mesma pesquisa; `fluxos/pocock/fluxo.md` | aberta, em estudo; depois do crítico |
+| Revisão da branch inteira antes do PR (testar o `/code-review` nativo) e `/security-review` só quando a tarefa tocar permissão, entrada externa ou segredo | mesma pesquisa; `fluxos/pocock/fluxo.md` | aberta, em estudo |
+| Regras de despacho de revisor vindas do Superpowers: o pai não diz ao revisor o que ignorar, todo despacho diz o modelo e o diff vai por arquivo. Conferir quais o `pocock` já cumpre | mesma pesquisa; `fluxos/pocock/fluxo.md` | aberta, só análise |
+| Evals do comportamento do agente: rodar casos com gabarito quando mudar uma regra. A do revisor (3 defeitos e 5 tickets limpos) custaria de 1 a 1,5 milhão de tokens por rodada, e não 350 mil como o Claude disse em 21/12. Conferir se a skill `eval-builder` serve com o repositório na VM. Origem: conversa de 21/12/2026 | mesma pesquisa, seção Evals; relacionada ao controle do revisor | aberta, em estudo |

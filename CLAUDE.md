@@ -152,14 +152,14 @@ Tudo que entra na sessão principal é reenviado em cada chamada seguinte.
 - O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é
   aprovar o processo dele. Confirme comigo antes o que foge disso: subagente avulso fora dos pré-aprovados
   e sessões paralelas propostas pelo app.
-- Quem escreve o teste, quem altera o código e quem revisa são sempre três agentes diferentes, em qualquer fluxo e também
-  em correção pequena. A sessão principal não faz nenhum dos três: define o que mudar, despacha, confere o resultado e
-  leva a decisão para mim. Com a mudança aprovada por mim, esses três não pedem outro ok. Achado da revisão volta para quem
-  é dono: teste para quem testa, código para quem altera; quem revisou só confere de novo.
+- Quem altera o código escreve também o teste, antes do código. Quem revisa é sempre outro agente, que não escreveu nenhum dos dois,
+  em qualquer fluxo e também em correção pequena. A sessão principal não faz nenhum dos dois papéis: define o que mudar, despacha,
+  confere o resultado e leva a decisão para mim. Com a mudança aprovada por mim, eles não pedem outro ok. Achado da revisão volta
+  para quem escreveu; quem revisou só confere de novo.
 - **EXTREMA IMPORTÂNCIA: o teste nunca é alterado para que código ruim passe.** Teste falhando, quem muda é o código. É proibido trocar
   o valor esperado pelo que o código devolve, afrouxar, pular ou apagar teste, esconder o erro, mexer em massa, configuração ou filtro
   para o caso não rodar, ou fazer o código reconhecer que está em teste. Teste só muda quando o ticket, a spec ou eu mostrar que ele
-  está errado, só por quem escreve teste e com o motivo citado; teste que já existia pede o meu ok, a menos que o ticket diga a mudança
+  está errado, com o motivo citado e à vista no relatório; teste que já existia pede o meu ok, a menos que o ticket diga a mudança
   com todas as letras. Quem altera o código e acha o teste errado para e explica. Teste enfraquecido achado na revisão barra o aceite.
 - Cada subagente tem um objetivo único, recortado por responsabilidade e nunca por tecnologia.
   Consolide os resultados antes de seguir.

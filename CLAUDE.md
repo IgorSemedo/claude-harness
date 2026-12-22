@@ -139,6 +139,10 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é
   aprovar o processo dele. Confirme comigo antes o que foge disso: subagente avulso fora dos pré-aprovados
   e sessões paralelas propostas pelo app.
+- Quem escreve o teste, quem altera o código e quem revisa são sempre três agentes diferentes, em qualquer fluxo e também
+  em correção pequena. A sessão principal não faz nenhum dos três: define o que mudar, despacha, confere o resultado e
+  leva a decisão para mim. Com a mudança aprovada por mim, esses três não pedem outro ok. Achado da revisão volta para quem
+  é dono: teste para quem testa, código para quem altera; quem revisou só confere de novo.
 - Cada subagente tem um objetivo único, recortado por responsabilidade e nunca por tecnologia.
   Consolide os resultados antes de seguir.
 - O modelo padrão das sessões é definido pela organização e não é o Opus. Não o altere (nem `settings.json`,

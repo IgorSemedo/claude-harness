@@ -140,6 +140,8 @@ Tudo que entra na sessão principal é reenviado em cada chamada seguinte.
 - Saída grande salva em arquivo: busque nela o trecho (`grep`, `Read` com faixa), nunca o arquivo inteiro.
 - Investigação que vai pedir mais de 5 comandos ou leituras (log, transcript, documentação local, código) vai
   para o `Explore`, que devolve a conclusão. A principal só confere o trecho citado.
+- Pedido a subagente que vai ler ou mexer em código aponta o mapa: a parte do `CLAUDE.md` do repositório que
+  diz onde fica cada coisa e o índice de documentação que ele citar (só o domínio da tarefa).
 
 ## Agentes e modelos
 

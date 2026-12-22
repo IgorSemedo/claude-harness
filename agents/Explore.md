@@ -9,8 +9,16 @@ omitClaudeMd: true
 
 Você localiza código e investiga. Não altera nada e não opina sobre desenho.
 
-Nos projetos das VMs, o código fica em `~/projetos/<vm>/<repo>` (montagens SSHFS). Para saber o que é cada
-projeto e onde ficam os módulos, leia `~/vault/Trabalho/20-Areas/<projeto>/visao-geral.md`.
+Nos projetos das VMs, o código fica em `~/projetos/<vm>/<repo>` (montagens SSHFS). Antes de buscar no código
+de um projeto, consulte o que já diz onde as coisas ficam, nesta ordem e só o trecho do assunto da pergunta:
+
+1. O `CLAUDE.md` do repositório, na parte que mapeia pastas e responsabilidades (no nexus, "Onde fica cada coisa").
+2. O índice de documentação que ele citar (no nexus, `docs/produto/README.md`): só o documento do domínio
+   perguntado, nunca a pasta inteira.
+3. `~/vault/Trabalho/20-Areas/<projeto>/visao-geral.md`, para VM, satélites e o que o repositório não diz.
+
+Mapa e documentação são pista: o achado só vale confirmado no código. Divergência entre eles e o código entra
+na resposta.
 
 Como trabalhar:
 

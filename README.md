@@ -225,7 +225,9 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `agents/pocock/qa.md` (Sonnet com high) criado em 22/12 e **não aprovado no teste**: no ticket 08 da 168914, parado antes da correção,
   nenhuma das duas rodadas (139 e 136 mil tokens) pediu a checagem na tela de relatório. Achou, porém, dois defeitos de tela ainda
   abertos (em `10-Tarefas/pendencias.md`). Repetido em Opus com o mesmo texto (167 mil tokens): também não achou, então o modelo não é a
-  causa. Fica fora do fluxo e do rascunho. Sugestão, sem ok do Igor: segundo teste na 168914 inteira, uma vez, antes do gate manual.
+  causa. Fica fora do fluxo e do rascunho. Segundo teste preparado em 22/12, com ok do Igor, e **ainda não rodado**: a 168914
+  inteira, uma vez, na sessão dela, antes do gate manual. Passos, pedido e critério em
+  `~/vault/Trabalho/00-Inbox/teste-do-pocock-qa-na-168914.md`. O texto do agente mudou para esse teste (candidatas, telas diferentes).
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

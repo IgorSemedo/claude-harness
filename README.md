@@ -212,15 +212,15 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
   cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Isolamento dos agentes por fluxo ligado em 22/12 (`hooks/fluxo-agente.sh`).
-  O próximo da ordem do desenho é a implantação (o `diffBD.php:29` exige PostgreSQL 16 ou mais, então as regras de trava valem em todo cliente que atualiza) ou o QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
+  O próximo da ordem do desenho é o QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
   e **aprovado no teste** em 22/12: achou às cegas o robô de chat sem as classes (ticket 11 da 168914), nas duas rodadas (154 e 165 mil
   tokens), sem achado falso. Com ok do Igor, está no rascunho do fluxo novo, sem as
   candidatas; o fluxo em uso não o chama até a troca. Elas ficaram sem conclusão: o diff quase não
   tinha linha removida (785 inclusões, 5 remoções). Agente criado ou alterado no meio do turno só aparece para o app no turno seguinte.
-  `agents/pocock/implantacao.md` (Sonnet com high) escrito em 22/12, **em teste** no ticket 03 da 168914, parado antes da correção da
-  sequência: material em `/tmp/claude-1000/s/300691353770/scratchpad/teste-implantacao/`, cópia na VM em `/tmp/nexus-t03` e variante
-  temporária `agents/pocock/implantacao-cand.md`, as duas a apagar no fim. Passa se achar a sequência baixada pelo `diffBD` e o daemon
-  que precisa reiniciar.
+  `agents/pocock/implantacao.md` (Sonnet com high) criado e **aprovado no teste** em 22/12: achou às cegas a sequência baixada pelo
+  `diffBD` e o daemon que a atualização não reinicia (ticket 03 da 168914), nas duas rodadas (186 e 184 mil tokens), sem achado falso, e
+  dois defeitos novos da 168914 (em `10-Tarefas/pendencias.md`). As candidatas não acrescentaram nada e saíram. **Ainda fora do
+  rascunho do fluxo**, esperando o ok do Igor.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

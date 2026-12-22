@@ -131,9 +131,20 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   explicitamente (o `settings.json` já zera a do Claude Code).
 - Mensagem curta no padrão do repositório (veja o `git log`); corpo de uma ou duas linhas, se precisar.
 
+## Contexto
+
+Tudo que entra na sessão principal é reenviado em cada chamada seguinte.
+
+- Comando ou leitura que pode passar de 8 mil caracteres (cerca de 100 linhas) sai filtrado: contagem, só os
+  nomes (`-l`), só as colunas ou a faixa necessária. Sem saber o tamanho, meça antes.
+- Saída grande salva em arquivo: busque nela o trecho (`grep`, `Read` com faixa), nunca o arquivo inteiro.
+- Investigação que vai pedir mais de 5 comandos ou leituras (log, transcript, documentação local, código) vai
+  para o `Explore`, que devolve a conclusão. A principal só confere o trecho citado.
+
 ## Agentes e modelos
 
-- Pré-aprovados, sem perguntar: `Explore` (localiza código e devolve arquivo e linha), `testador` (roda
+- Pré-aprovados, sem perguntar: `Explore` (localiza código e investiga arquivos, logs e saídas, devolvendo a
+  conclusão com a evidência), `testador` (roda
   testes na VM e devolve a contagem e as falhas) e `relator` (gera o status report do dia; só pela `/esforco-do-dia`).
   Quando usá-los é do fluxo. O que eles devolvem é pista: antes de afirmar, confira o trecho citado.
 - O fluxo escolhido na sessão despacha os subagentes que ele prevê, sem perguntar: escolher o fluxo é

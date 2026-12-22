@@ -207,7 +207,8 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   fontes e desenho em `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`.
 - Próximo: revisar com o Igor o rascunho do fluxo novo (`~/vault/Trabalho/00-Inbox/rascunho-fluxo-pocock-2026-12-22/`).
   Busca à mão de skills feita em 22/12 para os oito agentes novos e o `pocock-tela`, nada instalado:
-  `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. Agente buscador só se houver uma segunda busca (sugestão, sem
+  `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
+  cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Criar agente ou o hook de isolamento pede ok. Criado até agora só o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

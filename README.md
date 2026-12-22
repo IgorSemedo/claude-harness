@@ -222,6 +222,8 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `diffBD` e o daemon que a atualização não reinicia (ticket 03 da 168914), nas duas rodadas (186 e 184 mil tokens), sem achado falso, e
   dois defeitos novos da 168914 (em `10-Tarefas/pendencias.md`). As candidatas não acrescentaram nada e saíram. Com ok do Igor,
   também está no rascunho do fluxo novo; o fluxo em uso não o chama até a troca.
+  `agents/pocock/qa.md` (Sonnet com high) criado em 22/12, **em teste** no ticket 08 parado antes da correção do banner (material em
+  `scratchpad/teste-qa`, cópia `/tmp/nexus-t08` na VM, variante `qa-cand.md` a apagar). Fora do fluxo.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

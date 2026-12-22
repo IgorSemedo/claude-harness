@@ -224,7 +224,8 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   também está no rascunho do fluxo novo; o fluxo em uso não o chama até a troca.
   `agents/pocock/qa.md` (Sonnet com high) criado em 22/12 e **não aprovado no teste**: no ticket 08 da 168914, parado antes da correção,
   nenhuma das duas rodadas (139 e 136 mil tokens) pediu a checagem na tela de relatório. Achou, porém, dois defeitos de tela ainda
-  abertos (em `10-Tarefas/pendencias.md`). Fica fora do fluxo e do rascunho. Sugestão, sem ok do Igor: repetir em Opus antes de mudar o texto.
+  abertos (em `10-Tarefas/pendencias.md`). Repetido em Opus com o mesmo texto (167 mil tokens): também não achou, então o modelo não é a
+  causa. Fica fora do fluxo e do rascunho. Sugestão, sem ok do Igor: segundo teste na 168914 inteira, uma vez, antes do gate manual.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

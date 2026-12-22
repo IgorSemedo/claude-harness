@@ -123,6 +123,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 22/12/2026 | A 168914 segue no fluxo atual até o PR; o fluxo novo do `pocock` fica em rascunho no vault e só entra depois dela, com o `pocock-implementador` e o `pocock-revisor` criados e testados | trocar no meio da tarefa estraga a medição das regras de 21/12, e sem os dois agentes o fluxo novo não implementa nem revisa |
 | 22/12/2026 | O gate manual do `pocock` executa o roteiro inteiro nos degraus 0 e 1, mesmo os itens que a checagem de tela já marcou. Tirar esses itens do gate é o degrau 2 | o fluxo dizia as duas coisas (fase 7 e escada contra a regra da checagem de tela); o `pocock-tela` é novo e ainda não provou que pega os defeitos conhecidos |
 | 22/12/2026 | Isolamento dos agentes por fluxo: hook `PreToolUse` de `Agent` (`hooks/fluxo-agente.sh`) nega agente de outro fluxo ou em sessão sem fluxo, pela lista `agentes` do manifesto. O `pocock` usa `pocock-*`, então agente novo com o prefixo já nasce preso. Falha fechado: sem `jq` ou com a lista inválida, nega todo agente. Para desligar, tirar a entrada `Agent` do `settings.json` | a pasta em `agents/` não isola: o Claude Code identifica pelo `name`. Mesmo molde do `fluxo-skill.sh` |
+| 22/12/2026 | `pocock-regressao` entra no fluxo novo: em ticket que altera código existente, depois do revisor, e na branch inteira antes do PR. Sem as regras candidatas, a retestar num ticket que altere ou remova código | achou às cegas o defeito conhecido do ticket 11 nas duas rodadas, sem achado falso; a diferença entre elas foi um achado de gravidade baixa |
 
 ## Continuidade entre sessões
 
@@ -211,9 +212,10 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
   cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Isolamento dos agentes por fluxo ligado em 22/12 (`hooks/fluxo-agente.sh`).
-  O próximo da ordem do desenho são regressão, implantação e QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
+  O próximo da ordem do desenho é a implantação (antes, conferir o PostgreSQL dos clientes e o `diffBD`) ou o QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
   e **aprovado no teste** em 22/12: achou às cegas o robô de chat sem as classes (ticket 11 da 168914), nas duas rodadas (154 e 165 mil
-  tokens), sem achado falso. **Ainda fora do fluxo**, esperando o ok do Igor. As regras candidatas ficaram sem conclusão: o diff quase não
+  tokens), sem achado falso. Com ok do Igor, está no rascunho do fluxo novo, sem as
+  candidatas; o fluxo em uso não o chama até a troca. Elas ficaram sem conclusão: o diff quase não
   tinha linha removida (785 inclusões, 5 remoções). Agente criado ou alterado no meio do turno só aparece para o app no turno seguinte.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.

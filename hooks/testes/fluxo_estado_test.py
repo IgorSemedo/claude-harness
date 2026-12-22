@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Testes dos hooks de fluxo e estado: estado-prompt, estado-inicio, estado-compact, fluxo-skill e
-conferir-implement-pocock. Rodar: python3 fluxo_estado_test.py
+"""Testes dos hooks de fluxo e estado: estado-prompt, estado-inicio, estado-compact, fluxo-skill,
+fluxo-agente e conferir-implement-pocock. Rodar: python3 fluxo_estado_test.py
 Cada teste monta um HOME falso com cópias dos hooks reais, fluxos de mentira e estado em pasta temporária,
 então nada do ~/.claude de verdade é lido ou gravado."""
 import json
@@ -11,7 +11,7 @@ from pathlib import Path
 
 HOOKS = Path(__file__).resolve().parents[1]
 COPIADOS = ['fluxo-lib.sh', 'estado-prompt.sh', 'estado-inicio.sh', 'estado-compact.sh', 'fluxo-skill.sh',
-            'conferir-implement-pocock.sh']
+            'fluxo-agente.sh', 'conferir-implement-pocock.sh']
 SESSAO = 'sessao-1'
 
 
@@ -23,7 +23,7 @@ class Ambiente:
         (claude / 'hooks').mkdir(parents=True)
         for nome in COPIADOS:
             shutil.copy2(HOOKS / nome, claude / 'hooks' / nome)
-        self._fluxo('alfa', 'REGRAS-ALFA', {'skills': ['alfa:*', 'solo']})
+        self._fluxo('alfa', 'REGRAS-ALFA', {'skills': ['alfa:*', 'solo'], 'agentes': ['alfa-*']})
         self._fluxo('beta', 'REGRAS-BETA', manifesto_beta or {'skills': ['beta-skill']})
         (claude / 'README.md').write_text('README-FAKE\n')
         self.env = {'HOME': str(self.home), 'XDG_STATE_HOME': str(self.home / 'estado'),
@@ -283,6 +283,70 @@ def test_skill_manifesto_invalido_nega():
 @com_ambiente
 def test_skill_sem_jq_falha_fechado(a):
     r = _skill(a, 'alfa:abrir', env_extra={'PATH': ''}, cmd_prefixo=('/bin/bash',))
+    assert r.returncode == 2 and 'jq não está instalado' in r.stderr, r.stderr
+
+
+# fluxo-agente.sh (o manifesto do beta não tem "agentes", como o do fluxo org)
+
+def _agente(a, nome, sessao=SESSAO, **extra):
+    return a.roda('fluxo-agente.sh', {'session_id': sessao, 'tool_input': {'subagent_type': nome}}, **extra)
+
+
+@com_ambiente
+def test_agente_de_ninguem_sempre_passa(a):
+    for fluxo in (None, 'fluxo@alfa'):
+        if fluxo:
+            a.prompt(fluxo)
+        for nome in ('Explore', 'testador', 'relator', 'general-purpose', 'alfabeto'):
+            r = _agente(a, nome)
+            assert r.returncode == 0 and r.stderr == '', (nome, r.stderr)
+
+
+@com_ambiente
+def test_agente_do_fluxo_da_sessao_passa(a):
+    a.prompt('fluxo@alfa')
+    for nome in ('alfa-tela', 'Alfa-Tela'):
+        r = _agente(a, nome)
+        assert r.returncode == 0 and r.stderr == '', r.stderr
+
+
+@com_ambiente
+def test_agente_de_fluxo_sem_fluxo_na_sessao_e_negado(a):
+    r = _agente(a, 'alfa-tela')
+    assert r.returncode == 2 and 'nenhum fluxo foi escolhido' in r.stderr and 'alfa beta' in r.stderr, r.stderr
+
+
+@com_ambiente
+def test_agente_de_outro_fluxo_e_negado(a):
+    a.prompt('fluxo@beta')
+    r = _agente(a, 'alfa-tela')
+    assert r.returncode == 2 and "do fluxo 'alfa'" in r.stderr and "segue o fluxo 'beta'" in r.stderr, r.stderr
+
+
+@com_ambiente
+def test_agente_escolha_vale_so_na_sessao_que_escolheu(a):
+    a.prompt('fluxo@alfa')
+    assert _agente(a, 'alfa-tela', sessao='sessao-2').returncode == 2
+
+
+@com_ambiente
+def test_agente_sem_tipo_passa(a):
+    assert a.roda('fluxo-agente.sh', {'session_id': SESSAO, 'tool_input': {'prompt': 'x'}}).returncode == 0
+
+
+def test_agente_lista_invalida_nega_e_nao_afeta_skill():
+    a = Ambiente(manifesto_beta={'skills': ['beta-skill'], 'agentes': 'nao-e-lista'})
+    try:
+        r = _agente(a, 'Explore')
+        assert r.returncode == 2 and 'manifesto inválido' in r.stderr, r.stderr
+        assert _skill(a, 'qualquer').returncode == 0
+    finally:
+        a.close()
+
+
+@com_ambiente
+def test_agente_sem_jq_falha_fechado(a):
+    r = _agente(a, 'alfa-tela', env_extra={'PATH': ''}, cmd_prefixo=('/bin/bash',))
     assert r.returncode == 2 and 'jq não está instalado' in r.stderr, r.stderr
 
 

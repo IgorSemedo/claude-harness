@@ -63,6 +63,15 @@
             "command": "~/.claude/hooks/fluxo-skill.sh"
           }
         ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/fluxo-agente.sh"
+          }
+        ]
       }
     ],
     "PostToolUse": [

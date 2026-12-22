@@ -1,4 +1,4 @@
-# Funções do fluxo por sessão, usadas pelos hooks estado-* e fluxo-skill.sh (carregar com source).
+# Funções do fluxo por sessão, usadas pelos hooks estado-*, fluxo-skill.sh e fluxo-agente.sh (carregar com source).
 # A escolha fica em ~/.local/state para sobreviver a reboot: um resume depois dele ainda sabe o fluxo.
 FLUXOS_DIR="$HOME/.claude/fluxos"
 FLUXO_ESTADO="${XDG_STATE_HOME:-$HOME/.local/state}/claude-fluxos"
@@ -36,36 +36,40 @@ mostrar_fluxo() {  # $1 = nome; imprime as regras do fluxo para o contexto
   cat "$FLUXOS_DIR/$1/fluxo.md"
 }
 
-nome_skill() {  # normaliza para comparar: sem espaços nas pontas, sem / inicial, minúsculas
+# Dono de skill ou agente: o manifesto.json do fluxo traz "skills" (obrigatória) e "agentes" (opcional), listas de
+# nomes com curinga. Nas funções abaixo, $1 é qual das duas listas.
+
+nome_normal() {  # normaliza para comparar: sem espaços nas pontas, sem / inicial, minúsculas
   local s="${1#"${1%%[![:space:]]*}"}"; s="${s%"${s##*[![:space:]]}"}"; s="${s#/}"
   printf '%s' "${s,,}"
 }
 
-manifestos_invalidos() {  # imprime os manifestos sem "skills" como lista de textos
+manifestos_invalidos() {  # $1 = lista; imprime os manifestos em que ela não é uma lista de textos
   local m
   for m in "$FLUXOS_DIR"/*/manifesto.json; do
     [ -e "$m" ] || continue
-    jq -e '(.skills | type == "array") and all(.skills[]; type == "string")' "$m" >/dev/null 2>&1 || echo "$m"
+    jq -e --arg l "$1" 'if $l == "agentes" and (has($l) | not) then true
+      else (.[$l] | type == "array") and all(.[$l][]; type == "string") end' "$m" >/dev/null 2>&1 || echo "$m"
   done
 }
 
-skill_do_fluxo() {  # $1 = fluxo, $2 = skill; verdadeiro se o manifesto do fluxo reivindica a skill
-  local padrao s; s=$(nome_skill "$2")
+item_do_fluxo() {  # $1 = lista, $2 = fluxo, $3 = nome; verdadeiro se o manifesto do fluxo reivindica o nome
+  local padrao s; s=$(nome_normal "$3")
   while IFS= read -r padrao; do
     [ -n "$padrao" ] || continue
-    padrao=$(nome_skill "$padrao")
+    padrao=$(nome_normal "$padrao")
     # shellcheck disable=SC2053  # padrão com curinga de propósito (ex.: superpowers:*)
     [[ "$s" == $padrao ]] && return 0
-  done < <(jq -r '.skills[]' "$FLUXOS_DIR/$1/manifesto.json" 2>/dev/null)
+  done < <(jq -r --arg l "$1" '.[$l][]?' "$FLUXOS_DIR/$2/manifesto.json" 2>/dev/null)
   return 1
 }
 
-donos_da_skill() {  # $1 = skill; imprime os fluxos que a reivindicam, separados por espaço
+donos_do_item() {  # $1 = lista, $2 = nome; imprime os fluxos que o reivindicam, separados por espaço
   local m f donos=""
   for m in "$FLUXOS_DIR"/*/manifesto.json; do
     [ -e "$m" ] || continue
     f=$(basename "$(dirname "$m")")
-    skill_do_fluxo "$f" "$1" && donos+="$f "
+    item_do_fluxo "$1" "$f" "$2" && donos+="$f "
   done
   printf '%s' "${donos% }"
 }

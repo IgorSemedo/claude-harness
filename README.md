@@ -217,6 +217,10 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   tokens), sem achado falso. Com ok do Igor, está no rascunho do fluxo novo, sem as
   candidatas; o fluxo em uso não o chama até a troca. Elas ficaram sem conclusão: o diff quase não
   tinha linha removida (785 inclusões, 5 remoções). Agente criado ou alterado no meio do turno só aparece para o app no turno seguinte.
+  `agents/pocock/implantacao.md` (Sonnet com high) escrito em 22/12, **em teste** no ticket 03 da 168914, parado antes da correção da
+  sequência: material em `/tmp/claude-1000/s/300691353770/scratchpad/teste-implantacao/`, cópia na VM em `/tmp/nexus-t03` e variante
+  temporária `agents/pocock/implantacao-cand.md`, as duas a apagar no fim. Passa se achar a sequência baixada pelo `diffBD` e o daemon
+  que precisa reiniciar.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

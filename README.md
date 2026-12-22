@@ -211,10 +211,10 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
   cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Isolamento dos agentes por fluxo ligado em 22/12 (`hooks/fluxo-agente.sh`).
-  O próximo da ordem do desenho são regressão, implantação e QA. Criar agente pede ok. `agents/pocock/regressao.md` escrito em
-  22/12 (Sonnet com high), **ainda sem teste e fora do fluxo**. Falta rodar no ticket 11 da 168914 numa sessão com `fluxo@pocock`, sem e
-  com as regras candidatas. Material em `/tmp/claude-1000/s/300691353770/scratchpad/teste-regressao/` (pedido, ticket sem os comentários
-  e a variante); cópia do código na VM em `/tmp/nexus-t11`, a apagar no fim. Passa se apontar o robô de chat sem as classes.
+  O próximo da ordem do desenho são regressão, implantação e QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
+  e **aprovado no teste** em 22/12: achou às cegas o robô de chat sem as classes (ticket 11 da 168914), nas duas rodadas (154 e 165 mil
+  tokens), sem achado falso. **Ainda fora do fluxo**, esperando o ok do Igor. As regras candidatas ficaram sem conclusão: o diff quase não
+  tinha linha removida (785 inclusões, 5 remoções). Agente criado ou alterado no meio do turno só aparece para o app no turno seguinte.
   Antes dele só havia o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

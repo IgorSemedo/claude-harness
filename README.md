@@ -271,7 +271,8 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   22/12 (`pocock-autor-de-testes` e `pocock-implementador`), aprovado pelo Igor: rodada por costura, campo `Costura:` no ticket e commit pela
   sessão principal. Já no rascunho do fluxo
   novo, com a conferência antes do commit no apoio. Revisão do rascunho com o Igor em quatro partes: 1 (abertura e fases)
-  aprovada em 22/12, com o `/implement` só como disparo e ticket único na tarefa pequena; faltam 2 (Ticket), 3 (retomada, pastas e fim) e 4 (apoio). Falta, depois do PR da 168914, criar, testar e dividir a skill.
+  aprovada em 22/12, com o `/implement` só como disparo e ticket único na tarefa pequena; 2 (Ticket) aprovada,
+  com commit por repositório, suíte da área e agentes de leitura em paralelo; faltam 3 (retomada, pastas e fim) e 4 (apoio). Falta, depois do PR da 168914, criar, testar e dividir a skill.
 - [~] Primeiro fluxo da comunidade: testar o `pocock` numa tarefa real de ponta a ponta
   - Feito: plugin instalado (1.3.2), `fluxos/pocock/` criado e testado até a entrevista na tarefa 168914; o
     `fluxo.md` já recebeu as correções do teste.

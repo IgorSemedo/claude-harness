@@ -212,7 +212,7 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
   cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Isolamento dos agentes por fluxo ligado em 22/12 (`hooks/fluxo-agente.sh`).
-  O próximo da ordem do desenho é a implantação (antes, conferir o PostgreSQL dos clientes e o `diffBD`) ou o QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
+  O próximo da ordem do desenho é a implantação (o `diffBD.php:29` exige PostgreSQL 16 ou mais, então as regras de trava valem em todo cliente que atualiza) ou o QA. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
   e **aprovado no teste** em 22/12: achou às cegas o robô de chat sem as classes (ticket 11 da 168914), nas duas rodadas (154 e 165 mil
   tokens), sem achado falso. Com ok do Igor, está no rascunho do fluxo novo, sem as
   candidatas; o fluxo em uso não o chama até a troca. Elas ficaram sem conclusão: o diff quase não

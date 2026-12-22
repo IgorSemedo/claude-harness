@@ -196,7 +196,9 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
 - Escada de confiança aplicada ao `pocock` em 21/12 (Decisões), todas as categorias no degrau 0.
 - 22/12: pesquisa de agentes especializados feita, nada criado nem aprovado; o Igor segue estudando as melhorias. Achados,
   fontes e desenho em `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`.
-- Próximo: o Igor escolher, no catálogo de 22/12 (Decisões), quais agentes criar primeiro. Nenhum foi criado.
+- Próximo: o Igor confirmar a proposta de criar só os agentes comuns aos fluxos (revisor de banco e revisor de implantação)
+  antes de montar o `fluxos/superpowers/`. O verificador de ticket já existe nos dois fluxos e o crítico de spec espera o
+  Superpowers rodar (catálogo de 22/12, citado nas Decisões). Nenhum foi criado.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem
   `## Achados da revisão`; o `confiabilidade.md` da tarefa existe desde 21/12 e tem dois defeitos, ambos do ticket 03.
   A correção da marca d'água foi decidida e commitada em 22/12, antes do ticket 14.

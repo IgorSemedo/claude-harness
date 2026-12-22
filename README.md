@@ -267,7 +267,8 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
 - [~] **EXTREMA IMPORTÂNCIA, antes de criar o `pocock-implementador`:** refazer o desenho dele pela regra de três agentes diferentes (quem
   escreve o teste, quem altera o código, quem revisa), desenhar o agente que escreve o teste e dividir a `implement-pocock`. Detalhe nas Pendências. Desenho refeito em
   22/12 (`pocock-autor-de-testes` e `pocock-implementador`), aprovado pelo Igor: rodada por costura, campo `Costura:` no ticket e commit pela
-  sessão principal. Falta levar ao rascunho do fluxo e, depois do PR da 168914, criar, testar e dividir a skill.
+  sessão principal. Já no rascunho do fluxo
+  novo, com a conferência antes do commit no apoio. Falta, depois do PR da 168914, criar, testar e dividir a skill.
 - [~] Primeiro fluxo da comunidade: testar o `pocock` numa tarefa real de ponta a ponta
   - Feito: plugin instalado (1.3.2), `fluxos/pocock/` criado e testado até a entrevista na tarefa 168914; o
     `fluxo.md` já recebeu as correções do teste.

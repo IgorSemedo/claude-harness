@@ -121,6 +121,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 22/12/2026 | Pasta de apoio do fluxo, `apoio/` dentro da pasta do `pocock`, com o que a sessão principal só precisa numa fase: tickets, aceite e lote, confiabilidade com a escada, e PR. O fluxo manda ler o arquivo na própria fase; paradas, oks do Igor e quem é chamado nunca saem do fluxo. A criar só na reescrita do `fluxo.md` | são regras que dependem da conversa com o Igor, então não cabem num agente, e no fluxo ocupam toda sessão. O `fluxo.md` tem 15,8 mil caracteres e o hook só entrega inteiro até 10 mil. Risco: a sessão não abrir o arquivo; conferir no primeiro uso e, se falhar, a regra volta para o fluxo |
 | 22/12/2026 | Teto da escada de confiança liberado por categoria, pelos agentes que a cobrem: tela (`pocock-tela` e QA), implantação (implantação), regra (revisor e regressão), relatório (revisor e `pocock-tela`). Cada agente precisa estar em uso e ter passado no teste com o defeito conhecido. Subir continua pedindo 5 tickets limpos seguidos e o ok do Igor. Entra no fluxo só na reescrita; até lá o teto é o degrau 1 | o teto esperava um verificador único de contexto limpo, que o desenho dos agentes não tem; por categoria, uma avança sem esperar as outras. Substitui o critério do teto de 21/12 |
 | 22/12/2026 | A 168914 segue no fluxo atual até o PR; o fluxo novo do `pocock` fica em rascunho no vault e só entra depois dela, com o `pocock-implementador` e o `pocock-revisor` criados e testados | trocar no meio da tarefa estraga a medição das regras de 21/12, e sem os dois agentes o fluxo novo não implementa nem revisa |
+| 22/12/2026 | O gate manual do `pocock` executa o roteiro inteiro nos degraus 0 e 1, mesmo os itens que a checagem de tela já marcou. Tirar esses itens do gate é o degrau 2 | o fluxo dizia as duas coisas (fase 7 e escada contra a regra da checagem de tela); o `pocock-tela` é novo e ainda não provou que pega os defeitos conhecidos |
 
 ## Continuidade entre sessões
 
@@ -204,8 +205,8 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
 - Escada de confiança aplicada ao `pocock` em 21/12 (Decisões), todas as categorias no degrau 0.
 - 22/12: pesquisa de agentes especializados feita, nada criado nem aprovado; o Igor segue estudando as melhorias. Achados,
   fontes e desenho em `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`.
-- Próximo: revisar com o Igor o rascunho do fluxo novo (`~/vault/Trabalho/00-Inbox/rascunho-fluxo-pocock-2026-12-22/`) e decidir o
-  alcance do gate manual (inteiro ou só o que ficou sem marca; o fluxo atual diz os dois).
+- Próximo: revisar com o Igor o rascunho do fluxo novo (`~/vault/Trabalho/00-Inbox/rascunho-fluxo-pocock-2026-12-22/`). Falta o ok
+  do Igor para corrigir no `fluxo.md` em uso a frase da checagem de tela que contradiz o gate inteiro.
   Depois, busca à mão de skills para as fichas de segurança e performance. Criar agente ou o hook de isolamento pede ok. Criado até agora só o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

@@ -89,7 +89,8 @@ Se o repositório já tiver `GLOSSARY.md` ou `docs/adr/` próprios, leia-os tamb
   o pai prepara os dados no banco do dev, despacha o agente `pocock-tela` com os itens do `roteiro-manual.md` (passo e
   resultado esperado), o repositório, o perfil e os dados preparados, confere o efeito no banco, restaura e marca os itens.
   Como entrar e navegar está em `~/vault/Trabalho/20-Areas/<repo>/teste-em-tela.md`, que o agente lê; o que ele apontar como falta
-  no documento, o pai corrige lá. O subagente do ticket não usa o navegador. O gate da fase 7 segue, só com o que ficou sem marca.
+  no documento, o pai corrige lá. O subagente do ticket não usa o navegador. O gate da fase 7 segue
+  com o roteiro inteiro, inclusive os itens já marcados.
 - Commit: o `/implement` commita na branch atual ao fim do ticket; vale, com stage só dos arquivos da mudança.
   Push e PR são meus.
 - Estado: `estado.md` na pasta da tarefa, no formato da seção "Continuidade entre sessões" do README do

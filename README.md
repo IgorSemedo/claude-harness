@@ -205,8 +205,7 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
 - Escada de confiança aplicada ao `pocock` em 21/12 (Decisões), todas as categorias no degrau 0.
 - 22/12: pesquisa de agentes especializados feita, nada criado nem aprovado; o Igor segue estudando as melhorias. Achados,
   fontes e desenho em `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`.
-- Próximo: revisar com o Igor o rascunho do fluxo novo (`~/vault/Trabalho/00-Inbox/rascunho-fluxo-pocock-2026-12-22/`). Falta o ok
-  do Igor para corrigir no `fluxo.md` em uso a frase da checagem de tela que contradiz o gate inteiro.
+- Próximo: revisar com o Igor o rascunho do fluxo novo (`~/vault/Trabalho/00-Inbox/rascunho-fluxo-pocock-2026-12-22/`).
   Depois, busca à mão de skills para as fichas de segurança e performance. Criar agente ou o hook de isolamento pede ok. Criado até agora só o `pocock-tela` (22/12),
   testado no dev com 3 itens de leitura; estreia de verdade no ticket 15 da 168914.
 - Medição das regras novas: vale para os tickets 14 a 16 da 168914. O 12 e o 13 fecharam sem hash no `Status:` e sem

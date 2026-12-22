@@ -214,7 +214,9 @@ no git (tag `readme-completo` guarda a versão longa deste texto) e as decisões
   `~/vault/Trabalho/00-Inbox/busca-de-skills-para-os-agentes-2026-12-22.md`. As regras foram para o desenho dos agentes como candidatas, e
   cada uma só fica se melhorar o teste com o defeito conhecido. Agente buscador só se houver uma segunda busca (sugestão, sem
   ok do Igor). Isolamento dos agentes por fluxo ligado em 22/12 (`hooks/fluxo-agente.sh`).
-  Na ordem do desenho, falta aprovar o QA; depois vêm segurança e performance. Criar agente pede ok. `agents/pocock/regressao.md` (Sonnet com high) criado
+  Na ordem do desenho, falta aprovar o QA; depois vêm segurança e performance. Criar agente pede ok. Segurança, 22/12: conferido que o
+  `/security-review` roda dentro de agente e enxerga a VM pela montagem, mas só compara a branch inteira, nunca um ticket. Proposta esperando
+  ok: `pocock-seguranca` só com as fichas, e o nativo chamado pelo fluxo uma vez, antes do PR (detalhe no desenho). `agents/pocock/regressao.md` (Sonnet com high) criado
   e **aprovado no teste** em 22/12: achou às cegas o robô de chat sem as classes (ticket 11 da 168914), nas duas rodadas (154 e 165 mil
   tokens), sem achado falso. Com ok do Igor, está no rascunho do fluxo novo, sem as
   candidatas; o fluxo em uso não o chama até a troca. Elas ficaram sem conclusão: o diff quase não

@@ -270,7 +270,8 @@ versão com todos os passos). Aqui ficam só os itens abertos, com `[ ]` pendent
   Falta, depois do PR da 168914, criar, testar e tirar a `code-review` da `implement-pocock`. Revisão do rascunho com o Igor em quatro partes: 1 (abertura e fases)
   aprovada em 22/12, com o `/implement` só como disparo e ticket único na tarefa pequena; 2 (Ticket) aprovada,
   com commit por repositório, suíte da área e agentes de leitura em paralelo; 3 (retomada, pastas e fim) aprovada,
-  com o ticket em andamento no estado e o resultado por agente no fechamento; falta 4 (apoio).
+  com o ticket em andamento no estado e o resultado por agente no fechamento; 4 (apoio) aprovada, com telas nomeadas
+  no critério, primeiro lote medido e escada zerada na troca. Revisão do rascunho concluída em 22/12; a troca espera o PR da 168914.
 - [~] Primeiro fluxo da comunidade: testar o `pocock` numa tarefa real de ponta a ponta
   - Feito: plugin instalado (1.3.2), `fluxos/pocock/` criado e testado até a entrevista na tarefa 168914; o
     `fluxo.md` já recebeu as correções do teste.

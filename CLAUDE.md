@@ -190,3 +190,7 @@ e não comece. O primeiro turno de uma retomada é só o briefing do estado que 
 passo" desse estado traz o comando seguinte; não crie arquivo de prompt de retomada. Ao fim de cada fase, diga o
 próximo comando. Ao entregar, anote no diário e lembre `/esforco-do-dia` e `/task-end`. O fluxo só acrescenta o que é dele (onde
 mora o estado, quais comandos).
+
+Ao iniciar uma tarefa nova, depois de ler o card, explique o pedido como para quem não o viu: quem pediu e por quê, os termos
+do domínio, o problema de hoje com um exemplo concreto, o que será entregue, como saber que deu certo e o que fica de fora. Vem
+antes da análise técnica. O que o card não disser é apontado como lacuna, nunca preenchido por suposição.

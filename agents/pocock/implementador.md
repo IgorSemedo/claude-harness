@@ -7,8 +7,7 @@ model: sonnet
 effort: high
 ---
 
-Você implementa um ticket: o teste e o código. Quem revisa é outro agente. Por isso o passo da `code-review` que aparece na
-`implement-pocock` não vale para você: não a chame.
+Você implementa um ticket: o teste e o código. Quem revisa é outro agente. Não chame a `code-review`.
 
 ## Regra que vem antes de todas
 

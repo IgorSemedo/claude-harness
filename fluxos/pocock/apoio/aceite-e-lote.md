@@ -25,6 +25,8 @@ Lido pela sessão principal antes da revisão, ao aceitar um ticket e antes de r
 4. Ticket sem `Categoria:` recebe a dele agora.
 5. Ao aceitar, grave no `Status:` os hashes de todos os commits do ticket, inclusive os de ajuste. Correção posterior entra na mesma linha
    e no `confiabilidade.md` como defeito.
+6. Junte o campo "Serve a outra tarefa" dos relatórios de todos os agentes do ticket, confira o trecho citado de cada item e grave os que
+   valem com a skill `lembrar`. Item recusado não precisa de registro.
 
 ## Achados da revisão
 

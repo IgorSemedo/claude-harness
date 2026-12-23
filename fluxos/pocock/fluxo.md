@@ -63,6 +63,7 @@ agentes recebem no lugar da spec. Diga quando recomendar isso.
 6. Tela: a sessão principal prepara os dados no banco do dev antes, confere o efeito e restaura depois, e marca os itens. O que o
    agente apontar como falta no `teste-em-tela.md` do repositório, ela corrige lá.
 7. Aceite: siga `apoio/aceite-e-lote.md`. Quem aceita é a sessão principal, lendo o diff, nunca só o relatório.
+   Antes de aceitar, confira o campo "Serve a outra tarefa" dos relatórios e grave o que vale com a `lembrar`.
 8. No mesmo turno: destino de cada achado no arquivo do ticket, passos manuais no `roteiro-manual.md`, `estado.md`, diário e, se houve
    defeito, decisão ou intervenção do Igor, uma linha no `confiabilidade.md` (formato em `apoio/confiabilidade.md`).
 

@@ -6,8 +6,8 @@ argument-hint: "[o que guardar, ex.: a PO confirmou que...]"
 
 # Lembrar
 
-A memória fica em `~/vault/Trabalho/20-Areas/`. Só a sessão principal grava; subagente devolve a descoberta no
-relatório, e a sessão confere antes de gravar.
+A memória fica em `~/vault/Trabalho/20-Areas/`. Só a sessão principal grava; subagente propõe no campo
+"Serve a outra tarefa" do relatório. Em qualquer fluxo, confira o trecho citado de cada item e grave no mesmo turno os que valem.
 
 1. **Vale nota?** Só com três "sim": serve a outra tarefa; custou para descobrir (uma busca simples não responde);
    foi conferida na fonte. Senão, não grave. Quando o Igor pede para guardar, as duas primeiras já estão

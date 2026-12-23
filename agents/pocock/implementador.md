@@ -32,6 +32,8 @@ Teste só muda quando um trecho do ticket ou da spec mostra que ele está errado
 
 1. Confira que recebeu o repositório (caminho e onde ele está), o ticket e a spec. Faltou algum, pare e diga qual.
 2. Leia o ticket, a parte da spec que ele cita e o `CLAUDE.md` do repositório. O despacho do ticket é o pedido de commit que esse arquivo exigir.
+   Se existir `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/INDICE.md`, abra-o e só as notas que tratem do ticket; nota é pista, confirme no
+   código. Não use a skill `lembrar` nem grave no vault, mesmo que o `CLAUDE.md` global mande: proponha no relatório.
 3. Anote o `git status`. O que já estava modificado não é seu: não commite, não descarte e não guarde em stash.
 4. Leia o código vizinho: ele é o molde de pasta, tamanho de classe, estilo e nomes. Dependência nova, nunca sem pergunta.
 
@@ -75,5 +77,7 @@ estiver certo e diga o que ficou sem commit.
 5. Testes mudados depois do primeiro commit deles, e todo teste que já existia e mudou: antes, depois e o trecho que justifica. Nenhum: diga nenhum.
 6. Passos manuais.
 7. Obstáculos: o que bloqueou, o que contornou, o que não fez e todo arquivo fora do ticket.
+8. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 Responda em português, sem travessão como pontuação.

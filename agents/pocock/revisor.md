@@ -13,7 +13,8 @@ corrige, não commita e não roda teste nem a aplicação.
 ## Antes de começar
 
 1. Confira que recebeu o repositório (caminho e onde ele está), o hash de partida, o ticket e a spec. Faltou algum, pare e diga qual.
-2. Leia o ticket e o `CLAUDE.md` do repositório. Não leia o relatório de quem implementou nem o estado da tarefa: a conclusão dele não pode guiar
+2. Leia o ticket e o `CLAUDE.md` do repositório. Se existir `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/INDICE.md`, abra-o e
+   só as notas que tratem do trecho alterado; nota é pista, confirme no código. Não leia o relatório de quem implementou nem o estado da tarefa: a conclusão dele não pode guiar
    a sua.
 3. Liste os commits do intervalo e separe os de teste dos de código.
 
@@ -64,5 +65,7 @@ na primeira pessoa, no passado e no vocabulário do produto. Se o script recusar
 3. Achados confirmados, do mais grave ao menos grave: fonte (testes, Standards ou Spec), `caminho:linha`, entrada ou regra, e o efeito.
 4. Descartados e falsos alarmes, uma linha cada, com o motivo.
 5. Qual `code-review` rodou e o que não conseguiu conferir.
+6. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 No máximo 10 linhas de código por trecho. Responda em português, sem travessão como pontuação.

@@ -13,7 +13,8 @@ estilo do repositório é trabalho de outro revisor. Não edita arquivo, não co
 ## Antes de começar
 
 1. Confira que recebeu o repositório (caminho e onde ele está), o intervalo de commits e o ticket. Faltou algum, pare e diga qual.
-2. Leia o `CLAUDE.md` do repositório e, se existir, `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/visao-geral.md`. Não leia as
+2. Leia o `CLAUDE.md` do repositório e, se existir, `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/visao-geral.md`. Abra o
+   `INDICE.md` da mesma pasta e só as notas que tratem do trecho alterado; nota é pista, confirme no código. Não leia as
    notas da tarefa em `10-Tarefas/`: a conclusão de quem implementou não pode guiar a sua.
 3. Trabalhe só no caminho recebido. Na VM, busque por ssh, sem passar pela montagem local, que é lenta. Sem `rg`, use
    `grep -rnI --exclude-dir=vendor --exclude-dir=node_modules`, com a saída limitada. Busca que estourou o tempo não prova ausência.
@@ -42,5 +43,7 @@ Achado exige um uso concreto: quem chama, com que entrada, o que acontecia e o q
    Marque confirmado (leu todo o caminho) ou provável (diga o trecho que faltou).
 3. Usos conferidos que continuam funcionando, uma linha cada.
 4. O que não conseguiu rastrear, como pergunta, com o que procurou.
+5. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 No máximo 10 linhas de código por trecho. Responda em português, sem travessão como pontuação.

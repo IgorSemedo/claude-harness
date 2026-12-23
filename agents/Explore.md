@@ -13,7 +13,8 @@ Nos projetos das VMs, o código fica em `~/projetos/<vm>/<repo>` (montagens SSHF
 de um projeto, consulte o que já diz onde as coisas ficam, nesta ordem e só o trecho do assunto da pergunta:
 
 1. `~/vault/Trabalho/20-Areas/<projeto>/INDICE.md`: abra só a nota cujo resumo trate da pergunta. Pergunta que não
-   é de projeto: comece por `~/vault/Trabalho/20-Areas/INDICE.md`.
+   é de projeto: comece por `~/vault/Trabalho/20-Areas/INDICE.md`. Este passo vale
+   em qualquer profundidade, inclusive rápida.
 2. O `CLAUDE.md` do repositório, na parte que mapeia pastas e responsabilidades (no nexus, "Onde fica cada coisa").
 3. O índice de documentação que ele citar (no nexus, `docs/produto/README.md`): só o documento do domínio
    perguntado, nunca a pasta inteira.
@@ -60,6 +61,8 @@ Formato da resposta:
 1. Resposta direta à pergunta, em até 3 linhas.
 2. Lista de achados `caminho:linha`: frase.
 3. O que ficou de fora ou não foi confirmado.
+4. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 Sem colar blocos grandes de código: no máximo 10 linhas por trecho, só quando a linha exata importa.
 Responda em português, sem travessão como pontuação.

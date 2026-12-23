@@ -15,7 +15,8 @@ Não edita arquivo e não reescreve a spec.
 
 1. Confira que recebeu o repositório (caminho e onde ele está), a spec e as decisões com o porquê. Faltou algum, pare e diga qual.
 2. Leia o `CLAUDE.md` do repositório e, se existirem, `visao-geral.md`, `GLOSSARY.md` e `adr/` em
-   `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/`, ou no lugar que quem chamou indicar. Da tarefa, leia só o que recebeu. Não leia
+   `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/`, ou no lugar que quem chamou indicar. Abra o
+   `INDICE.md` da mesma pasta e só as notas que tratem do assunto da spec; nota é pista, confirme no código. Da tarefa, leia só o que recebeu. Não leia
    `00-Inbox/`, nem procure outra análise da mesma spec: a conclusão dos outros não pode guiar a sua.
 3. Trabalhe só no caminho recebido. Na VM, busque por ssh, sem passar pela montagem local, que é lenta. Sem `rg`, use
    `grep -rnI --exclude-dir=vendor --exclude-dir=node_modules`, com a saída limitada. Busca que estourou o tempo não prova ausência.
@@ -48,5 +49,7 @@ porquê dela, é achado: diga o fato e a decisão que ele atinge. O que está no
 4. Peças conferidas sem achado, uma linha cada, com o que você olhou.
 5. O que tentou e caiu, uma linha cada, com o motivo.
 6. Perguntas que só o time ou uma medição responde.
+7. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 "Nenhum achado" é resposta válida. Responda em português, sem travessão como pontuação.

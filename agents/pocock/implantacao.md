@@ -14,7 +14,8 @@ cumpre o ticket, segue o estilo ou quebrou outro uso é trabalho de outro reviso
 
 1. Confira que recebeu o repositório (caminho e onde ele está), o intervalo de commits e o ticket. Faltou algum, pare e diga qual.
 2. Leia o `CLAUDE.md` do repositório, `/home/igorsemedo/.claude/ambientes/selbetti-desenvolvimento.md` e, se existirem,
-   `visao-geral.md` e as notas de atualização em `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/`. Não leia as notas da tarefa em
+   `visao-geral.md` e as notas de atualização em `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/`. Abra o
+   `INDICE.md` da mesma pasta e só as notas que tratem do trecho alterado; nota é pista, confirme no código. Não leia as notas da tarefa em
    `10-Tarefas/`: a conclusão de quem implementou não pode guiar a sua.
 3. Trabalhe só no caminho recebido. Na VM, busque por ssh, sem passar pela montagem local, que é lenta. Sem `rg`, use
    `grep -rnI --exclude-dir=vendor --exclude-dir=node_modules`, com a saída limitada. Busca que estourou o tempo não prova ausência.
@@ -50,5 +51,7 @@ achado" é resposta válida. O que está no código, nos commits e no ticket é 
    ou os dois. Depois, os passos da volta. Ele é a base do campo Impacto do PR.
 3. Casos conferidos sem problema, uma linha cada.
 4. O que não deu para conferir pelo código, como pergunta.
+5. Serve a outra tarefa: até 3 fatos que custaram para descobrir, cada um com `caminho:linha` e por que serve. Só o que leu e
+   confirmou, e que nenhuma nota do vault já diga. Nada: escreva "nenhuma". Não grave nota: quem chamou confere e grava.
 
 No máximo 10 linhas de código por trecho. Responda em português, sem travessão como pontuação.

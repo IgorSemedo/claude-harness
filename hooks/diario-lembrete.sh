@@ -6,6 +6,7 @@
 #   registra decisão e análise sem commit). Edição por Bash (heredoc, python) não é vista; o commit cobre.
 #   Os dois dividem o limite: no máximo uma vez a cada 20 minutos por sessão, e nunca se a sessão anotou nesse
 #   intervalo (diario.py marca a nota em nota-<sessao>).
+#   No estado.md de tarefa, a mesma linha lembra também da skill lembrar (conhecimento que serve a outra tarefa).
 # É lembrete, não bloqueio: nunca falha nem impede nada. Não olha o texto das mensagens.
 entrada=$(cat)
 estado="$HOME/.local/state/claude-esforco"
@@ -38,8 +39,12 @@ case "$evento" in
         ;;
       Edit|Write)
         arquivo=$(jq -r '.tool_input.file_path // ""' <<<"$entrada" 2>/dev/null)
-        case "$arquivo" in */tarefa@*/estado.md|*/.claude/README.md) ;; *) exit 0 ;; esac
-        texto="Estado atualizado. Se registrou decisão, análise ou fase concluída, anote no diário neste turno: $cmd"
+        case "$arquivo" in
+          */tarefa@*/estado.md) lembrar=' Descobriu e conferiu na fonte algo que serve a outra tarefa? Grave com a skill lembrar. Se não, siga.' ;;
+          */.claude/README.md) lembrar= ;;
+          *) exit 0 ;;
+        esac
+        texto="Estado atualizado. Se registrou decisão, análise ou fase concluída, anote no diário neste turno: $cmd$lembrar"
         ;;
       *) exit 0 ;;
     esac

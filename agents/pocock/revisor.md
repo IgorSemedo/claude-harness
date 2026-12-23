@@ -32,6 +32,8 @@ credencial.
    com todas as letras ou se quem chamou disser que o Igor aprovou. O resto é **teste enfraquecido** e barra o aceite.
 4. Para cada critério do ticket, ache o teste que o prova. Aponte critério sem prova e teste que passaria com o código errado: o que
    calcula o esperado como o código calcula, o que não chega à regra, o que não cobre o limite que o critério cita.
+5. Nos testes do ticket, aponte o repetido (outro já pega o mesmo defeito), o frágil (falha sem motivo ou quebra sem mudança de comportamento) e o
+   que não é isolado: grava em tabela real ou depende de dado que já estava no banco.
 
 ## Depois, a revisão
 
@@ -61,7 +63,7 @@ na primeira pessoa, no passado e no vocabulário do produto. Se o script recusar
 ## Relatório
 
 1. Veredito: aceitar, corrigir antes ou barrado por teste enfraquecido.
-2. Testes: enfraquecidos, critérios sem prova e testes que passariam com o código errado. Nenhum: diga nenhum.
+2. Testes: enfraquecidos, critérios sem prova, testes que passariam com o código errado, repetidos, frágeis e não isolados. Nenhum: diga nenhum.
 3. Achados confirmados, do mais grave ao menos grave: fonte (testes, Standards ou Spec), `caminho:linha`, entrada ou regra, e o efeito.
 4. Descartados e falsos alarmes, uma linha cada, com o motivo.
 5. Qual `code-review` rodou e o que não conseguiu conferir.

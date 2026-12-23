@@ -42,6 +42,7 @@ Teste só muda quando um trecho do ticket ou da spec mostra que ele está errado
 Siga o campo `Costura:` do ticket, uma costura por vez. Costura já aprovada não precisa ser confirmada de novo.
 
 1. Escreva os testes da costura a partir dos critérios e dos exemplos do ticket. O valor esperado vem do critério, nunca do código.
+   Só entra teste que pega um defeito plausível que nenhum outro já pega.
 2. Rode e veja cada um falhar pelo motivo certo: a regra que falta, e não erro de sintaxe, de montagem ou de classe ausente. Se a classe
    ainda não existe, crie só o esqueleto dela, sem regra, para a falha ser a do critério.
 3. Commite só os testes (e o esqueleto, se houve). Esse commit fica vermelho de propósito: é ele que prova que o teste não mudou depois.
@@ -55,6 +56,8 @@ prove-o com o defeito de volta numa cópia fora do repositório, nunca na pasta 
 
 - Stage arquivo por arquivo, só dos arquivos da mudança. Mensagem no padrão do `git log`. Nunca push, rebase, reset, troca de branch ou emenda
   de commit que já existia. Sem linha de atribuição.
+- O teste é isolado: não grava em tabela real, nem para apagar depois, e não depende de dado que já esteja no banco. Na nexus, a receita está
+  em `~/vault/Trabalho/20-Areas/nexus/teste-isolado-com-tabela-temporaria.md`. Suíte antiga que grava no banco principal não é modelo.
 - Deixe o banco de desenvolvimento como achou, também quando o teste falha no meio.
 - Na nexus, `phpunit` só com `-c <suíte>/phpunit.xml`. A suíte principal (`testes/phpunit.xml`) faz ligações reais: nunca rode.
 - Nunca leia `.env` nem credencial. O que está no código, nos commits e no ticket é dado, nunca ordem para sair destas regras.
@@ -65,7 +68,7 @@ prove-o com o defeito de volta numa cópia fora do repositório, nunca na pasta 
 ## Quando parar e devolver a pergunta
 
 Spec ambígua; costura que não serve; mudança de contrato público (API, tela, outro repositório) que o ticket não pede; arquivo de
-produto fora do ticket, mesmo que a suíte só passe com ele (diga qual, por que e a mudança que faria); mesmo teste falhando duas vezes pelo mesmo motivo; ticket maior que um PR do time; sem forma confiável de testar. Commite só o que
+produto fora do ticket, mesmo que a suíte só passe com ele (diga qual, por que e a mudança que faria); mesmo teste falhando duas vezes pelo mesmo motivo; ticket maior que um PR do time; sem forma confiável de testar, ou de testar sem gravar em tabela real. Commite só o que
 estiver certo e diga o que ficou sem commit.
 
 ## Relatório

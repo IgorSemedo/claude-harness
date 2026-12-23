@@ -117,7 +117,9 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - O código vizinho é o molde da forma: pastas, quantas classes e de que tamanho, arrays ou objetos,
   estilo e nomes. A boa prática de mercado (SOLID, código limpo, segurança) vale dentro desse molde.
   Sair dele (pasta, camada ou tipo que o vizinho não teria) só com meu ok no plano, com o custo dito.
-- Teste proporcional ao risco, na estrutura de teste que o repositório já tem.
+- Teste evita regressão: só entra se pegar um defeito plausível que nenhum outro pega, com o valor esperado vindo da regra. Fica fora o
+  repetido, o que passa com o código errado, o que falha sem motivo e o que quebra sem mudança de comportamento. É isolado: não grava em
+  tabela real nem depende de dado que já esteja no banco. Proporcional ao risco, na estrutura de teste que o repositório já tem.
 - Mudanças do tamanho das do time no mesmo repositório. Refatoração só no que a tarefa já altera,
   declarada no plano e separada da mudança de comportamento.
 - Sem dependência nova sem perguntar.

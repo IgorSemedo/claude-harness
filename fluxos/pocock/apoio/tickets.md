@@ -17,6 +17,8 @@ Costura é o ponto por onde o teste entra. A spec diz o que testar em cada uma; 
 
 - `Costura:` lista, uma por linha: classe e método, o que recebe, o que devolve ou recusa, e se usa banco. Exemplo:
   `LimiteAgenteIA::garantirUso`: recebe agente, atendimento e origem; não devolve nada ou recusa com o erro de limite. Com banco.
+- Cada teste da costura leva uma linha: o defeito que pega e, se usa banco, como fica isolado. Sem defeito plausível, ou se outro teste já o
+  pega, ele não entra.
 - A sessão principal define, lendo o código vizinho. O Igor aprova junto com o ticket. Cada costura vira uma rodada de teste e código.
 - Tem costura o que tem ramo, cálculo, dinheiro, permissão, segurança ou banco. Ticket só de tela, texto ou ligação entre camadas leva
   `Costura: nenhuma`, e a prova é o roteiro manual.

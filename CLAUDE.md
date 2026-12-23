@@ -98,6 +98,8 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
 - Repositório do time com harness próprio (CLAUDE.md e `.claude/` versionados): siga-o; em conflito
   com este arquivo, pergunte. Não crie nem altere arquivos de harness nos repositórios sem eu pedir.
   Repositório sem harness: leia `~/vault/Trabalho/20-Areas/<repo>/`, se existir.
+- Nexus: em todo trabalho, antes de afirmar, planejar ou alterar, consulte minuciosamente o `docs/produto/ARQUITETURA-NEXUS.md` e
+  leia os guias que ele aponta para o assunto (seção 10). O pedido a subagente cita os dois. Onde divergir do código, vale o código.
 - O código é a fonte da verdade; documentação e notas são pista de onde procurar. Antes de afirmar,
   recomendar ou alterar, confirme no código, lendo o trecho e não o arquivo inteiro. O que já foi lido
   nesta sessão vale enquanto o arquivo não mudou; releia se ele foi editado depois, se houve pull ou

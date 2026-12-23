@@ -87,8 +87,11 @@ A conversa e o resumo do compact não são fonte da verdade; o arquivo de estado
   O tempo é gravado por hook. Quando eu avisar que vou parar (almoço, fim do dia) ou uma tarefa for entregue, lembre
   numa linha de rodar `/esforco-do-dia`, que valida o diário e grava o status report para eu copiar para o Time Log
   do card. Não rode sem eu pedir.
-- A memória do Claude guarda só fato durável (ambiente, ferramenta, preferência geral). Decisão de
-  trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
+- Antes de investigar um assunto (projeto, infraestrutura, ferramenta, regra de negócio), consulte
+  `~/vault/Trabalho/20-Areas/INDICE.md` e abra só a nota do assunto. Descoberta conferida que serve a outra
+  tarefa: grave no mesmo turno com a skill `lembrar`.
+- A memória do Claude guarda só preferência geral minha. Fato sobre ambiente ou ferramenta vai para o vault, pela
+  `lembrar`. Decisão de trabalho vai para o estado, senão passa a valer em todos os outros trabalhos sem eu ver.
 
 ## Postura técnica
 

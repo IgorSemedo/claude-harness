@@ -29,8 +29,10 @@ em uma linha o próximo comando e por quê.
    item por item, com o status anotado: pelo Igor, ou pelo `pocock-tela` nos itens de tela. Item que falha vira correção, no ticket de
    origem ou num novo com o ok dele, passa pela revisão do Ticket só no trecho corrigido, e é refeito. A tarefa só está concluída com
    todos aprovados.
-8. `/pr`: leia `apoio/pr.md`. Push e PR são do Igor.
-9. `/retro` ao fechar a tarefa. Ver Fim.
+8. `/pr`: leia `apoio/pr.md` antes de propor a integração. Push e PR são do Igor.
+9. Conclusão: depois de integrar, siga `apoio/conclusao.md`. A parte do Igor termina aqui, salvo se o card disser o contrário: a homologação
+   é de outra equipe, em card próprio, e recebe o roteiro dela nesse texto.
+10. `/retro` ao fechar a tarefa. Ver Fim.
 
 Tarefa pequena (cabe numa sessão e num PR): pode ir de `/grill-with-docs` direto a `/implement`, sem spec e sem arquiteto. Antes de começar,
 grave um ticket único em `issues/01-<slug>.md`, com critérios e costura no formato de `apoio/tickets.md`, e espere o ok do Igor: é ele que os

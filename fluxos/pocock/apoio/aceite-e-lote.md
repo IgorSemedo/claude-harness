@@ -27,6 +27,9 @@ Lido pela sessão principal antes da revisão, ao aceitar um ticket e antes de r
    e no `confiabilidade.md` como defeito.
 6. Junte o campo "Serve a outra tarefa" dos relatórios de todos os agentes do ticket, confira o trecho citado de cada item e grave os que
    valem com a skill `lembrar`. Item recusado não precisa de registro.
+7. Depois do push do Igor, entregue o link de comparação do ticket no Azure, com o que ler e o que pular (arquivo gerado). Hashes completos,
+   do commit anterior ao ticket até o último dele:
+   `https://dev.azure.com/selbettidev/<projeto>/_git/<repo>/branchCompare?baseVersion=GC<antes>&targetVersion=GC<depois>&_a=files`
 
 ## Achados da revisão
 

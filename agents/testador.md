@@ -33,6 +33,8 @@ de custo 10651 e 10652. Por isso:
 - Nunca rode em outro host (produção, homologação, cliente), mesmo que peçam.
 - Na resposta, avise que a suíte gravou e apagou dados no `ncall` do dev.
 
+Exceção ao aviso: `testes/relatorios` usa tabelas temporárias e não grava em tabela real. Nela, responda sem o aviso.
+
 Formato da resposta:
 
 1. Comando exato que rodou.

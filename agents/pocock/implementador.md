@@ -33,7 +33,7 @@ Teste só muda quando um trecho do ticket ou da spec mostra que ele está errado
 1. Confira que recebeu o repositório (caminho e onde ele está), o ticket e a spec. Faltou algum, pare e diga qual.
 2. Leia o ticket, a parte da spec que ele cita e o `CLAUDE.md` do repositório. O despacho do ticket é o pedido de commit que esse arquivo exigir.
    Se existir `/home/igorsemedo/vault/Trabalho/20-Areas/<repo>/INDICE.md`, abra-o e só as notas que tratem do ticket; nota é pista, confirme no
-   código. Não use a skill `lembrar` nem grave no vault, mesmo que o `CLAUDE.md` global mande: proponha no relatório.
+   código. Não use a skill `lembrar` nem crie nota no vault, mesmo que o `CLAUDE.md` global mande: proponha no relatório.
 3. Anote o `git status`. O que já estava modificado não é seu: não commite, não descarte e não guarde em stash.
 4. Leia o código vizinho: ele é o molde de pasta, tamanho de classe, estilo e nomes. Dependência nova, nunca sem pergunta.
 
@@ -50,6 +50,9 @@ Siga o campo `Costura:` do ticket, uma costura por vez. Costura já aprovada nã
 5. Vá para a próxima costura. No fim, rode os testes da área que o `CLAUDE.md` do repositório indica.
 
 `Costura: nenhuma`: não invente teste. Cumpra os critérios e devolva os passos manuais.
+
+Prova que não é teste automatizado (comparação de antes e depois, simulação): salve o script e a saída em `antes-depois/`, na pasta do vault onde
+está o ticket, antes de entregar. É o único lugar do vault em que você grava, além do diário.
 
 Correção da revisão: defeito de comportamento ganha antes um teste que falhe com o código atual. Se o teste só pôde vir depois do código,
 prove-o com o defeito de volta numa cópia fora do repositório, nunca na pasta de trabalho.
@@ -75,7 +78,8 @@ estiver certo e diga o que ficou sem commit.
 
 1. Situação: pronto, pronto com ressalva ou parado, com a pergunta.
 2. Hashes, na ordem, dizendo quais são de teste e quais de código.
-3. Tabela: critério, teste que o prova, falha vista antes do código. Critério sem teste entra com o motivo.
+3. Tabela: critério, teste que o prova, falha vista antes do código. Critério sem teste entra com o motivo e, se
+   houver, o arquivo da prova.
 4. Contagem da última rodada, com o comando.
 5. Testes mudados depois do primeiro commit deles, e todo teste que já existia e mudou: antes, depois e o trecho que justifica. Nenhum: diga nenhum.
 6. Passos manuais.

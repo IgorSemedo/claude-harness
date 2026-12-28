@@ -87,9 +87,10 @@ dispara cada fase e cada ticket e faz o gate inteiro. Defeito pego no gate, pelo
 
 Depois do protocolo comum (`/task`, `fluxo@pocock`, card). Sem card na mensagem, pergunte qual.
 
-- Iniciar: leia o card, dê `git fetch` na VM (sempre antes de ler código), leia a área, crie o `estado.md` e proponha
-  `/grill-with-docs`. Sugira o Opus para entrevista, `/to-spec` e spikes; o `/implement` roda no modelo padrão.
-- Retomar: leia o `estado.md` e só os arquivos que ele cita. Briefing sem alterar nada: onde parou, o que mudou no repositório e o
+- Iniciar: leia o card, dê `git fetch` na VM (sempre antes de ler código), leia a área, crie os arquivos da tarefa com
+  `python3 ~/.claude/hooks/estado-tarefa.py criar <pasta> "<título>"` e proponha `/grill-with-docs`. Sugira o Opus para entrevista, `/to-spec` e spikes; o `/implement` roda no modelo padrão.
+- Retomar: leia o `estado.md` inteiro, o `decisoes.md` do assunto em jogo e só o que o passo pedir. O que não foi lido é dito no briefing.
+  O `historico.md` nunca é instrução. Briefing sem alterar nada: onde parou, o que mudou no repositório e o
   próximo comando, que vem do "Próximo passo". Ticket no meio: compare os testes com o commit de testes anotado e o `git status` com a
   lista do estado; o implementador é novo e recebe esses dados.
 - Sem `/clear` entre tickets. Depois de um `/clear`, é preciso redigitar `/task [card] - título`, `fluxo@pocock` e o comando.
@@ -99,12 +100,15 @@ Depois do protocolo comum (`/task`, `fluxo@pocock`, card). Sem card na mensagem,
 Tudo no vault, nunca no repositório do time (nem `.scratch/`). Não rode o `/setup-matt-pocock-skills`: esta seção o substitui.
 
 - Tarefa: `~/vault/Trabalho/10-Tarefas/<repo>/tarefa@<card>/` (sem card, `tarefa@<slug>`), com `spec.md`, `issues/<NN>-<slug>.md`,
-  `estado.md`, `roteiro-manual.md` e `confiabilidade.md`. Esse é o issue tracker.
+  `estado.md`, `decisoes.md`, `historico.md`, `roteiro-manual.md` e `confiabilidade.md`. Esse é o issue tracker.
 - Repositório: `~/vault/Trabalho/20-Areas/<repo>/`, com `GLOSSARY.md`, `adr/` e `teste-em-tela.md`. Leia também o `GLOSSARY.md` e o
   `docs/adr/` do repositório, se houver, mas grave só no vault. O `/triage` não é usado.
-- Estado: formato da seção "Continuidade entre sessões" do README do harness; só o progresso e as decisões com o porquê. Atualize no
-  mesmo turno ao fim de cada fase e de cada ticket. Com ticket em andamento, guarde também o hash de partida, a costura atual, o commit
-  de testes e os arquivos sem commit. Na entrevista, é ele que guarda os fatos e as decisões.
+- Estado: formato da seção "Continuidade entre sessões" do README do harness, igual em toda tarefa. O `estado.md` tem o que vale hoje, em até
+  10 mil caracteres: "Onde parou" e "Próximo passo" são reescritos, nunca acrescentados, e o vencido vai para o fim do `historico.md`.
+  Decisão vai para o `decisoes.md` no mesmo turno, com quem decidiu; a substituída vai para o histórico, com o que a substituiu. Achado longo
+  fica em arquivo próprio, e o estado guarda a conclusão e o nome dele. O `pre-commit` do vault recusa o que foge disso: corrija o arquivo,
+  nunca use `--no-verify`. Atualize no mesmo turno ao fim de cada fase e de cada ticket. Com ticket em andamento, guarde também o hash de partida, a costura atual, o commit
+  de testes e os arquivos sem commit. Na entrevista, ele guarda os fatos, e o `decisoes.md`, as decisões.
 - Vault: ao fim de cada fase, commit no `~/vault/Trabalho` só dos arquivos da tarefa.
 - Conflito entre skill do plugin e `CLAUDE.md`: vale o `CLAUDE.md`; diga qual regra.
 

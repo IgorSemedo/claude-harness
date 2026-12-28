@@ -63,6 +63,7 @@ Mais o `manifesto.json` com as skills do fluxo (prefixo de plugin aceito) e, se 
 
 Não substitua a pasta `~/.claude` de lá, porque ela tem o estado daquela instalação.
 Clone em uma pasta temporária e mova a `.git` e os arquivos do harness para dentro de `~/.claude`.
+Ligue a conferência das tarefas, que o git do vault não versiona: `ln -s ~/.claude/hooks/vault-pre-commit.sh ~/vault/Trabalho/.git/hooks/pre-commit`.
 
 ## Decisões
 
@@ -147,6 +148,7 @@ Decisão tomada em conversa só vale para a próxima sessão se estiver aqui. Mu
 | 23/12/2026 | Teste só entra se pegar um defeito plausível que nenhum outro pega, e é isolado: não grava em tabela real nem depende de dado que já esteja no banco. Regra no `CLAUDE.md`; o ticket do `pocock` diz o defeito e o isolamento de cada teste, o `pocock-implementador` para se não der para isolar e o `pocock-revisor` aponta repetido, frágil e não isolado. Completa a decisão de 14/12 sobre teste proporcional ao risco | pedido do Igor na 170417: teste sem valor ou confiabilidade não é regressão, e gravar no banco principal é risco para dado real. Isolamento provado na VM com tabela temporária em transação somente leitura. As suítes antigas do nexus seguem na pendência de segurança |
 | 28/12/2026 | Sete ajustes da `/retro` da 170417 no `pocock`: antes de propor a integração, tabela do que foi conferido com o commit testado, e repetição do que ficou velho; leitura das skills de git do repositório e arquivo gerado refeito em cada versão (`apoio/pr.md`); link de comparação do Azure por ticket (`apoio/aceite-e-lote.md`); fase de conclusão com modelo do texto do card (`apoio/conclusao.md`, novo) e homologação fora da parte do Igor, salvo se o card disser o contrário (`fluxo.md`); prova salva em `antes-depois/` pelo implementador; `testador` sem o aviso de gravação em `testes/relatorios` | as falhas da tarefa foram na entrega, e três dependeram de o Igor perceber: tela testada em código antigo, homologação tratada como etapa dele e texto de conclusão refeito |
 | 28/12/2026 | Fluxo `pocock`: correção de defeito que já existe na `master` sai em commit próprio, em branch e PR separados da tarefa, salvo se a tarefa não puder ser entregue sem ela | pedido do Igor na retomada da 168914, que juntou correções de segurança do cadastro e de testes da 165702; misturadas, elas aumentam o PR e esperam a tarefa ficar pronta |
+| 28/12/2026 | Tarefa do `pocock` tem sempre `estado.md`, `decisoes.md` e `historico.md`, com limites conferidos por um `pre-commit` no git do vault, que recusa o commit fora do padrão. Substitui o formato com as decisões dentro do estado. Fora: tarefas encerradas e o fluxo `org`. Descartados: só avisar, dividir quando alguém notar e busca semântica | pedido do Igor: não depender de alguém notar que o contexto ficou inviável. O estado da 168914 chegou a 98 mil caracteres, a retomada pulou parte dele e 19 decisões estavam fora da tabela |
 
 ## Continuidade entre sessões
 
@@ -158,12 +160,19 @@ de trabalho; a conversa e o resumo do compact não são.
 | harness | este README (seções Decisões, Onde parou, Próximos passos e Pendências) |
 | tarefa de desenvolvimento | onde o fluxo da sessão define; no `pocock`, `~/vault/Trabalho/10-Tarefas/<repo>/tarefa@<card>/estado.md` |
 
-Formato do `estado.md`, curto e sempre com estas seções:
+Numa tarefa são sempre três arquivos, criados por `hooks/estado-tarefa.py criar` e conferidos no commit do vault:
+
+| Arquivo | O que guarda | Limite |
+|---|---|---|
+| `estado.md` | o que vale hoje; lido inteiro em toda retomada | 10 mil caracteres |
+| `decisoes.md` | decisões vigentes, um `##` por assunto: Data, Quem, Decisão, Porquê; mudar uma exige o meu ok | 8 mil por assunto |
+| `historico.md` | o que venceu, só acrescentado no fim; nunca é instrução | sem limite |
+
+Seções do `estado.md`, nesta ordem:
 
 ```markdown
 # Objetivo
 # Plano           (um passo por linha: [ ] pendente, [~] em andamento, [x] feito, com o commit)
-# Decisões        (data | decisão | porquê; mudar uma exige o meu ok)
 # Onde parou
 # Próximo passo
 # Não fazer       (caminhos já descartados e por quê)
@@ -192,6 +201,7 @@ guarda este README antes do enxugamento de 15/12/2026).
 | Avisos de escrita | `hooks/format.sh`, `hooks/travessao.sh` | formata só onde o projeto já formata; avisa travessão gravado por Write ou Edit |
 | Escolha de fluxo | `hooks/estado-prompt.sh`, `fluxo-lib.sh`, `fluxo-skill.sh`, `fluxo-agente.sh`, `fluxos/` | `fluxo@<nome>` fixa um fluxo por sessão e injeta o `fluxo.md`; skill ou agente de outro fluxo é negado (listas `skills` e `agentes` do manifesto; agente aberto por script da ferramenta Workflow não passa pelo hook); fluxos: `pocock` (plugin `mattpocock-skills`) e `org` (manifesto vazio, esperando o plugin da organização) |
 | Continuidade | `hooks/estado-prompt.sh`, `estado-inicio.sh`, `estado-compact.sh` | `harness@` carrega este README; o início lembra `fluxo@` e `harness@`; o compact reinjeta o fluxo e o README e imprime o foco do resumo |
+| Arquivos da tarefa | `hooks/estado-tarefa.py`, `hooks/vault-pre-commit.sh`, `hooks/testes/estado_tarefa_test.py` | `criar` gera os três arquivos; o `pre-commit`, ligado por link em `~/vault/Trabalho/.git/hooks/pre-commit`, recusa estado grande ou fora do formato; o modo `aviso` avisa na edição a partir de 8 mil caracteres |
 | Registro de tempo | `hooks/esforco-registro.sh`, `skills/esforco-do-dia` | a cada mensagem e fim de turno grava horário, sessão e tarefa em `~/.local/state/claude-esforco/AAAA-MM-DD.jsonl` (sem o texto das mensagens); `/esforco-do-dia` junta isso aos commits e ao vault e grava `~/vault/Trabalho/50-Diario/AAAA-MM-DD.md` |
 | Diário das sessões | `skills/esforco-do-dia/diario.py`, `hooks/diario-lembrete.sh` | cada sessão anota bullets no próprio bloco de `~/vault/Trabalho/50-Diario/AAAA-MM-DD.md`; o hook lembra na primeira mensagem depois da `/task`, depois de um `git commit` e depois de gravar (por Edit ou Write) um `estado.md` de tarefa ou este README (os dois últimos dividem o limite de 1 vez a cada 20 minutos, e nunca logo depois de uma nota); edição por Bash não é vista; testes em `diario_test.py` e `lembrete_test.py`; o agente `relator` (`agents/relator.md`) valida e gera `AAAA-MM-DD-status.md` a partir do dossiê de `relatorio.py` (com testes), acionado pela `/esforco-do-dia` |
 | Testes dos hooks | `hooks/testes/fluxo_estado_test.py`, `edicao_test.py` | cobrem `estado-prompt`, `estado-inicio`, `estado-compact`, `fluxo-skill`, `fluxo-agente`, `conferir-implement-pocock`, `travessao` e `format` em HOME falso com cópias dos hooks reais; mutantes (regra tirada de um hook) foram todos detectados; o `fluxo-lib.sh` é coberto pelos hooks que o carregam. Rodar: `python3 hooks/testes/<arquivo>.py` |
@@ -369,5 +379,6 @@ histórico, e a decisão que importar vai para Decisões.
 | Controle do revisor independente: rodar o mesmo revisor Opus, com o mesmo prompt neutro, nos tickets sem defeito da 168914 (01, 02, 04, 05, 07) e contar achado falso por ticket. Sem isso o acerto de 2 em 3 não mede o custo de falso alarme e nenhuma parada do pai pode sair. Cerca de 130 mil tokens por execução, só leitura (material, prompts e como refazer em `~/vault/Trabalho/00-Inbox/backtest-revisor-independente-2026-12-21.md`). Adiado por limite de uso; antes, o Igor vai ler o curso "The AI-Native SDLC Playbook" (Claude Academy) para decidir o que o harness precisa. Origem: backtest de 21/12/2026 | `fluxos/pocock/fluxo.md`, `skills/implement-pocock` | aberta, adiada por decisão do Igor (21/12/2026) |
 | Regras de despacho de revisor vindas do Superpowers: o pai não diz ao revisor o que ignorar, todo despacho diz o modelo e o diff vai por arquivo. Conferir quais o `pocock` já cumpre | `~/vault/Trabalho/00-Inbox/pesquisa-agentes-especializados-2026-12-22.md`; `fluxos/pocock/fluxo.md` | aberta, só análise |
 | Evals do comportamento do agente: rodar casos com gabarito quando mudar uma regra. A do revisor (3 defeitos e 5 tickets limpos) custaria de 1 a 1,5 milhão de tokens por rodada, e não 350 mil como o Claude disse em 21/12. Conferir se a skill `eval-builder` serve com o repositório na VM. Origem: conversa de 21/12/2026 | mesma pesquisa, seção Evals; relacionada ao controle do revisor | aberta, em estudo |
-| `estado.md` de tarefa cresce a cada fase (23 mil caracteres na 170417, relidos em cada retomada): reescrever "Onde parou" e "Próximo passo" em vez de acrescentar. E conferir PR pela lista da branch (menos de mil caracteres), não pela consulta completa (13 mil) | `/retro` da 170417, 28/12/2026; testar na retomada da 168914 | aberta |
+| Este README passa de 89 mil caracteres (46 mil de Decisões) e o `harness@` o carrega inteiro: aplicar o mesmo padrão das tarefas, com as decisões e o histórico em arquivos próprios. Origem: tarefa 168914, 28/12/2026 | `README.md`, `hooks/estado-prompt.sh` | aberta |
+| Conferir PR pela lista da branch (menos de mil caracteres), não pela consulta completa (13 mil) | `/retro` da 170417, 28/12/2026; testar na retomada da 168914 | aberta |
 | Auditoria do harness inteiro, só leitura, em sessão própria com `harness@`, depois da 168914. Três fontes: (1) uso real, com a `/retro` sobre as várias sessões ainda no disco, para achar o que se repete; (2) inventário de `CLAUDE.md`, fluxos, agentes, skills e hooks, procurando repetição, conflito, falta de uso e custo de contexto; (3) recursos atuais do Claude Code ainda não usados. Saída: lista curta por gravidade, com evidência, custo e a opção de remover. Skill nova só para problema que já aconteceu pelo menos duas vezes. Origem: pergunta do Igor depois da `/retro` da 170417, 28/12/2026 | `CLAUDE.md`, `fluxos/`, `agents/`, `skills/`, `hooks/` | aberta, espera a 168914 |

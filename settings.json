@@ -89,6 +89,10 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/diario-lembrete.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/estado-tarefa.py aviso"
           }
         ]
       },

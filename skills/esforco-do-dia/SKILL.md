@@ -34,7 +34,8 @@ do Azure DevOps do `CLAUDE.md`).
 4. Chame o agente `relator` (Agent, `subagent_type: relator`) com: o dia, os títulos oficiais, as avulsas e
    reatribuições, e se pode sobrescrever. Não repita no pedido as regras de formato: estão no agente.
 5. Responda ao Igor só com: o caminho do arquivo, o total por tarefa, a fonte do tempo e, numa única pergunta, o que
-   o agente apontou que precisa de decisão (sobreposição entre tarefas, sessão sem `/task`, atribuição duvidosa).
+   o agente apontou que precisa de resposta (bloco com muito tempo e pouca nota, sobreposição entre tarefas, sessão sem `/task`,
+   atribuição duvidosa). Bloco com pouca nota vem primeiro: a resposta do Igor entra como avulsa e o status é gerado de novo.
    O resto está no arquivo, na seção "Conferir antes de copiar".
 
 Não faça commit (o vault só recebe commit a pedido). Não grave no card. O tempo é estimativa de atividade na sessão,

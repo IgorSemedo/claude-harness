@@ -75,6 +75,10 @@ Parada: pare e pergunte se a spec for ambígua, se precisar alterar arquivo fora
 mesmo motivo ou se o ticket passar do tamanho de PR do time (nesse caso, ele volta para o `/to-tickets`). Implementador que acha um teste
 errado sem trecho do ticket ou da spec que mostre o erro também para. Regra ambígua ou costura que mude contrato público vão ao Igor.
 
+Correção alheia: defeito que já existe na `master` não entra na branch da tarefa. Cada correção é um commit próprio, com o teste dela, numa
+branch separada a partir da `master`, com PR próprio. Só fica na tarefa se ela não puder ser entregue sem a correção, com o motivo no
+`estado.md` e o ok do Igor. Defeito no código que a própria tarefa criou fica nela.
+
 Escada de confiança: todas as categorias (regra, tela, implantação, relatório) estão no degrau 0 desde 21/12/2026, ou seja, o Igor
 dispara cada fase e cada ticket e faz o gate inteiro. Defeito pego no gate, pelo Igor ou depois desce a categoria na hora. Regras em
 `apoio/confiabilidade.md`; mudar degrau pede o ok dele.
